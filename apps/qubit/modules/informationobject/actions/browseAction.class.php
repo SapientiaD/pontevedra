@@ -40,7 +40,8 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
       'endDate',
       'topLod',
       'rangeType',
-      'findingAidStatus'
+      'findingAidStatus',
+      'publicationstatus'
     ),
 
     $FILTERTAGS = array(
@@ -58,7 +59,8 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
       'languages'        => array(),
       'dateRange'        => array('params' => array('startDate', 'endDate'), 'operator' => 'or'),
       'findingAidStatus' => array(),
-      'ancestor'         => array('model' => 'QubitInformationObject')
+      'ancestor'         => array('model' => 'QubitInformationObject'),
+      'publicationstatus'           => array('modle' => 'QubitTerm')
     ),
 
     $AGGS = array(
@@ -105,6 +107,10 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
       'collection' =>
         array('type'   => 'term',
               'field'  => 'partOf.id',
+              'size'   => 10),
+      'publicationstatus' =>
+        array('type'   => 'term',
+              'field'  => 'publicationStatusId',
               'size'   => 10));
 
   protected function addField($name)
@@ -234,10 +240,10 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
       case 'startDate':
       case 'endDate':
         $this->form->setValidator($name, new sfValidatorString);
-        $this->form->setWidget($name, new sfWidgetFormInput(array(), array('placeholder' => 'YYYY-MM-DD')));
+        $this->form->setWidget($name, new sfWidgetFormInput(array(), array('placeholder' => 'AAAA-MM-DD')));
         $this->form->setValidator($name, new sfValidatorDate(array(
           'date_format' => '/^(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})$/',
-          'date_format_error' => 'YYYY-MM-DD')));
+          'date_format_error' => 'AAAA-MM-DD')));
 
         break;
 
@@ -251,6 +257,21 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
         );
 
         $this->form->setValidator($name, new sfValidatorChoice(array('choices' => array_keys($choices))));
+        $this->form->setWidget($name, new sfWidgetFormSelect(array('choices' => $choices)));
+
+        break;
+
+      case 'publicationstatus':
+        $this->form->setValidator($name, new sfValidatorString);
+
+        $choices = array();
+        $choices[null] = null;
+        foreach (QubitTaxonomy::getTaxonomyTerms(QubitTaxonomy::PUBLICATION_STATUS_ID) as $item)
+        {
+          $choices[$item->id] = $item->__toString();
+        }
+
+        $this->form->setValidator($name, new sfValidatorString);
         $this->form->setWidget($name, new sfWidgetFormSelect(array('choices' => $choices)));
 
         break;
@@ -310,6 +331,18 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
         foreach (QubitInformationObject::get($criteria) as $item)
         {
           $buckets[array_search($item->id, $ids)]['display'] = $item->__toString();
+        }
+
+        break;
+
+      case 'publicationstatus':
+        $ids = array_column($buckets, 'key');
+        $criteria = new Criteria;
+        $criteria->add(QubitTerm::ID, $ids, Criteria::IN);
+
+        foreach (QubitTerm::get($criteria) as $item)
+        {
+          $buckets[array_search($item->id, $ids)]['display'] = $item->getName(array('cultureFallback' => true));
         }
 
         break;
@@ -548,6 +581,11 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
 
         break;
 
+      case 'lastCreated':
+        $this->search->query->setSort(array('createdAt' => $request->sortDir));
+
+        break;
+
       case 'lastUpdated':
       default:
         $this->search->query->setSort(array('updatedAt' => $request->sortDir));
@@ -556,6 +594,18 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
     $this->setView($request);
 
     $resultSet = QubitSearch::getInstance()->index->getType('QubitInformationObject')->search($this->search->getQuery(false, true));
+
+    if ($request->getGetParameter('printReport'))
+    {
+      $this->setTemplate('printReportObjects');
+      $this->pager = new QubitSearchPager($resultSet);
+
+      $this->pager->setPage($request->page ? $request->page : 1);
+      $this->pager->setMaxPerPage($this->limit);
+      $this->pager->init();
+
+      return sfView::SUCCESS;
+    }
 
     // Page results
     $this->pager = new QubitSearchPager($resultSet);

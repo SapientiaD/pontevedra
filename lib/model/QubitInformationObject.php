@@ -68,6 +68,59 @@ class QubitInformationObject extends BaseInformationObject
 
     switch ($name)
     {
+      case 'ancestors':
+
+        if (!isset($this->values['ancestors']))
+        {
+          if ($this->new)
+          {
+            $this->values['ancestors'] = QubitQuery::create(array('self' => $this) + $options);
+          }
+          else
+          {
+            $criteria = new Criteria;
+
+            $crit0 = $criteria->getNewCriterion(QubitInformationObject::LFT, $this->lft, Criteria::LESS_THAN);
+            $crit1 = $criteria->getNewCriterion(QubitInformationObject::RGT, $this->rgt, Criteria::GREATER_THAN);
+            $crit2 = $criteria->getNewCriterion(QubitInformationObject::REPOSITORY_ID, $this->repositoryId);
+
+            $crit0->addAnd($crit1);
+            $crit0->addAnd($crit2);
+            $crit3 = $criteria->getNewCriterion(QubitInformationObject::ID, 1);
+
+            $crit0->addOr($crit3);
+
+            $criteria->add($crit0);
+
+            $this->addOrderByPreorder($criteria);
+            $this->values['ancestors'] = parent::get($criteria, array('self' => $this) + $options);
+          }
+        }
+
+        return $this->values['ancestors'];
+
+      case 'descendants':
+
+        if (!isset($this->values['descendants']))
+        {
+          if ($this->new)
+          {
+            $this->values['descendants'] = QubitQuery::create(array('self' => $this) + $options);
+          }
+          else
+          {
+            $criteria = new Criteria;
+            $criteria->add(QubitInformationObject::LFT, $this->lft, Criteria::GREATER_THAN)
+              ->add(QubitInformationObject::RGT, $this->rgt, Criteria::LESS_THAN)
+              ->add(QubitInformationObject::REPOSITORY_ID, $this->repositoryId);
+
+            $this->addOrderByPreorder($criteria);
+            $this->values['descendants'] = self::get($criteria, array('self' => $this) + $options);
+          }
+        }
+
+        return $this->values['descendants'];
+
       case 'formatName':
       case 'formatVersion':
       case 'formatRegistryKey':
@@ -122,7 +175,113 @@ class QubitInformationObject extends BaseInformationObject
 
         if (sfConfig::get('app_inherit_code_informationobject'))
         {
-          return $this->getInheritedReferenceCode();
+          if (!isset($this->identifier))
+          {
+            return;
+          }
+
+          // En el tema de la Deputación de Pontevedra
+          // Eliminamos el identificador de país y el de la institución y el esquema es
+          // muy específico
+          /**
+           * "-" después del código de referencia de los fondos
+           * "." después del código de referencia de secciones, divisiones de sección, series y subseries
+           * "-" antes del código de referencia de las Unidades documentales compuestas y
+           *     las Unidades documentales simples que NO desciendan de una unidad documental compuesta
+           * "/" antes del código de referencia de las Unidades documentales simples que desciendan de Unidades documentales compuestas
+           */
+          if (sfContext::getInstance()->getConfiguration()->isPluginEnabled('xeDepoPlugin'))
+          {
+            $identifier = "";
+            $ancestors = $this->ancestors->andSelf()->orderBy('lft');
+            $parent_level = 0;
+
+            foreach ($ancestors as $item)
+            {
+              if (isset($item->identifier))
+              {
+                switch ($item->levelOfDescriptionId)
+                {
+                  case QubitTerm::LEVEL_FONDO:
+                    $identifier .= $item->identifier . "-";
+
+                    break;
+
+                  case QubitTerm::LEVEL_SECCION:
+                  case QubitTerm::LEVEL_SECCION_DIVISION_1:
+                  case QubitTerm::LEVEL_SECCION_DIVISION_2:
+                  case QubitTerm::LEVEL_SECCION_DIVISION_3:
+                  case QubitTerm::LEVEL_SECCION_DIVISION_4:
+                  case QubitTerm::LEVEL_SERIE:
+                    $identifier .= $item->identifier . ".";
+
+                    break;
+
+                  case QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA:
+                    $identifier .= "-" . $item->identifier;
+
+                    break;
+
+                  case QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE:
+                    if ($parent_level == QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA)
+                    {
+                      $identifier .= "/" . $item->identifier;
+                    }
+                    else
+                    {
+                      $identifier .= "-" . $item->identifier;
+                    }
+
+                    break;
+
+                default:
+                  $identifier .= $item->identifier . ".";
+
+                  break;
+
+                }
+              }
+              $parent_level = $item->levelOfDescriptionId;
+            }
+
+            return $identifier;
+          }
+          else
+          {
+            $identifier = array();
+            $repository = null;
+
+            foreach ($this->ancestors->andSelf()->orderBy('lft') as $item)
+            {
+              if (isset($item->identifier))
+              {
+                $identifier[] = $item->identifier;
+              }
+
+              if (isset($item->repository))
+              {
+                $repository = $item->repository;
+              }
+            }
+            $identifier = implode(sfConfig::get('app_separator_character', '-'), $identifier);
+          }
+
+          if (isset($repository->identifier))
+          {
+            $identifier = "$repository->identifier $identifier";
+          }
+
+          if (isset($repository))
+          {
+            $countryCode = $repository->getCountryCode();
+
+            if (isset($countryCode))
+            {
+              $identifier = "$countryCode $identifier";
+            }
+          }
+
+          return $identifier;
         }
 
         return $this->identifier;
@@ -200,13 +359,279 @@ class QubitInformationObject extends BaseInformationObject
 
   protected function insert($connection = null)
   {
-    if (!isset($this->slug))
+    if (!$this->institutionResponsibleIdentifier)
     {
-      $this->slug = $this->generateSlug();
+      $this->institutionResponsibleIdentifier = self::generateInstitutionIdentifier(true);
     }
 
-    return parent::insert($connection);
+    if (!$this->repositoryId)
+    {
+      $this->repositoryId = $this->getRepositoryIdByParent();
+    }
+
+    if (!isset($this->slug))
+    {
+      $this->slug = QubitSlug::slugify($this->__get('title', array('sourceCulture' => true)) . "-" . $this->institutionResponsibleIdentifier);
+    }
+
+    $this->disableNestedSetUpdating = true;
+
+    parent::insert($connection);
+
+    try
+    {
+      $this->updateNestedSetAfterInsert();
+    }
+    catch (Exception $exc)
+    {
+      throw new sfException("ERROR AL ACTUALIZAR NESTED SET DE ID:" . $this->id . "\n" . $exc);
+    }
+
+   return $this;
   }
+
+  /************************/
+  /* Update nested set always after insert a children as the last right sibling */
+  private function updateNestedSetAfterInsert()
+  {
+    $conn = Propel::getConnection();
+
+    if ($this->id != QubitInformationObject::ROOT_ID)
+    {
+      $parent = QubitInformationObject::getById($this->parentId);
+
+      $conn->beginTransaction();
+
+      try
+      {
+        $sql  = ' UPDATE information_object ';
+        $sql .= ' SET lft = lft + 2';
+        $sql .= ' WHERE lft >= ' . $parent->rgt;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE information_object ';
+        $sql .= ' SET rgt = rgt + 2';
+        $sql .= ' WHERE rgt >= ' . $parent->rgt;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE information_object ';
+        $sql .= ' SET lft = ' . $parent->rgt;
+        $sql .= ' , rgt = lft + 1 ';
+        $sql .= ' WHERE id = '.$this->id;
+        $conn->exec($sql);
+
+        /**
+         * maxrgt es el máximo valor de rgt + 1, el id = 1 es padre de todos
+         * maxrgt_repo es el máximo valor de rgt +1, dentro del repositorio donde se está actualizando
+         * actual_maxrgt es el valor rgt del padre de todos (id = 1)
+         * Sólo es necesario actualizar cuando el maxrgt_repo sea mayor o igual que actual_maxrgt
+         */
+        $sql  = ' SET @maxrgt = (SELECT max(rgt) FROM information_object WHERE id <> 1) + 1 ;';
+        $sql .= ' SET @maxrgt_repo = (SELECT max(rgt) FROM information_object WHERE id <> 1 AND repository_id = ' . $this->repositoryId . ' );';
+        $sql .= ' SET @actual_maxrgt = (SELECT rgt FROM information_object WHERE id=1);';
+        $sql .= ' UPDATE information_object SET rgt = @maxrgt WHERE id = 1 AND @actual_maxrgt <= @maxrgt_repo';
+
+        $conn->exec($sql);
+      }
+      catch (PDOException $e)
+      {
+        $conn->rollback();
+        throw new sfException($e);
+      }
+
+      $conn->commit();
+    }
+    else
+    {// Insert the root element
+      $conn->beginTransaction();
+      try
+      {
+        $sql  = ' UPDATE information_object ';
+        $sql .= ' SET lft = 1, rgt = 2';
+        $sql .= ' WHERE id = 1';
+
+        $conn->exec($sql);
+      }
+      catch (PDOException $ex)
+      {
+        $conn->rollBack();
+        throw new Exception($ex);
+      }
+
+      $conn->commit();
+    }
+
+    return $this;
+  }
+
+  /*************/
+
+  public function fixNestedSet($param)
+  {
+    return $this->updateNestedSetAfterInsert();
+  }
+
+  /**************/
+
+  /******************/
+  /** Los métodos siguientes sustituyen los del objeto padre BaseInformationObject
+   * y sólo tienen sentido si el repositoryId no está vacío y se considera que los
+   * descendientes tienen que estar en la misma institución
+   */
+
+  /**
+   *
+   * @param Criteria $criteria
+   * @return Criteria
+   */
+  public function addAncestorsCriteria(Criteria $criteria)
+  {
+    if ($this->repositoryId != NULL)
+    {
+      return $criteria->add(QubitInformationObject::LFT, $this->lft, Criteria::LESS_THAN)
+        ->add(QubitInformationObject::RGT, $this->rgt, Criteria::GREATER_THAN)
+        ->add(QubitInformationObject::REPOSITORY_ID, $this->repositoryId, Criteria::EQUAL);
+    }
+    else
+    {
+      return parent::addAncestorsCriteria($criteria);
+    }
+  }
+
+  /**
+   *
+   * @param Criteria $criteria
+   * @return Criteria
+   */
+  public function addDescendantsCriteria(Criteria $criteria)
+  {
+    if ($this->repositoryId != NULL)
+    {
+      return $criteria->add(QubitInformationObject::LFT, $this->lft, Criteria::GREATER_THAN)
+        ->add(QubitInformationObject::RGT, $this->rgt, Criteria::LESS_THAN)
+        ->add(QubitInformationObject::REPOSITORY_ID, $this->repositoryId, Criteria::EQUAL);
+    }
+    else
+    {
+      return parent::addDescendantsCriteria($criteria);
+    }
+  }
+
+  /******************/
+
+  protected function update($connection = null)
+  {
+    $flagUpdateNestedSetAfterUpdate = false;
+
+    // Update nested set keys only if parent id has changed
+    if (isset($this->values['parentId']))
+    {
+      // Get the "original" parentId before any updates
+      $offset = 0;
+      $originalParentId = null;
+      foreach ($this->tables as $table)
+      {
+        foreach ($table->getColumns() as $column)
+        {
+          if ('parentId' == $column->getPhpName())
+          {
+            $originalParentId = $this->row[$offset];
+
+            break;
+          }
+          $offset++;
+        }
+      }
+
+      // If updated value of parentId is different then original value,
+      // update the nested set
+      if ($originalParentId != $this->values['parentId'])
+      {
+        $this->disableNestedSetUpdating = true;
+        $flagUpdateNestedSetAfterUpdate = true;
+      }
+    }
+
+    parent::update($connection);
+
+    if ($flagUpdateNestedSetAfterUpdate)
+    {
+      $this->updateNestedSetAfterMove();
+    }
+    return $this;
+  }
+
+  /************************/
+
+  protected function updateNestedSetAfterMove()
+  {
+    $conn = Propel::getConnection();
+
+    if ($this->id != QubitInformationObject::ROOT_ID)
+    {
+      $parent = QubitInformationObject::getById($this->parentId);
+
+      $newpos   = $parent->rgt;
+      $width    = $this->rgt - $this->lft + 1;
+      $distance = $parent->rgt - $this->lft;
+      $tmppos   = $this->lft;
+
+      $conn->beginTransaction();
+      try
+      {
+        if ($distance < 0)
+        {
+          $distance -= $width;
+          $tmppos += $width;
+        }
+
+        $sql  = ' UPDATE information_object ';
+        $sql .= ' SET lft = lft + ' . $width;
+        $sql .= ' WHERE lft >= ' . $newpos;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE information_object ';
+        $sql .= ' SET rgt = rgt + ' . $width;
+        $sql .= ' WHERE rgt >= ' . $newpos;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE information_object ';
+        $sql .= ' SET lft = lft + ' . $distance;
+        $sql .= ' , rgt = rgt + ' . $distance;
+        $sql .= ' WHERE lft >= ' . $tmppos;
+        $sql .= '   AND rgt < (' . $tmppos . ' + ' . $width . ')';
+        $sql .= '   AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE information_object ';
+        $sql .= ' SET lft = lft - ' . $width;
+        $sql .= ' WHERE lft > ' . $this->rgt;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE information_object ';
+        $sql .= ' SET rgt = rgt - ' . $width;
+        $sql .= ' WHERE rgt > ' . $this->rgt;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+      }
+      catch (PDOException $e)
+      {
+        $conn->rollback();
+        throw new sfException($e);
+      }
+
+      $conn->commit();
+    }
+
+    return $this;
+  }
+
+  /*************/
 
   public function save($connection = null)
   {
@@ -229,128 +654,115 @@ class QubitInformationObject extends BaseInformationObject
       $log->save();
     }
 
-    // Save child information objects
-    foreach ($this->informationObjectsRelatedByparentId->transient as $item)
+    if ($connection === null)
     {
-      // TODO Needed if $this is new, should be transparent.
-      // Do not add them to the search index on creation as
-      // they will be added when $this is updated as part of
-      // their descendants in arElasticSearchInformationObject.
-      $item->indexOnSave = false;
-      $item->parent = $this;
-      $item->save($connection);
+      $connection = Propel::getConnection();
     }
 
-    // Save updated related events (update search index after updating all
-    // related objects that are included in the index document)
-    foreach ($this->eventsRelatedByobjectId as $item)
+    $connection->beginTransaction();
+    try
     {
-      $item->indexOnSave = false;
-
-      // TODO Needed if $this is new, should be transparent
-      $item->object = $this;
-      $item->save($connection);
-    }
-
-    // Save new digital objects
-    // TODO Allow adding additional digital objects as derivatives
-    foreach ($this->digitalObjectsRelatedByobjectId as $item)
-    {
-      $item->indexOnSave = false;
-
-      // TODO Needed if $this is new, should be transparent
-      $item->object = $this;
-      $item->save($connection);
-
-      break; // Save only one digital object per information object
-    }
-
-    // Save new premis objects
-    foreach ($this->premisObjects as $item)
-    {
-      // TODO Needed if $this is new, should be transparent
-      $item->informationObject = $this;
-      $item->save($connection);
-
-      break; // Save only one premis object per information object
-    }
-
-    // Save updated Status
-    $hasPubStatus = false;
-    foreach ($this->statuss as $item)
-    {
-      if (QubitTerm::STATUS_TYPE_PUBLICATION_ID == $item->typeId)
+      // _All_ information objects, with the exception of ROOT, should have a
+      // parent_id
+      if ((empty($this->parent) && empty($this->parentId)) && $this->id != QubitInformationObject::ROOT_ID)
       {
-        $hasPubStatus = true;
+        $this->parentId = QubitInformationObject::ROOT_ID;
       }
 
-      $item->indexOnSave = false;
+      parent::save($connection);
 
-      // TODO Needed if $this is new, should be transparent
-      $item->object = $this;
-
-      $item->save($connection);
-    }
-
-    // Force a publication status
-    if ($this->id != QubitInformationObject::ROOT_ID && !$hasPubStatus)
-    {
-      $status = new QubitStatus;
-      $status->objectId = $this->id;
-      $status->typeId = QubitTerm::STATUS_TYPE_PUBLICATION_ID;
-      $status->statusId = sfConfig::get('app_defaultPubStatus', QubitTerm::PUBLICATION_STATUS_DRAFT_ID);
-      $status->indexOnSave = false;
-
-      $status->save($connection);
-    }
-
-    // Maintain siblings order when the nested set update is disabled.
-    // Add a placeholder lft value incrementing the max lft value from
-    // the resource's siblings. This placeholder will overlap with the
-    // parent's rgt value until the nested set is rebuilt.
-    if ($this->disableNestedSetUpdating && !isset($this->lft))
-    {
-      if (!isset($connection))
+      // Save child information objects
+      foreach ($this->informationObjectsRelatedByparentId->transient as $item)
       {
-        $connection = Propel::getConnection();
-      }
+        // TODO Needed if $this is new, should be transparent
+        $item->parent = $this;
 
-      $connection->beginTransaction();
-
-      try
-      {
-        $sql  = 'SELECT MAX('.QubitInformationObject::LFT.')';
-        $sql .= ' FROM '.QubitInformationObject::TABLE_NAME;
-
-        if (isset($this->parentId))
+        try
         {
-          $sql .= ' WHERE '.QubitInformationObject::PARENT_ID;
-          $sql .= ' = '.$this->parentId;
+          $item->save($connection);
+        }
+        catch (PropelException $e)
+        {
+          throw new sfException("   ERROR EN: QubitInformationObject->save() [A]   - ".$e);
+        }
+      }
+
+      // Save updated related events (update search index after updating all
+      // related objects that are included in the index document)
+      foreach ($this->eventsRelatedByobjectId as $item)
+      {
+        $item->indexOnSave = false;
+
+        // TODO Needed if $this is new, should be transparent
+        $item->object = $this;
+
+        try
+        {
+          $item->save($connection);
+        }
+        catch (PropelException $e)
+        {
+          throw new sfException("   ERROR EN: QubitInformationObject->save() [B]  - ".$e);
+        }
+      }
+
+      // Save new digital objects
+      // TODO Allow adding additional digital objects as derivatives
+      foreach ($this->digitalObjectsRelatedByobjectId as $item)
+      {
+        $item->indexOnSave = false;
+
+        // TODO Needed if $this is new, should be transparent
+        $item->object = $this;
+
+        try
+        {
+          $item->save($connection);
+        }
+        catch (PropelException $e)
+        {
+          throw new sfException("   ERROR EN: QubitInformationObject->save() [C]  - ".$e);
         }
 
-        $statement = $connection->prepare($sql);
-        $statement->execute();
-        $maxLft = $statement->fetchColumn();
-  
-        $sql  = 'UPDATE '.QubitInformationObject::TABLE_NAME;
-        $sql .= ' SET '.QubitInformationObject::LFT.' = '.($maxLft + 1);
-        $sql .= ' WHERE '.QubitInformationObject::ID.' = '.$this->id;
-          
-        $connection->exec($sql);
-
-        $connection->commit();
+        break; // Save only one digital object per information object
       }
-      catch (Exception $e)
+
+      // Save updated Status
+      $hasPubStatus = false;
+      foreach ($this->statuss as $item)
       {
-        $connection->rollBack();
+        if (QubitTerm::STATUS_TYPE_PUBLICATION_ID == $item->typeId)
+        {
+          $hasPubStatus = true;
+        }
 
-        throw $e;
+        $item->indexOnSave = false;
+
+        // TODO Needed if $this is new, should be transparent
+        $item->object = $this;
+
+        $item->save($connection);
       }
-    }
 
-    if ($this->indexOnSave)
+      // Force a publication status
+      if ($this->id != QubitInformationObject::ROOT_ID && !$hasPubStatus)
+      {
+        $status = new QubitStatus;
+        $status->objectId = $this->id;
+        $status->typeId = QubitTerm::STATUS_TYPE_PUBLICATION_ID;
+        $status->statusId = sfConfig::get('app_defaultPubStatus', QubitTerm::PUBLICATION_STATUS_DRAFT_ID);
+        $status->indexOnSave = false;
+
+        $status->save($connection);
+      }
+
+      QubitSearch::getInstance()->update($this);
+      $connection->commit();
+    }
+    catch (Exception $ex)
     {
-      QubitSearch::getInstance()->update($this, array('updateDescendants' => true));
+      $connection->rollback();
+      throw $ex;
     }
 
     return $this;
@@ -422,9 +834,150 @@ class QubitInformationObject extends BaseInformationObject
       unlink($path);
     }
 
+    // Record in OaiDeleted the Information Object if status is published
+    if ($this->getPublicationStatus()->statusId == QubitTerm::PUBLICATION_STATUS_PUBLISHED_ID)
+    {
+      QubitOaiDeleted::oaiDelete($this->institutionResponsibleIdentifier);
+    }
+
+    // Delete in Digitalized
+    // QubitDigitalized::removeDigitalizedIO($this->id);
+
     QubitSearch::getInstance()->delete($this);
 
     parent::delete($connection);
+  }
+
+  /**
+   *
+   * @param type $connection
+   * @return \QubitInformationObject
+   */
+  protected function deleteFromNestedSet($connection = null)
+  {
+    if (!isset($connection))
+    {
+      $connection = QubitTransactionFilter::getConnection(QubitInformationObject::DATABASE_NAME);
+    }
+
+    $delta = $this->rgt - $this->lft + 1;
+
+    $statement = $connection->prepare('
+      UPDATE '.QubitInformationObject::TABLE_NAME.'
+      SET '.QubitInformationObject::LFT.' = '.QubitInformationObject::LFT.' - ?
+      WHERE '.QubitInformationObject::LFT.' >= ?
+       AND '.QubitInformationObject::REPOSITORY_ID.' = ?');
+    $statement->execute(array($delta, $this->rgt, $this->repositoryId));
+
+    $statement = $connection->prepare('
+      UPDATE '.QubitInformationObject::TABLE_NAME.'
+      SET '.QubitInformationObject::RGT.' = '.QubitInformationObject::RGT.' - ?
+      WHERE '.QubitInformationObject::RGT.' >= ?
+        AND '.QubitInformationObject::REPOSITORY_ID.' = ?');
+    $statement->execute(array($delta, $this->rgt, $this->repositoryId));
+
+    return $this;
+  }
+
+  /**
+   * * IN SUBSTITUTION OF THE ORIGINAL METHOD IN ORM TO USE REPOSITORY_ID AS SCOPE
+   * @param type $destLeft
+   * @param PropelPDO $con
+   * @throws PropelException
+   */
+  protected function moveSubtreeTo($destLeft, PropelPDO $con = null)
+  {
+    $left  = $this->lft;
+    $right = $this->rgt;
+
+    $treeSize = $right - $left +1;
+
+    if ($con === null)
+    {
+      $con = Propel::getConnection();
+    }
+
+    $con->beginTransaction();
+
+    try
+    {
+      // make room next to the target for the subtree
+      $this->shiftRLValuesRepo($treeSize, $destLeft, null, $con, $this->repositoryId);
+
+      if ($left >= $destLeft) // src was shifted too?
+      {
+        $left += $treeSize;
+        $right += $treeSize;
+      }
+
+      // move the subtree to the target
+      $this->shiftRLValuesRepo($destLeft - $left, $left, $right, $con, $this->repositoryId);
+
+      // remove the empty room at the previous location of the subtree
+      $this->shiftRLValuesRepo(-$treeSize, $right + 1, null, $con, $this->repositoryId);
+
+      // update all loaded nodes
+      // self::updateLoadedNodes(null, $con);
+
+      $con->commit();
+    }
+    catch (PropelException $e)
+    {
+      $con->rollback();
+
+      throw $e;
+    }
+  }
+
+  /**
+   *
+   * IN SUBSTITUTION OF THE ORIGINAL METHOD IN ORM TO USE REPOSITORY_ID AS SCOPE
+   * Adds $delta to all L and R values that are >= $first and <= $last.
+   * '$delta' can also be negative.
+   *
+   * @param int $delta Value to be shifted by, can be negative
+   * @param int $first First node to be shifted
+   * @param int $last Last node to be shifted (optional)
+   * @param PropelPDO $con Connection to use.
+   */
+  protected function shiftRLValuesRepo($delta, $first, $last = null, PropelPDO $con = null, $repositoryId)
+  {
+    if ($con === null)
+    {
+      $con = Propel::getConnection();
+    }
+
+    // Shift left column values
+    $whereCriteria = new Criteria;
+    $criterion = $whereCriteria->getNewCriterion(QubitInformationObject::LFT, $first, Criteria::GREATER_EQUAL);
+    if (null !== $last)
+    {
+      $criterion->addAnd($whereCriteria->getNewCriterion(QubitInformationObject::LFT, $last, Criteria::LESS_EQUAL));
+    }
+    $criterion2 = $whereCriteria->getNewCriterion(QubitInformationObject::REPOSITORY_ID, $repositoryId);
+    $whereCriteria->add($criterion);
+    $whereCriteria->addAnd($criterion2);
+
+    $valuesCriteria = new Criteria;
+    $valuesCriteria->add(QubitInformationObject::LFT, array('raw' => QubitInformationObject::LFT . ' + ?', 'value' => $delta), Criteria::CUSTOM_EQUAL);
+
+    BasePeer::doUpdate($whereCriteria, $valuesCriteria, $con);
+
+    // Shift right column values
+    $whereCriteria = new Criteria;
+    $criterion = $whereCriteria->getNewCriterion(QubitInformationObject::RGT, $first, Criteria::GREATER_EQUAL);
+    if (null !== $last)
+    {
+      $criterion->addAnd($whereCriteria->getNewCriterion(QubitInformationObject::RGT, $last, Criteria::LESS_EQUAL));
+    }
+    $criterion2 = $whereCriteria->getNewCriterion(QubitInformationObject::REPOSITORY_ID, $repositoryId);
+    $whereCriteria->add($criterion);
+    $whereCriteria->addAnd($criterion2);
+
+    $valuesCriteria = new Criteria;
+    $valuesCriteria->add(QubitInformationObject::RGT, array('raw' => QubitInformationObject::RGT . ' + ?', 'value' => $delta), Criteria::CUSTOM_EQUAL);
+
+    BasePeer::doUpdate($whereCriteria, $valuesCriteria, $con);
   }
 
   /**
@@ -445,6 +998,43 @@ class QubitInformationObject extends BaseInformationObject
       }
     }
   }
+
+  /***********/
+
+  public static function countUpdatedRecords($from = '', $until = '', $set = '')
+  {
+    $criteria = new Criteria;
+
+    $criteria->addJoin(QubitInformationObject::ID, QubitStatus::OBJECT_ID);
+    $criteria->add(QubitStatus::STATUS_ID, QubitTerm::PUBLICATION_STATUS_PUBLISHED_ID);
+
+    $criteria->addJoin(QubitInformationObject::ID, QubitObject::ID);
+
+    if ($from != '')
+    {
+      $criteria->add(QubitObject::UPDATED_AT, $from, Criteria::GREATER_EQUAL);
+    }
+
+    if ($until != '')
+    {
+      $criteria->addAnd(QubitObject::UPDATED_AT, $until, Criteria::LESS_EQUAL);
+    }
+
+    if ($set != '')
+    {
+      $criteria->add(QubitInformationObject::LFT, $set['lft'], Criteria::GREATER_EQUAL);
+      $criteria->add(QubitInformationObject::RGT, $set['rgt'], Criteria::LESS_EQUAL);
+    }
+
+    $criteria->add(QubitInformationObject::PARENT_ID, null, Criteria::ISNOTNULL);
+
+    $criteria->addAscendingOrderByColumn(QubitObject::UPDATED_AT);
+
+    $c2 = clone $criteria;
+
+    return BasePeer::doCount($c2)->fetchColumn(0);
+  }
+
 
   /**
    * Return all keymap entries associated with this object.
@@ -481,54 +1071,50 @@ class QubitInformationObject extends BaseInformationObject
 
   /**
    * Get all information objects updated between two dates
-   *
-   * @return array  collection of QubitInformationObjects and remaining object count
+   * @date from, the inferior limit date
+   * @date util, the superior limit date
+   * @return QubitQuery collection of QubitInformationObjects
    */
-  public static function getUpdatedRecords($options = array())
+  public static function getUpdatedRecords($from = '', $until = '', $offset = 0, $limit = 10, $set = '')
   {
     $criteria = new Criteria;
+
     $criteria->addJoin(QubitInformationObject::ID, QubitStatus::OBJECT_ID);
     $criteria->add(QubitStatus::STATUS_ID, QubitTerm::PUBLICATION_STATUS_PUBLISHED_ID);
+    $cS = $criteria->getNewCriterion(QubitInformationObject::LEVEL_OF_DESCRIPTION_ID, QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE, Criteria::EQUAL);
+    $cC = $criteria->getNewCriterion(QubitInformationObject::LEVEL_OF_DESCRIPTION_ID, QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA, Criteria::EQUAL);
+    $cS->addOr($cC);
+    $criteria->addAnd($cS);
+
+    //$criteria->add(QubitInformationObject::LEVEL_OF_DESCRIPTION_ID, QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE);
+
     $criteria->addJoin(QubitInformationObject::ID, QubitObject::ID);
 
-    if (!empty($options['from']))
+    if ($from != '')
     {
-      $criteria->add(QubitObject::UPDATED_AT, $options['from'], Criteria::GREATER_EQUAL);
+      $criteria->add(QubitObject::UPDATED_AT, $from, Criteria::GREATER_EQUAL);
     }
 
-    if (!empty($options['until']))
+    if ($until != '')
     {
-      $criteria->addAnd(QubitObject::UPDATED_AT, $options['until'], Criteria::LESS_EQUAL);
+      $criteria->addAnd(QubitObject::UPDATED_AT, $until, Criteria::LESS_EQUAL);
     }
 
-    if (!empty($options['set']))
+    if ($set != '')
     {
-      $options['set']->apply($criteria);
+      $criteria->add(QubitInformationObject::LFT, $set['lft'], Criteria::GREATER_EQUAL);
+      $criteria->add(QubitInformationObject::RGT, $set['rgt'], Criteria::LESS_EQUAL);
+      $criteria->add(QubitInformationObject::REPOSITORY_ID, $set['repositoryId'], Criteria::EQUAL);
     }
 
-    if (!empty($options['topLevel']))
-    {
-      $criteria->add(QubitInformationObject::PARENT_ID, QubitInformationObject::ROOT_ID);
-    }
-
-    $criteria->addAscendingOrderByColumn(QubitObject::UPDATED_AT);
-
-    if (empty($options['offset']))
-    {
-      $options['offset'] = 0;
-    }
-
-    if (empty($options['limit']))
-    {
-      $options['limit'] = 10;
-    }
+    $criteria->add(QubitInformationObject::PARENT_ID, null, Criteria::ISNOTNULL);
 
     $c2 = clone $criteria;
     $count = BasePeer::doCount($c2)->fetchColumn(0);
-    $remaining = $count - ($options['offset'] + $options['limit']);
+    $remaining = $count - ($offset + $limit);
 
-    $criteria->setOffset($options['offset']);
-    $criteria->setLimit($options['limit']);
+    $criteria->setOffset($offset);
+    $criteria->setLimit($limit);
 
     return array(
       'data'      => QubitInformationObject::get($criteria),
@@ -557,6 +1143,40 @@ class QubitInformationObject extends BaseInformationObject
   public function getMediaTypes()
   {
     //TO DO: get via linked digital objects & physical objects
+  }
+
+  /**
+   * Gets repositoryId by inheritance.
+   *
+   * If parentId is not defined, or don't exist record with this id,
+   * return QubitRepository::ROOT_ID. RepositoryId is needed to ensure the
+   * scopes in nested set don't break
+   *
+   *
+   */
+  public function getRepositoryIdByParent()
+  {
+    if ($this->id == QubitInformationObject::ROOT_ID)
+    {
+      return NULL;
+    }
+    if ($this->parentId)
+    {
+      $parent = QubitInformationObject::getById($this->parentId);
+
+      if (($parent instanceof QubitInformationObject) && ($parent->id != QubitInformationObject::ROOT_ID))
+      {
+        return $parent->repositoryId;
+      }
+      else
+      {
+       return QubitRepository::ROOT_ID;
+      }
+    }
+    else
+    {
+     return QubitRepository::ROOT_ID;
+    }
   }
 
   public function getRepositoryCountry()
@@ -788,37 +1408,15 @@ class QubitInformationObject extends BaseInformationObject
     // For a node with no children: rgt = (lft+1);
     // therefore search for nodes with: rgt > (lft+1)
     $criteria = new Criteria;
-    $criteria->add(QubitInformationObject::RGT, QubitInformationObject::RGT.' > ('.QubitInformationObject::LFT.' + 1)', Criteria::CUSTOM);
-    $criteria->add(QubitInformationObject::PARENT_ID, QubitInformationObject::ROOT_ID);
+    $criteria->addAlias('parent', QubitInformationObject::TABLE_NAME);
+    $criteria->addJoin(QubitInformationObject::PARENT_ID, 'parent.id');
 
-    if (isset($options['filterDrafts']) && $options['filterDrafts'])
-    {
-      $criteria = QubitAcl::addFilterDraftsCriteria($criteria);
-    }
+    // For a node with no children: rgt = (lft+1); therefore search for nodes
+    // with: rgt > (lft+1)
+    $criteria->add(QubitInformationObject::RGT, QubitInformationObject::RGT . ' > (' . QubitInformationObject::LFT . ' + 1)', Criteria::CUSTOM);
+    $criteria->add('parent.lft', 1);
 
-    if (empty($options['offset']))
-    {
-      $options['offset'] = 0;
-    }
-
-    if (empty($options['limit']))
-    {
-      $options['limit'] = 10;
-    }
-
-    $c2 = clone $criteria;
-    $count = BasePeer::doCount($c2)->fetchColumn(0);
-    $remaining = $count - ($options['offset'] + $options['limit']);
-    $remaining = ($remaining < 0) ? 0 : $remaining;
-
-    $criteria->setOffset($options['offset']);
-    $criteria->setLimit($options['limit']);
-
-    return array(
-      'data' => QubitInformationObject::get($criteria),
-      'count' => $count,
-      'remaining' => $remaining
-    );
+    return QubitInformationObject::get($criteria);
   }
 
   public function getCollectionRoot()
@@ -3260,5 +3858,147 @@ class QubitInformationObject extends BaseInformationObject
     $counter = self::getIdentifierCounter();
     $counterValue = $counter->getValue(array('sourceCulture' => true));
     return Qubit::generateIdentifierFromCounterAndMask($counterValue, sfConfig::get('app_identifier_mask', ''));
+  }
+
+  public static function getInstitutionIdentifierNumber($incrementCounter)
+  {
+    $setting = QubitSetting::getByName('institution_identifier_counter');
+
+    if ($incrementCounter)
+    {
+      $setting->value = $setting->getValue() + 1;
+      $setting->save();
+
+      return (str_pad($setting->getValue(),8,'0',STR_PAD_LEFT));
+    }
+
+    return (str_pad((int)($setting->getValue() + 1),8,'0',STR_PAD_LEFT));
+  }
+
+  public static function generateInstitutionIdentifier($incrementCounter = false)
+  {
+    return preg_replace_callback('/([#%])([A-z]+)/', function($match) use ($incrementCounter)
+    {
+      if ('%' == $match[1])
+      {
+        return strftime('%'.$match[2]);
+      }
+      else if ('#' == $match[1])
+      {
+        if (0 < preg_match('/^i+$/', $match[2], $matches))
+        {
+          $pad = strlen($matches[0]);
+          $number = QubitInformationObject::getInstitutionIdentifierNumber($incrementCounter);
+
+          return str_pad($number, $pad, 0, STR_PAD_LEFT);
+          // return sprintf('%0' . $pad . 'd', $number);
+        }
+        else
+        {
+          return $match[2];
+        }
+      }
+    }, QubitSetting::getByName('institution_identifier_mask'));
+  }
+
+  /**
+   * Check if this informationObject is digitalized
+   * @param boolean $local_only If local_only = TRUE, checks only in Digitalized table, not in remote system
+   * @return TRUE / FALSE
+   */
+  public function digitalized($local_only = FALSE)
+  {
+    $criteria = new Criteria;
+    $criteria->add(QubitDigitalized::ID, $this->id);
+
+    if (NULL == QubitDigitalized::get($criteria)->current())
+    {
+      if ($local_only)
+      {
+        return FALSE;
+      }
+      else
+      {
+        return QubitDigitalized::checkRemoteDigitalized($this);
+      }
+    }
+    else
+    {
+      return TRUE;
+    }
+  }
+
+  /**
+   * Check if this informationObject is highlight
+   * @return TRUE / FALSE
+   */
+  public function highlight()
+  {
+    $criteria = new Criteria;
+    $criteria->add(QubitHighlight::ID, $this->id);
+
+    if (NULL == QubitHighlight::get($criteria)->current())
+    {
+      return FALSE;
+    }
+    else
+    {
+      return TRUE;
+    }
+  }
+
+  /**
+   *
+   * @return FALSE for not defined copyright or copyright with restriction FALSE
+   *         TRUE for copyright with restriction TRUE
+   */
+  public function validCopyright()
+  {
+    foreach($this->getRights() as $rights)
+    {
+      if ($rights->object->basisId == QubitTerm::RIGHT_BASIS_COPYRIGHT_ID)
+      {
+        foreach($rights->object->grantedRights as $grantedRight)
+        {
+          return $grantedRight->restriction;
+        }
+      }
+    }
+
+    if ($this->parentId == QubitInformationObject::ROOT_ID)
+    {
+      // For not defined copyright, is protected
+      return FALSE;
+    }
+    else
+    {
+      return QubitInformationObject::getById($this->parentId)->validCopyright();
+    }
+  }
+
+  public static function getPrimaryContactByPDO($actorId)
+  {
+    $sql = ' SELECT '
+         . 'contact_person,'
+         . 'first_surname,'
+         . 'second_surname,'
+         . 'institution,'
+         . 'department,'
+         . 'street_address,'
+         . 'website,'
+         . 'email,'
+         . 'telephone,'
+         . 'fax,'
+         . 'postal_code,'
+         . 'source_culture,'
+         . 'city,'
+         . 'region';
+    $sql .= ' FROM '.QubitContactInformation::TABLE_NAME;
+    $sql .= ' JOIN '.QubitContactInformationI18n::TABLE_NAME;
+    $sql .= ' WHERE actor_id = '.$actorId
+         .' AND '.QubitContactInformation::ID.' = '.QubitContactInformationI18n::ID
+         .' AND primary_contact = 1';
+
+    return QubitPdo::fetchOne($sql);
   }
 }

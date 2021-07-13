@@ -26,16 +26,65 @@ class arElasticSearchOtherName extends arElasticSearchModelBase
     $serialized['sourceCulture'] = $object->source_culture;
     $serialized['i18n'] = self::serializeI18ns($object->id, array('QubitOtherName'));
 
-    // Serialize type term
-    if (!empty($object->type_id))
+    return $serialized;
+  }
+
+  public static function bulkSerialize($objectIds, $cache = false)
+  {
+    if (empty($objectIds))
     {
-      $serialized['type'] = ['i18n' => arElasticSearchModelBase::serializeI18ns(
-        $object->type_id,
-        array('QubitTerm'),
-        array('fields' => array('name'))
-      )];
+      return [];
     }
 
-    return $serialized;
+    self::$conn = Propel::getConnection();
+
+    /* Cache */
+    if ($cache)
+    {
+      $allObjectIds = $objectIds;
+      $objectIds = self::bulkSerializeGetUncachedIds($allObjectIds);
+
+      if (empty($objectIds))
+      {
+        return self::bulkSerializeGetCache($allObjectIds);
+      }
+    }
+
+    $serials = [];
+    $objects = [];
+
+    /* OtherName */
+    $sql = 'SELECT *
+            FROM ' . QubitOtherName::TABLE_NAME . ' node
+            WHERE node.id IN (' . implode(',', $objectIds) . ')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $object)
+    {
+      $object->id = intval($object->id);
+      $objects[$object->id] = $object;
+      $serials[$object->id] = [
+        'sourceCulture' => $object->source_culture
+      ];
+    }
+
+    $i18ns = self::bulkSerializeI18nsSql($objectIds, array('QubitOtherName'));
+
+    foreach ($serials as $id => &$serial)
+    {
+      $serial['i18n'] = $i18ns[$id];
+    }
+
+    if ($cache)
+    {
+      self::bulkSerializePopulateCache($serials);
+      return self::bulkSerializeGetCache($allObjectIds);
+    }
+    else
+    {
+      return $serials;
+    }
   }
 }

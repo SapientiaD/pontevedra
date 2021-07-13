@@ -1,0 +1,8 @@
+propel:
+  _attributes: { package: plugins.arOaiPlugin.lib.model }
+
+  oai_deleted:
+    institution_identifier: varchar(255)
+    created_at:
+    _indexes:
+      1: [institution_identifier]

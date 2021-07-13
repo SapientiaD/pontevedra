@@ -1,0 +1,26 @@
+
+.field_print h3{
+    margin: 0.3em 0.3em 0.3em 0.5em;
+}
+.field_print div{
+    margin: 0.3em 0.3em 0.3em 1em;
+}
+
+@media print {
+    body.loanList, body.loan.advanced, body.search.advanced {
+        font-size: 11px;
+        .search-params {
+            border-bottom: solid 1px black;
+            padding-bottom: 10px;
+        }
+        .search-result {
+            border-bottom: solid 1px black;
+            margin: 21px 0px;
+            padding-bottom: 10px;
+            page-break-inside: avoid;
+            .title {
+                font-weight: bold;
+            }
+        }
+    }
+}

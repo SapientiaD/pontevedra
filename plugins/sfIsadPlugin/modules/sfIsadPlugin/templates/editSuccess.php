@@ -34,7 +34,7 @@
 
       <fieldset class="collapsible collapsed" id="identityArea">
 
-        <legend><?php echo __('Identity area') ?></legend>
+        <legend><?php echo __('1. Identity area') ?></legend>
 
         <?php echo render_show(__('Reference code'), render_value($isad->referenceCode)) ?>
 
@@ -67,7 +67,7 @@
 
       <fieldset class="collapsible collapsed" id="contextArea">
 
-        <legend><?php echo __('Context area') ?></legend>
+        <legend><?php echo __('2. Context area') ?></legend>
 
         <div class="form-item">
           <?php echo $form->creators
@@ -102,7 +102,7 @@
 
       <fieldset class="collapsible collapsed" id="contentAndStructureArea">
 
-        <legend><?php echo __('Content and structure area') ?></legend>
+        <legend><?php echo __('3. Content and structure area') ?></legend>
 
         <?php echo render_field($form->scopeAndContent
           ->help(__('Give a summary of the scope (such as, time periods, geography) and content, (such as documentary forms, subject matter, administrative processes) of the unit of description, appropriate to the level of description. (ISAD 3.3.1)')), $resource, array('class' => 'resizable')) ?>
@@ -122,7 +122,7 @@
 
       <fieldset class="collapsible collapsed" id="conditionsOfAccessAndUseArea">
 
-        <legend><?php echo __('Conditions of access and use area') ?></legend>
+        <legend><?php echo __('4. Conditions of access and use area') ?></legend>
 
         <?php echo render_field($form->accessConditions
           ->help(__('Specify the law or legal status, contract, regulation or policy that affects access to the unit of description. Indicate the extent of the period of closure and the date at which the material will open when appropriate. (ISAD 3.4.1)'))
@@ -157,7 +157,7 @@
 
       <fieldset class="collapsible collapsed" id="alliedMaterialsArea">
 
-        <legend><?php echo __('Allied materials area') ?></legend>
+        <legend><?php echo __('5. Allied materials area') ?></legend>
 
         <?php echo render_field($form->locationOfOriginals
           ->help(__('If the original of the unit of description is available (either in the institution or elsewhere) record its location, together with any significant control numbers. If the originals no longer exist, or their location is unknown, give that information. (ISAD 3.5.1)'))
@@ -191,7 +191,7 @@
 
       <fieldset class="collapsible collapsed" id="notesArea">
 
-        <legend><?php echo __('Notes area') ?></legend>
+        <legend><?php echo __('6. Notes area') ?></legend>
 
         <?php echo get_partial('informationobject/notes', $sf_data->getRaw('notesComponent')->getVarHolder()->getAll()) ?>
 
@@ -249,7 +249,7 @@
 
       <fieldset class="collapsible collapsed" id="descriptionControlArea">
 
-        <legend><?php echo __('Description control area') ?></legend>
+        <legend><?php echo __('7. Description control area') ?></legend>
 
         <?php echo $form->descriptionIdentifier
           ->help(__('Record a unique description identifier in accordance with local and/or national conventions. If the description is to be used internationally, record the code of the country in which the description was created in accordance with the latest version of ISO 3166 - Codes for the representation of names of countries. Where the creator of the description is an international organisation, give the organisational identifier in place of the country code.'))

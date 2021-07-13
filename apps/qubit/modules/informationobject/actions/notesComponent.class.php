@@ -94,6 +94,28 @@ class InformationObjectNotesComponent extends sfComponent
 
           break;
 
+          // Public Loan Notes
+        case 'loanPublicNotes':
+          $this->hiddenType = true;
+          $this->hiddenTypeId = QubitTerm::GENERAL_NOTE_ID;
+          $this->allNotes = $this->resource->getNotesByType(array('noteTypeId' => $this->hiddenTypeId));
+          $this->tableName = $this->context->i18n->__('Public notes');
+          $this->arrayName = 'loanPublicNotes';
+          $this->help = $this->context->i18n->__('Record information about the loan');
+
+          break;
+
+          // Private Loan Notes
+        case 'loanPrivateNotes':
+          $this->hiddenType = true;
+          $this->hiddenTypeId = QubitTerm::LOAN_PRIVATE_NOTE_ID;
+          $this->allNotes = $this->resource->getNotesByType(array('noteTypeId' => $this->hiddenTypeId));
+          $this->tableName = $this->context->i18n->__('Private notes');
+          $this->arrayName = 'loanPrivateNotes';
+          $this->help = $this->context->i18n->__('Record information about the loan');
+
+          break;
+
         case 'dacsNotes':
           $this->hiddenType = true;
           $this->hiddenTypeId = QubitTerm::GENERAL_NOTE_ID;

@@ -59,3 +59,59 @@ all:
   components:
     css:
       [informationobject, stylesheet]
+
+storageLocationsSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+
+fileListSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+
+itemListSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+
+loanListCriteria:
+  javascripts:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/jquery.once.js:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/collapse:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/form:
+    /vendor/yui/calendar/calendar-min:
+    description:
+    date:
+
+loanListSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+
+printSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+    print-depo: { media: all }
+
+inventorySuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+    print-depo: { media: all }
+
+inventoryPublicationStatusSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+    print-depo: { media: all }
+
+boxListCriteria:
+  stylesheets:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/ui/ui.all.css:
+  javascripts:
+    /js/advancedSearch.js:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/ui/ui.datepicker.js:
+
+boxListSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+    print-depo: { media: all }
+
+printReportObjectsSuccess:
+  stylesheets:
+    print-depo: { media: all, position: last }

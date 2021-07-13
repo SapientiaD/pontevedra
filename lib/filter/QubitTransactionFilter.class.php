@@ -21,7 +21,19 @@ class QubitTransactionFilter extends sfFilter
 {
   protected static
     $retry = 0,
-    $retryLimit = 3;
+    $retryLimit = 3,
+    $connection = null;
+
+  public static function getConnection()
+  {
+    if (!isset(self::$connection))
+    {
+      self::$connection = Propel::getConnection();
+      // self::$connection->beginTransaction();
+    }
+
+    return self::$connection;
+  }
 
   protected function retry()
   {

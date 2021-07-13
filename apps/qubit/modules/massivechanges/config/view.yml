@@ -1,0 +1,106 @@
+
+browseSuccess:
+  javascripts:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/tableheader:
+
+selectClipboardSuccess:
+  javascripts:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/tableheader:
+
+addSubjectAccessPointsSuccess:
+  javascripts:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/jquery.once.js:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/collapse:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/form:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/textarea:
+    /vendor/yui/connection/connection-min:
+    /vendor/yui/datasource/datasource-min:
+    /vendor/yui/autocomplete/autocomplete-min:
+    /vendor/imageflow/imageflow.packed.js:
+    autocomplete:
+    blank:
+    imageflow:
+    multiDelete:
+    multiInstanceInput:
+    multiRow:
+    select:
+    treeView:
+
+addPlaceAccessPointsSuccess:
+  javascripts:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/jquery.once.js:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/collapse:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/form:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/textarea:
+    /vendor/yui/connection/connection-min:
+    /vendor/yui/datasource/datasource-min:
+    /vendor/yui/autocomplete/autocomplete-min:
+    /vendor/imageflow/imageflow.packed.js:
+    autocomplete:
+    blank:
+    imageflow:
+    multiDelete:
+    multiInstanceInput:
+    multiRow:
+    select:
+    treeView:
+
+addNameAccessPointsSuccess:
+  javascripts:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/jquery.once.js:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/collapse:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/form:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/textarea:
+    /vendor/yui/connection/connection-min:
+    /vendor/yui/datasource/datasource-min:
+    /vendor/yui/autocomplete/autocomplete-min:
+    /vendor/imageflow/imageflow.packed.js:
+    autocomplete:
+    blank:
+    imageflow:
+    multiDelete:
+    multiInstanceInput:
+    multiRow:
+    select:
+    treeView:
+
+editLevelOfDescriptionSuccess:
+  javascripts:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/jquery.once.js:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/collapse:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/form:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/textarea:
+    /vendor/yui/connection/connection-min:
+    /vendor/yui/datasource/datasource-min:
+    /vendor/yui/autocomplete/autocomplete-min:
+    /vendor/imageflow/imageflow.packed.js:
+    autocomplete:
+    blank:
+    imageflow:
+    multiDelete:
+    multiInstanceInput:
+    multiRow:
+    select:
+    treeView:
+
+updateMultipleFieldsSuccess:
+  stylesheets:
+    /vendor/imageflow/imageflow.packed.css: { position: first }
+
+  javascripts:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/jquery.once.js:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/collapse:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/form:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/textarea:
+    /vendor/yui/connection/connection-min:
+    /vendor/yui/datasource/datasource-min:
+    /vendor/yui/autocomplete/autocomplete-min:
+    /vendor/imageflow/imageflow.packed.js:
+    autocomplete:
+    blank:
+    imageflow:
+    multiDelete:
+    multiInstanceInput:
+    multiRow:
+    select:
+    treeView:

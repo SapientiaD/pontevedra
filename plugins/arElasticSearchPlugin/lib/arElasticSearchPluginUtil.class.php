@@ -37,16 +37,41 @@ class arElasticSearchPluginUtil
       return;
     }
 
-    if ($date instanceof DateTime)
+    if (is_string($date))
     {
-      $value = $date->format('Y-m-d\TH:i:s\Z');
+      // Fix the (incorrect) dates that Atom used to save
+      // A date like this: 2016-00-00 would be indexed in ES like this: 2015-11-30
+      if (strpos($date, '00-00') !== false)
+      {
+        $date = str_replace('00-00', '01-01', $date);
+      }
+      // Similarly, 2016 would be saved as 2016-11-30.
+      if (strlen($date) === 4)
+      {
+        $date = $date . '-01-01';
+      }
+      try
+      {
+        $date = new DateTime($date);
+      }
+      catch (Exception $ex)
+      {
+        error_log('Invalid date passed to arElasticSearchPlugin::convertDate: ' . $ex->getMessage());
+        return;
+      }
     }
-    else
+    else if (is_integer($date))
     {
-      $value = \Elastica\Util::convertDate($date);
+      $date = new DateTime();
+      $date->setTimestamp($date);
     }
 
-    return $value;
+    if (!($date instanceof DateTime))
+    {
+      return;
+    }
+
+    return $date->format('Y-m-d\TH:i:s\Z');
   }
 
   /**

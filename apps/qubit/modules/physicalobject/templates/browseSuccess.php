@@ -1,4 +1,9 @@
-<?php decorate_with('layout_1col') ?>
+<?php if (isset($pager) && $pager->getNbResults()): ?>
+  <?php decorate_with('layout_2col') ?>
+<?php else: ?>
+  <?php decorate_with('layout_1col') ?>
+<?php endif; ?>
+
 <?php use_helper('Date') ?>
 
 <?php slot('title') ?>
@@ -14,6 +19,69 @@
       </div>
     </div>
   </section>
+<?php end_slot() ?>
+
+<?php if (isset($pager) && $pager->getNbResults()): ?>
+
+  <?php slot('sidebar') ?>
+    <section id="facets">
+
+      <div class="visible-phone facets-header">
+        <a class="x-btn btn-wide">
+          <i class="icon-filter"></i>
+          <?php echo __('Filters') ?>
+        </a>
+      </div>
+
+      <div class="content">
+
+        <h3><?php echo sfConfig::get('app_ui_label_facetstitle') ?></h3>
+
+        <?php echo get_partial('search/aggregation', array(
+          'id' => '#facet-languages',
+          'label' => __('Language'),
+          'name' => 'languages',
+          'aggs' => $aggs,
+          'filters' => $search->filters)) ?>
+
+        <?php echo get_partial('search/aggregation', array(
+          'id' => '#facet-containertype',
+          'label' => __('Container type'),
+          'name' => 'types',
+          'aggs' => $aggs,
+          'filters' => $search->filters)) ?>
+
+      </div>
+
+    </section>
+
+  <?php end_slot() ?>
+
+<?php endif; ?>
+
+<?php slot('before-content') ?>
+
+  <section class="header-options">
+    <div class="row">
+      <div class="span6">
+        <?php echo get_component('search', 'inlineSearch', array(
+          'label' => __('Search %1%', array('%1%' => strtolower(sfConfig::get('app_ui_label_physicalobject')))))) ?>
+      </div>
+    </div>
+  </section>
+
+<?php end_slot() ?>
+
+<?php slot('content') ?>
+
+  <div class="row">
+    <div class="span6">
+      <?php echo get_component('search', 'inlineSearch', array(
+        'label' => __('Search %1%', array('%1%' => strtolower(sfConfig::get('app_ui_label_physicalobject')))))) ?>
+      </div>
+    </div>
+  </section>
+
 <?php end_slot() ?>
 
 <?php slot('content') ?>
@@ -40,15 +108,16 @@
       </tr>
     </thead><tbody>
       <?php foreach ($pager->getResults() as $item): ?>
+        <?php $doc = $item->getData() ?>
         <tr class="<?php echo 0 == @++$row % 2 ? 'even' : 'odd' ?>">
           <td>
-            <?php echo link_to(render_title($item), array($item, 'module' => 'physicalobject')) ?>
+            <?php echo link_to($doc['i18n'][$culture]['name'], array('module' => 'physicalobject', 'slug' => $doc['slug'])) ?>
           </td>
           <td>
-            <?php echo render_value_inline($item->getLocation(array('cultureFallback' => true))) ?>
+            <?php echo $doc['i18n'][$culture]['location'] ?>
           </td>
           <td>
-            <?php echo render_value_inline($item->type) ?>
+            <?php echo QubitTerm::getById($doc['type_id'])->getName(array('culture' => $cultute)) ?>
           </td>
         </tr>
       <?php endforeach; ?>

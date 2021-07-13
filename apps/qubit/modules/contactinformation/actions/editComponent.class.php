@@ -24,6 +24,10 @@ class ContactInformationEditComponent extends sfComponent
     $NAMES = array(
       'city',
       'contactPerson',
+      'firstSurname',
+      'secondSurname',
+      'institution',
+      'department',
       'contactType',
       'countryCode',
       'email',

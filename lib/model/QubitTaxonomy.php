@@ -74,7 +74,7 @@ class QubitTaxonomy extends BaseTaxonomy
     // Metadata templates
     AIP_TYPE_ID = 71,
 
-    THEMATIC_AREA_ID = 72,
+    THEMATIC_AREA_ID = 13053023,
     GEOGRAPHIC_SUBREGION_ID = 73,
 
     // DACS notes
@@ -86,13 +86,17 @@ class QubitTaxonomy extends BaseTaxonomy
     // Genre taxonomy
     GENRE_ID = 78,
 
-    JOB_STATUS_ID = 79,
-
     ACTOR_OCCUPATION_ID = 80,
 
     USER_ACTION_ID = 81,
 
-    ACCESSION_ALTERNATIVE_IDENTIFIER_TYPE_ID = 82;
+    ACCESSION_ALTERNATIVE_IDENTIFIER_TYPE_ID = 82,
+
+    // Loan taxonomies
+    LOAN_STATUS_ID = 72,
+    LOAN_TYPE_ID = 5075073,
+
+    JOB_STATUS_ID = 12596942;
 
   public static
     $lockedTaxonomies = array(

@@ -23,7 +23,7 @@
  * @package    AccesstoMemory
  * @subpackage arElasticSearchPlugin
  */
-class arElasticSearchTermPdo
+class arElasticSearchTermPdo extends arElasticSearchModelBase
 {
   public
     $i18ns;
@@ -111,7 +111,7 @@ class arElasticSearchTermPdo
   {
     $serialized = array();
 
-    $serialized['id'] = $this->id;
+    $serialized['id'] = intval($this->id);
     $serialized['slug'] = $this->slug;
 
     $serialized['taxonomyId'] = $this->taxonomy_id;
@@ -138,5 +138,145 @@ class arElasticSearchTermPdo
     $serialized['i18n'] = arElasticSearchModelBase::serializeI18ns($this->id, array('QubitTerm'));
 
     return $serialized;
+  }
+
+  public static function bulkSerialize($objectIds, $cache = false)
+  {
+    if (empty($objectIds))
+    {
+      return [];
+    }
+
+    self::$conn = Propel::getConnection();
+
+    /* Cache */
+    if ($cache)
+    {
+      $allObjectIds = $objectIds;
+      $objectIds = self::bulkSerializeGetUncachedIds($allObjectIds);
+
+      if (empty($objectIds))
+      {
+        return self::bulkSerializeGetCache($allObjectIds);
+      }
+    }
+
+    $serials = [];
+    $objects = [];
+
+    /* Terms */
+    self::log('Obteniendo Terms');
+
+    $sql = 'SELECT node.*, slug.slug, object.created_at, object.updated_at
+            FROM ' . QubitTerm::TABLE_NAME . ' node
+            LEFT JOIN ' . QubitObject::TABLE_NAME . ' object ON object.id = node.id
+            LEFT JOIN ' . QubitSlug::TABLE_NAME . ' slug ON slug.object_id = node.id
+            WHERE node.id IN (' . implode(',', $objectIds) . ')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $object)
+    {
+      $object->id = intval($object->id);
+      $objects[$object->id] = $object;
+      $serials[$object->id] = [
+        'id' => $object->id,
+        'slug' => $object->slug,
+        'taxonomyId' => $object->taxonomy_id,
+        'sourceCulture' => $object->source_culture,
+        'createdAt' => arElasticSearchPluginUtil::convertDate($object->created_at),
+        'updatedAt' => arElasticSearchPluginUtil::convertDate($object->updated_at),
+        'isProtected' => QubitTerm::isProtected($object->id),
+        'numberOfDescendants' => ($object->rgt - $object->lft - 1) / 2
+      ];
+    }
+
+    /* OtherNames */
+    self::log('Obteniendo OtherNames');
+
+    $sql = 'SELECT id, object_id FROM ' . QubitOtherName::TABLE_NAME . '
+            WHERE object_id IN (' . implode(',', $objectIds) . ')
+            AND type_id = ?';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute([QubitTerm::ALTERNATIVE_LABEL_ID]);
+
+    $otherNameMap = [];
+    $otherNameIds = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($otherNameMap[$item->object_id]))
+      {
+        $otherNameMap[$item->object_id] = [];
+      }
+
+      $otherNameMap[$item->object_id][] = $item->id;
+      $otherNameIds[] = $item->id;
+    }
+
+    $otherNameIds = array_filter(array_unique($otherNameIds));
+    $otherNameSerials = arElasticSearchOtherName::bulkSerialize($otherNameIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $thisOtherNames = [];
+      foreach ($otherNameMap[$serialId] as $otherNameId) {
+        $thisOtherNames[] = $otherNameSerials[$otherNameId];
+      }
+
+      if (!empty($thisOtherNames))
+      {
+        $serial['useFor'] = $thisOtherNames;
+      }
+    }
+
+    /* Notes */
+    self::log('Obteniendo Notes');
+
+    $sql = 'SELECT id, object_id FROM ' . QubitNote::TABLE_NAME . '
+            WHERE object_id IN (' . implode(',', $objectIds) . ')
+            AND type_id = ?';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute([QubitTerm::SCOPE_NOTE_ID]);
+
+    $noteIds = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $noteIds[$item->object_id] = $item->id;
+    }
+
+    $noteSerials = arElasticSearchNote::bulkSerialize($noteIds, false);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      if (!empty($noteSerials[$noteIds[$serialId]]))
+      {
+        $serial['scopeNotes'] = $noteSerials[$noteIds[$serialId]];
+      }
+    }
+
+    /* i18ns */
+    self::log('Obteniendo i18ns');
+
+    $i18ns = arElasticSearchModelBase::bulkSerializeI18nsSql($objectIds, array('QubitTerm'));
+
+    foreach ($serials as $id => &$serial)
+    {
+      $serial['i18n'] = $i18ns[$id];
+    }
+
+    if ($cache)
+    {
+      self::bulkSerializePopulateCache($serials);
+      return self::bulkSerializeGetCache($allObjectIds);
+    }
+    else
+    {
+      return $serials;
+    }
   }
 }

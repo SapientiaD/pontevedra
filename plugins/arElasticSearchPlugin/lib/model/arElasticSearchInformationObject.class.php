@@ -39,21 +39,47 @@ class arElasticSearchInformationObject extends arElasticSearchModelBase
 
   public function populate()
   {
-    $this->load();
+    if (!isset(self::$conn))
+    {
+      self::$conn = Propel::getConnection();
+    }
 
-    // Pass root data to top-levels to avoid ancestors query
-    $ancestors = array(array(
-      'id' => QubitInformationObject::ROOT_ID,
-      'identifier' => null,
-      'repository_id' => null
-    ));
+    // Get count of all information objects
+    $i = 1;
 
-    // Recursively descend down hierarchy
-    $this->recursivelyAddInformationObjects(
-      QubitInformationObject::ROOT_ID,
-      $this->count,
-      array('ancestors' => $ancestors)
-    );
+    self::log('Obteniendo IDs');
+
+    $sql  = 'SELECT id ';
+    $sql .= ' FROM ' . QubitInformationObject::TABLE_NAME;
+    $sql .= ' WHERE id <> ?';
+    $stmt = self::$conn->prepare($sql);
+
+    $stmt->execute([QubitInformationObject::ROOT_ID]);
+    $ids = $stmt->fetchAll(PDO::FETCH_COLUMN, 0);
+
+    $this->count = count($ids);
+
+    $ids_split = array_chunk($ids, 50000);
+
+    try
+    {
+      foreach ($ids_split as $key => $ids)
+      {
+        self::log('Llamando a bulkSerialize (fragmento: ' . $key . ')');
+        $serials = arElasticSearchInformationObjectPdo::bulkSerialize($ids, false);
+
+        foreach ($serials as $serial)
+        {
+          QubitSearch::getInstance()->addDocument($serial, 'QubitInformationObject');
+          self::log($serial['id'] . ' actualizado (' . $i . ' de ' . $this->count . ')');
+          $i++;
+        }
+      }
+    }
+    catch (sfException $e)
+    {
+      $this->errors[] = $e->getMessage();
+    }
 
     return $this->errors;
   }

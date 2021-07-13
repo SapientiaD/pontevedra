@@ -35,17 +35,24 @@ class arElasticSearchAip extends arElasticSearchModelBase
   {
     $errors = array();
 
-    // Loop through results, and add to search index
+    $ids = [];
+
     foreach ($this->load() as $key => $item)
+    {
+      $ids[] = $item->id;
+    }
+
+    $serials = arElasticSearchAipPdo::bulkSerialize($ids, false);
+    $i = 1;
+    $count = count($serials);
+    // Loop through results, and add to search index
+    foreach ($serials as $serial)
     {
       try
       {
-        $node = new arElasticSearchAipPdo($item->id);
-        $data = $node->serialize();
-
-        QubitSearch::getInstance()->addDocument($data, 'QubitAip');
-
-        $this->logEntry($data['filename'], $key + 1);
+        QubitSearch::getInstance()->addDocument($serial, 'QubitAip');
+        self::log($serial['id'] . ' actualizado (' . $i . ' de ' . $count . ')');
+        $i++;
       }
       catch (sfException $e)
       {

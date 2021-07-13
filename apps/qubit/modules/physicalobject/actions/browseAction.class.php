@@ -1,5 +1,4 @@
 <?php
-
 /*
  * This file is part of the Access to Memory (AtoM) software.
  *
@@ -16,75 +15,97 @@
  * You should have received a copy of the GNU General Public License
  * along with Access to Memory (AtoM).  If not, see <http://www.gnu.org/licenses/>.
  */
-
-class PhysicalObjectBrowseAction extends sfAction
+class PhysicalObjectBrowseAction extends DefaultBrowseAction
 {
+  const INDEX_TYPE = 'QubitPhysicalObject';
+
+  public static
+    $AGGS = array(
+      'languages' =>
+      array(
+        'type' => 'term',
+        'field' => 'i18n.languages',
+        'size' => 10
+      ),
+      'types' =>
+      array(
+        'type' => 'term',
+        'field' => 'type_id.keyword',
+        'size' => 10));
+
+  protected function populateAgg($name, $buckets)
+  {
+    switch ($name)
+    {
+      case 'types':
+        $ids = array_column($buckets, 'key');
+        $criteria = new Criteria;
+        $criteria->add(QubitTerm::ID, $ids, Criteria::IN);
+
+        foreach (QubitTerm::get($criteria) as $item)
+        {
+          $buckets[array_search($item->id, $ids)]['display'] = $item->getName(array('cultureFallback' => true));
+        }
+
+        break;
+
+      default:
+        return parent::populateAgg($name, $buckets);
+    }
+
+    return $buckets;
+  }
+
   public function execute($request)
   {
-    if (!isset($request->limit))
+    if (!$this->getUser()->isAuthenticated())
     {
-      $request->limit = sfConfig::get('app_hits_per_page');
+      QubitAcl::forwardUnauthorized();
     }
 
-    if (sfConfig::get('app_enable_institutional_scoping'))
+    parent::execute($request);
+
+    if (1 === preg_match('/^[\s\t\r\n]*$/', $request->subquery))
     {
-      //remove search-realm
-      $this->context->user->removeAttribute('search-realm');
+      $this->search->queryBool->addMust(new \Elastica\Query\MatchAll());
     }
-
-    $criteria = new Criteria;
-
-    // Do source culture fallback
-    $criteria = QubitCultureFallback::addFallbackCriteria($criteria, 'QubitPhysicalObject');
-
-    if (isset($request->subquery))
+    else
     {
-      // Get physical object data for culture
-      $criteria->addJoin(QubitPhysicalObject::ID, QubitPhysicalObjectI18n::ID);
-      $criteria->add(QubitPhysicalObjectI18n::CULTURE, $this->context->user->getCulture());
+      $queryText = new \Elastica\Query\QueryString($request->subquery);
+      $queryText->setDefaultOperator('OR');
+      $queryText->setDefaultField('_all');
 
-      // Get physical object's type term data for culture
-      $criteria->addJoin(QubitPhysicalObject::TYPE_ID, QubitTerm::ID);
-      $criteria->addJoin(QubitTerm::ID, QubitTermI18n::ID);
-      $criteria->add(QubitTermI18n::CULTURE, $this->context->user->getCulture());
-
-      // Match search query to either physical object name, location, or type
-      $c1 = $criteria->getNewCriterion(QubitPhysicalObjectI18n::NAME, "%$request->subquery%", Criteria::LIKE);
-      $c2 = $criteria->getNewCriterion(QubitPhysicalObjectI18n::LOCATION, "%$request->subquery%", Criteria::LIKE);
-      $c1->addOr($c2);
-      $c3 = $criteria->getNewCriterion(QubitTermI18n::NAME, "%$request->subquery%", Criteria::LIKE);
-      $c1->addOr($c3);
-
-      $criteria->add($c1);
+      $this->search->queryBool->addMust($queryText);
     }
 
     switch ($request->sort)
     {
-      case 'nameDown':
-        $criteria->addDescendingOrderByColumn('name');
+      // I don't think that this is going to scale, but let's leave it for now
+      case 'alphabetic':
+        $field = sprintf('i18n.%s.name.untouched', $this->context->user->getCulture());
+        $this->search->query->setSort(array($field => 'asc'));
 
         break;
 
-      case 'locationDown':
-        $criteria->addDescendingOrderByColumn('location');
-
-        break;
-
-      case 'locationUp':
-        $criteria->addAscendingOrderByColumn('location');
-
-        break;
-
-      case 'nameUp':
+      case 'lastUpdated':
       default:
-        $request->sort = 'nameUp';
-        $criteria->addAscendingOrderByColumn('name');
+        $this->search->query->setSort(array('updatedAt' => 'desc'));
     }
 
+    $this->search->query->setQuery($this->search->queryBool);
+    $this->search->query->setSource(array('slug', 'sourceCulture', 'i18n', 'type_id'));
+
+    $this->culture = $this->context->user->getCulture();
+
+
+    $resultSet = QubitSearch::getInstance()->index->getType('QubitPhysicalObject')->search($this->search->query);
+
     // Page results
-    $this->pager = new QubitPager('QubitPhysicalObject');
-    $this->pager->setCriteria($criteria);
-    $this->pager->setMaxPerPage($request->limit);
-    $this->pager->setPage($request->page);
+    $this->pager = new QubitSearchPager($resultSet);
+    $this->pager->setPage($request->page ? $request->page : 1);
+    $this->pager->setMaxPerPage($this->limit);
+    $this->pager->init();
+
+    $this->populateAggs($resultSet);
   }
 }

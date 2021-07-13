@@ -37,17 +37,28 @@ class arElasticSearchActor extends arElasticSearchModelBase
   {
     $errors = array();
 
-    // Loop through results, and add to search index
+    $ids =[];
+
     foreach ($this->load() as $key => $item)
+    {
+      $ids[] = $item->id;
+    }
+
+    $serials = arElasticSearchActorPdo::bulkSerialize($ids, false);
+    $i = 1;
+    $count = count($serials);
+    $lastSerial = null;
+
+    // Loop through results, and add to search index
+    foreach ($serials as $serial)
     {
       try
       {
-        $node = new arElasticSearchActorPdo($item->id);
-        $data = $node->serialize();
+        QubitSearch::getInstance()->addDocument($serial, 'QubitActor');
 
-        QubitSearch::getInstance()->addDocument($data, 'QubitActor');
-
-        $this->logEntry($data['i18n'][$data['sourceCulture']]['authorizedFormOfName'], $key + 1);
+        self::log($serial['id'] . ' actualizado (' . $i . ' de ' . $count . ')');
+        $i++;
+        $lastSerial = $serial;
       }
       catch (sfException $e)
       {

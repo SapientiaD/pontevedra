@@ -19,13 +19,50 @@
 
 class arElasticSearchPhysicalObject extends arElasticSearchModelBase
 {
-  public static function serialize($object)
+  public function populate()
   {
-    $serialized = array();
+    $errors = array();
 
-    $serialized['sourceCulture'] = $object->source_culture;
-    $serialized['i18n'] = self::serializeI18ns($object->id, array('QubitPhysicalObject'));
+    $sql = 'SELECT physical_object.id';
+    $sql .= ' FROM '.QubitPhysicalObject::TABLE_NAME.' physical_object';
+    $sql .= ' JOIN '.QubitObject::TABLE_NAME.' object ON physical_object.id = object.id';
+    $sql .= ' WHERE object.class_name = ?';
 
-    return $serialized;
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute(['QubitPhysicalObject']);
+    $objectIds = $stmt->fetchAll(PDO::FETCH_COLUMN, 0);
+    $this->count = count($objectIds);
+    $i = 1;
+
+    $ids_split = array_chunk($objectIds, 50000);
+
+    try
+    {
+      foreach ($ids_split as $key => $ids)
+      {
+        self::log('Llamando a bulkSerialize (fragmento: '.$key.')');
+        $serials = arElasticSearchPhysicalObjectPdo::bulkSerialize($ids, false);
+
+        foreach ($serials as $serial)
+        {
+          QubitSearch::getInstance()->addDocument($serial, 'QubitPhysicalObject');
+          self::log($serial['id'].' actualizado ('.$i.' de '.$this->count.')');
+          $i++;
+        }
+      }
+    }
+    catch (sfException $e)
+    {
+      $errors[] = $e->getMessage();
+    }
+  }
+
+  public static function update($object)
+  {
+    $node = new arElasticSearchPhysicalObjectPdo($object->id);
+
+    QubitSearch::getInstance()->addDocument($node->serialize(), 'QubitPhysicalObject');
+
+    return true;
   }
 }

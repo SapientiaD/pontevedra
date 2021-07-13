@@ -30,6 +30,6 @@ class arOaiPluginConfiguration extends sfPluginConfiguration
     sfConfig::set('sf_enabled_modules', $enabledModules);
 
     /* Custom OAI set definitions */
-    QubitOai::addOaiSet(new QubitOaiTopLevelSet());
+    //QubitOai::addOaiSet(new QubitOaiTopLevelSet());
   }
 }

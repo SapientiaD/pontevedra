@@ -41,7 +41,9 @@
 <?php slot('after-content') ?>
   <section class="actions">
     <ul>
+      <li><?php echo link_to(__('Add child'), array('module' => 'physicalobject', 'action' => 'add', 'parent' => url_for(array($resource, 'module' => 'physicalobject'))), array('class' => 'c-btn')) ?></li>
       <li><?php echo link_to(__('Edit'), array($resource, 'module' => 'physicalobject', 'action' => 'edit'), array('class' => 'c-btn')) ?></li>
+      <li><?php echo link_to(__('Loan'), array('module' => 'loan', 'action' => 'add', 'po' => url_for(array($resource, 'module' => 'physicalobject'))), array('class' => 'c-btn')) ?></li>
       <li><?php echo link_to(__('Delete'), array($resource, 'module' => 'physicalobject', 'action' => 'delete', 'next' => $sf_request->getReferer()), array('class' => 'c-btn c-btn-delete')) ?></li>
     </ul>
   </section>

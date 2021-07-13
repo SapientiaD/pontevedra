@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xliff PUBLIC "-//XLIFF//DTD XLIFF//EN" "http://www.oasis-open.org/committees/xliff/documents/xliff.dtd">
+<xliff version="1.0">
+  <file source-language="en" target-language="gl" datatype="plaintext" original="messages" date="2014-04-09T11:29:41Z" product-name="messages">
+    <header/>
+    <body>
+      <trans-unit id="1">
+        <source>Add new loan record</source>
+        <target>Engadir novo rexistro de préstamo</target>
+      </trans-unit>
+      <trans-unit id="2">
+        <source>Untitled</source>
+        <target>Sen título</target>
+      </trans-unit>
+      <trans-unit id="3">
+        <source>Edit %1%</source>
+        <target>Modificar %1%</target>
+      </trans-unit>
+      <trans-unit id="4">
+        <source>Renewed on %1% until %2%</source>
+        <target>Renovado o %1% ata %2%</target>
+      </trans-unit>
+      <trans-unit id="5">
+        <source>Warning: Exit date must be before return date</source>
+        <target>Atención: A data de saída debe ser anterior a data de devolución</target>
+      </trans-unit>
+      <trans-unit id="6">
+        <source>Edit loan record</source>
+        <target>Modificar préstamo</target>
+      </trans-unit>
+      <trans-unit id="7">
+        <source>Basic info</source>
+        <target>Información básica</target>
+      </trans-unit>
+      <trans-unit id="8">
+        <source>Loan number should be a combination of values recorded in the field and should be a unique loan number for the repository</source>
+        <target>O código de referencia do préstamo debe ser único para todo o sistema</target>
+      </trans-unit>
+      <trans-unit id="9">
+        <source>Loan number</source>
+        <target>Código de referencia</target>
+      </trans-unit>
+      <trans-unit id="10">
+        <source>Date of the loan request</source>
+        <target>Data de solicitude do préstamo</target>
+      </trans-unit>
+      <trans-unit id="11">
+        <source>Request date</source>
+        <target>Data de solicitude</target>
+      </trans-unit>
+      <trans-unit id="12">
+        <source>Exit date represents the date who begins the loan.</source>
+        <target>Data de saída é a data na que comeza o préstamo</target>
+      </trans-unit>
+      <trans-unit id="13">
+        <source>Exit date</source>
+        <target>Data de saída</target>
+      </trans-unit>
+      <trans-unit id="14">
+        <source>Expiration date</source>
+        <target>Data de vencemento</target>
+      </trans-unit>
+      <trans-unit id="15">
+        <source>Renew</source>
+        <target>Renovar</target>
+      </trans-unit>
+      <trans-unit id="16">
+        <source>Return date represents the date who ends the loan.</source>
+        <target>Data de devolución é a data na que remata o préstamo</target>
+      </trans-unit>
+      <trans-unit id="17">
+        <source>Return date</source>
+        <target>Data de devolución</target>
+      </trans-unit>
+      <trans-unit id="18">
+        <source>Borrower body area</source>
+        <target>Área do solicitante de préstamo</target>
+      </trans-unit>
+      <trans-unit id="19">
+        <source>Notes area</source>
+        <target>Área de notas</target>
+      </trans-unit>
+      <trans-unit id="20">
+        <source>%1% area</source>
+        <target>Área %1%</target>
+      </trans-unit>
+      <trans-unit id="21">
+        <source>Cancel</source>
+        <target>Cancelar</target>
+      </trans-unit>
+      <trans-unit id="22">
+        <source>Save</source>
+        <target>Gardar</target>
+      </trans-unit>
+      <trans-unit id="23">
+        <source>Create</source>
+        <target>Crear</target>
+      </trans-unit>
+      <trans-unit id="24">
+        <source>Are you sure you want to delete %1%?</source>
+        <target>¿Está seguro que quere borrar %1%?</target>
+      </trans-unit>
+      <trans-unit id="25">
+        <source>Delete</source>
+        <target>Eliminar</target>
+      </trans-unit>
+      <trans-unit id="26">
+        <source>Browse loan</source>
+        <target>Navegar por préstamos</target>
+      </trans-unit>
+      <trans-unit id="27">
+        <source>Search %1%</source>
+        <target>Pesquisar %1%</target>
+      </trans-unit>
+      <trans-unit id="28">
+        <source>Most recent</source>
+        <target>Mais recente</target>
+      </trans-unit>
+      <trans-unit id="29">
+        <source>Alphabetic</source>
+        <target>Alfabeticamente</target>
+      </trans-unit>
+      <trans-unit id="30">
+        <source>Name</source>
+        <target>Nome</target>
+      </trans-unit>
+      <trans-unit id="31">
+        <source>Updated</source>
+        <target>Actualizado</target>
+      </trans-unit>
+      <trans-unit id="32">
+        <source>Add new</source>
+        <target>Engadir novo</target>
+      </trans-unit>
+      <trans-unit id="33">
+        <source>Related borrowers</source>
+        <target>Solicitantes relacionados</target>
+      </trans-unit>
+      <trans-unit id="34">
+        <source>Related borrower record</source>
+        <target>Solicitante relacionado</target>
+      </trans-unit>
+      <trans-unit id="35">
+        <source>This is the legal entity field and provides the contact information for the person(s) or the institution that borrows the materials. It has the option of multiple instances and provides the option of creating more than one contact record using the same form.</source>
+        <target>Este é o campo para introducir a persoa xurídica e proporciona a información de contacto para a persoa(s) ou institución que toma prestados os materiais. Ten a opción de varias instancias e ofrece a posibilidade de crear máis dun rexistro de contacto a través do mesmo formulario.</target>
+      </trans-unit>
+      <trans-unit id="36">
+        <source>Primary contact information</source>
+        <target>Información do contacto principal</target>
+      </trans-unit>
+      <trans-unit id="37">
+        <source>Region/province</source>
+        <target>Rexión/provincia</target>
+      </trans-unit>
+      <trans-unit id="38">
+        <source>Country</source>
+        <target>País</target>
+      </trans-unit>
+      <trans-unit id="39">
+        <source>View Loan record</source>
+        <target>Ver rexistro de préstamo</target>
+      </trans-unit>
+      <trans-unit id="40">
+        <source>Renewal (%1%):</source>
+        <target>Renovación (%1%):</target>
+      </trans-unit>
+      <trans-unit id="41">
+        <source>Edit borrower body area</source>
+        <target>Área de modificación do solicitante</target>
+      </trans-unit>
+      <trans-unit id="42">
+        <source>Related borrower</source>
+        <target>Solicitante relacionado</target>
+      </trans-unit>
+      <trans-unit id="43">
+        <source>Note</source>
+        <target>Nota</target>
+      </trans-unit>
+      <trans-unit id="44">
+        <source>Identifier</source>
+        <target>Código de referencia</target>
+      </trans-unit>
+      <trans-unit id="45">
+        <source>Edit</source>
+        <target>Modificar</target>
+      </trans-unit>
+      <trans-unit id="46">
+        <source>List loan record</source>
+        <target>Mostrar préstamos</target>
+      </trans-unit>
+      <trans-unit id="47">
+        <source>Search accession</source>
+        <target>Pesquisar</target>
+      </trans-unit>
+      <trans-unit id="48">
+        <source>Loan list</source>
+        <target>Listado de préstamos</target>
+      </trans-unit>
+      <trans-unit id="49">
+        <source>Add new borrower</source>
+        <target>Engadir solicitante</target>
+      </trans-unit>
+      <trans-unit id="50">
+        <source>Authorized form of name - This is a mandatory element.</source>
+        <target>Forma autorizada do nome - Este é un elemento obligatorio</target>
+      </trans-unit>
+      <trans-unit id="51">
+        <source>ExpirationDate</source>
+        <target>Data de vencemento</target>
+      </trans-unit>
+      <trans-unit id="52">
+        <source>Edit borrower</source>
+        <target>Modificar solicitante</target>
+      </trans-unit>
+      <trans-unit id="53">
+        <source>Identity area</source>
+        <target>Área de identidade</target>
+      </trans-unit>
+      <trans-unit id="54">
+        <source>Authorized form of name</source>
+        <target>Forma autorizada do nome</target>
+      </trans-unit>
+      <trans-unit id="55">
+        <source>This is a mandatory element.</source>
+        <target>Este elemento é obligatorio</target>
+      </trans-unit>
+      <trans-unit id="56">
+        <source>Contact area</source>
+        <target>Área de contacto</target>
+      </trans-unit>
+      <trans-unit id="57">
+        <source>Reports</source>
+        <target>Informes</target>
+      </trans-unit>
+      <trans-unit id="58">
+        <source>No results</source>
+        <target>Non hai resultados</target>
+      </trans-unit>
+      <trans-unit id="59">
+        <source>Oops, we couldn't find any loan.</source>
+        <target>Oops, non atopamos ningún préstamo</target>
+      </trans-unit>
+      <trans-unit id="60">
+        <source>Back</source>
+        <target>Atrás</target>
+      </trans-unit>
+      <trans-unit id="61">
+        <source>Loan list - report criteria</source>
+        <target>Listado de préstamos - selección de informe</target>
+      </trans-unit>
+      <trans-unit id="62">
+        <source>Sort by</source>
+        <target>Ordenar por</target>
+      </trans-unit>
+      <trans-unit id="63">
+        <source>Continue</source>
+        <target>Continuar</target>
+      </trans-unit>
+      <trans-unit id="64">
+        <source>Browse borrower</source>
+        <target>Navegar por solicitantes</target>
+      </trans-unit>
+      <trans-unit id="65">
+        <source>Select report</source>
+        <target>Escoller informe</target>
+      </trans-unit>
+      <trans-unit id="66">
+        <source>View borrower</source>
+        <target>Ver solicitante</target>
+      </trans-unit>
+      <trans-unit id="67">
+        <source>Loan area</source>
+        <target>Área de préstamo</target>
+      </trans-unit>
+      <trans-unit id="68">
+        <source>Related Loan(s)</source>
+        <target>Préstamo(s) relacionado(s)</target>
+      </trans-unit>
+      <trans-unit id="69">
+        <source>Print preview</source>
+        <target>Vista previa</target>
+      </trans-unit>
+      <trans-unit id="70">
+        <source>#</source>
+        <target>#</target>
+      </trans-unit>
+      <trans-unit id="71">
+        <source>Showing %1% to %2% of %3% results</source>
+        <target>Mostrando %1% a %2% de %3% resultados</target>
+      </trans-unit>
+      <trans-unit id="72">
+        <source>List borrower</source>
+        <target>Listado de solicitantes</target>
+      </trans-unit>
+      <trans-unit id="73">
+        <source>Search borrower</source>
+        <target>Pesquisar solicitantes</target>
+      </trans-unit>
+      <trans-unit id="74">
+        <source>Status of the loan</source>
+        <target>Estado do préstamo</target>
+      </trans-unit>
+      <trans-unit id="75">
+        <source>Loan</source>
+        <target>Préstamo</target>
+      </trans-unit>
+      <trans-unit id="76">
+        <source>Report</source>
+        <target>Informe</target>
+      </trans-unit>
+      <trans-unit id="77">
+        <source>Record information about the loan</source>
+        <target>Rexistrar información sobre o préstamo</target>
+      </trans-unit>
+      <trans-unit id="78">
+        <source>Public notes</source>
+        <target>Notas públicas</target>
+      </trans-unit>
+      <trans-unit id="79">
+        <source>Private notes</source>
+        <target>Notas privadas</target>
+      </trans-unit>
+      <trans-unit id="80">
+        <source>First surname</source>
+        <target>Primeiro apelido</target>
+      </trans-unit>
+      <trans-unit id="81">
+        <source>Second surname</source>
+        <target>Segundo apelido</target>
+      </trans-unit>
+      <trans-unit id="82">
+        <source>Institution</source>
+        <target>Institución</target>
+      </trans-unit>
+      <trans-unit id="83">
+        <source>Department</source>
+        <target>Servizo</target>
+      </trans-unit>
+      <trans-unit id="84">
+        <source>Type of the loan</source>
+        <target>Tipo de préstamo</target>
+      </trans-unit>
+      <trans-unit id="85">
+        <source>Annul</source>
+        <target>Anular</target>
+      </trans-unit>
+      <trans-unit id="86">
+        <source>Reject</source>
+        <target>Rexeitar</target>
+      </trans-unit>
+      <trans-unit id="87">
+        <source>Administrative area</source>
+        <target>Área administrativa</target>
+      </trans-unit>
+      <trans-unit id="88">
+        <source>Extension</source>
+        <target>Extensión</target>
+      </trans-unit>
+      <trans-unit id="89">
+        <source>Borrower identification</source>
+        <target>Identificador do solicitante</target>
+      </trans-unit>
+      <trans-unit id="90">
+        <source>This action is forbidden for this loan</source>
+        <target>Esa acción non está permitida para este préstamo</target>
+      </trans-unit>
+      <trans-unit id="91">
+        <source>Are you sure you want to annul %1%?</source>
+        <target>Está seguro de anular o préstamo %1%</target>
+      </trans-unit>
+      <trans-unit id="92">
+        <source>Are you sure you want to cancel %1%?</source>
+        <target>Está seguro de cancelar o préstamo %1%</target>
+      </trans-unit>
+      <trans-unit id="93">
+        <source>Cancel action</source>
+        <target>Cancelar a acción</target>
+      </trans-unit>
+      <trans-unit id="94">
+        <source>Cancel loan</source>
+        <target>Cancelar préstamo</target>
+      </trans-unit>
+      <trans-unit id="95">
+        <source>Return</source>
+        <target>Volver</target>
+      </trans-unit>
+      <trans-unit id="96">
+        <source>Related BORROWER contact information</source>
+        <target>Información de contacto do solicitante</target>
+      </trans-unit>
+      <trans-unit id="97">
+        <source>Date interval</source>
+        <target>Rango de datas</target>
+      </trans-unit>
+      <trans-unit id="98">
+        <source>Begin date</source>
+        <target>Data de inicio</target>
+      </trans-unit>
+      <trans-unit id="99">
+        <source>Compares data with</source>
+        <target>Comparar rango de datas con</target>
+      </trans-unit>
+      <trans-unit id="100">
+        <source>Loan status</source>
+        <target>Situación do préstamo</target>
+      </trans-unit>
+      <trans-unit id="101">
+        <source>Admin notes</source>
+        <target>Notas administrativas</target>
+      </trans-unit>
+      <trans-unit id="102">
+        <source>Repository where the loan is created</source>
+        <target>Institución que xestiona o préstamo</target>
+      </trans-unit>
+      <trans-unit id="103">
+        <source>Request</source>
+        <target>Solicitude</target>
+      </trans-unit>
+      <trans-unit id="104">
+        <source>Exit</source>
+        <target>Saída</target>
+      </trans-unit>
+      <trans-unit id="105">
+        <source>Return</source>
+        <target>Devolución</target>
+      </trans-unit>
+      <trans-unit id="106">
+        <source>Select repository</source>
+        <target>Seleccione institución</target>
+      </trans-unit>
+      <trans-unit id="107">
+        <source>Borrower</source>
+        <target>Solicitante</target>
+      </trans-unit>
+      <trans-unit id="108">
+        <source>Status</source>
+        <target>Estado</target>
+      </trans-unit>
+      <trans-unit id="109">
+        <source>Type</source>
+        <target>Tipo</target>
+      </trans-unit>
+      <trans-unit id="110">
+        <source>No date range</source>
+        <target>Non filtrar por datas</target>
+      </trans-unit>
+      <trans-unit id="111">
+        <source>Date where the temporal range ends</source>
+        <target>Data final do periodo a consultar</target>
+      </trans-unit>
+      <trans-unit id="112">
+        <source>Date where the temporal range begins</source>
+        <target>Data comezo do periodo a consultar</target>
+      </trans-unit>
+      <trans-unit id="113">
+        <source>Compare dates with</source>
+        <target>Comparar rango de datas por</target>
+      </trans-unit>
+      <trans-unit id="114">
+        <source>Actual status of the loan</source>
+        <target>Situación actual do préstamo</target>
+      </trans-unit>
+      <trans-unit id="115">
+        <source>Filters applied</source>
+        <target>Filtros aplicados</target>
+      </trans-unit>
+      <trans-unit id="116">
+        <source>Address area</source>
+        <target>Área de enderezo</target>
+      </trans-unit>
+      <trans-unit id="117">
+        <source>Archival descriptions</source>
+        <target>Descricións arquivísticas</target>
+      </trans-unit>
+      <trans-unit id="118">
+        <source>Identification</source>
+        <target>Identificador</target>
+      </trans-unit>
+      <trans-unit id="119">
+        <source>This information object does not exist</source>
+        <target>Esta descrición arquivística non existe</target>
+      </trans-unit>
+      <trans-unit id="120">
+        <source>At least one information object is required</source>
+        <target>Requírese polo menos unha descrición arquivística</target>
+      </trans-unit>
+      <trans-unit id="121">
+        <source>At least one borrower is required</source>
+        <target>Requírese polo menos un solicitante</target>
+      </trans-unit>
+      <trans-unit id="122">
+        <source>Select the type of loan.</source>
+        <target>Seleccione o tipo de préstamo.</target>
+      </trans-unit>
+      <trans-unit id="123">
+        <source>Website</source>
+        <target>Enderezo Web</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

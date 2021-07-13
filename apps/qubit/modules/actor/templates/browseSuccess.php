@@ -12,6 +12,11 @@
     <h1 aria-describedby="results-label">
       <?php if (isset($pager) && $pager->getNbResults()): ?>
         <?php echo __('Showing %1% results', array('%1%' => $pager->getNbResults())) ?>
+        <?php $params = $sf_data->getRaw('sf_request')->getGetParameters() ?>
+        <span class="fa fa-print"><a href="<?php echo url_for(array('module' => 'actor', 'action' => 'browse') + $params + array('printReport' => true,)) ?>" target="_blank">
+            <?php echo __('Print'); ?>
+          </a>
+        </span>
       <?php else: ?>
         <?php echo __('No results found') ?>
       <?php endif; ?>
@@ -130,8 +135,18 @@
           array(
             'options' => array(
               'lastUpdated' => __('Date modified'),
+              'lastCreated' => __('Created at'),
               'alphabetic'  => __('Name'),
               'identifier'  => __('Identifier')))) ?>
+
+        <?php echo get_partial('default/resultsPerPage',
+          array(
+            'options' => array(
+              '10' => '10',
+              '25' => '25',
+              '50' => '50',
+              '100' => '100',
+              '500' => '500'))) ?>
       </div>
 
     </section>
@@ -149,5 +164,36 @@
 <?php end_slot() ?>
 
 <?php slot('after-content') ?>
+
+  <section class="browse-options">
+    <div class="pickers">
+      <?php echo get_partial('default/sortPickers', array(
+        'options' => array(
+          'lastUpdated' => __('Date modified'),
+          'lastCreated' => __('Create at'),
+          'alphabetic'  => __('Name'),
+          'identifier'  => __('Identifier')))) ?>
+
+      <?php echo get_partial('default/resultsPerPage', array(
+        'options' => array(
+          '10' => '10',
+          '25' => '25',
+          '50' => '50',
+          '100' => '100',
+          '500' => '500'))) ?>
+    </div>
+  </section>
+
   <?php echo get_partial('default/pager', array('pager' => $pager)) ?>
+  <?php $params = $sf_data->getRaw('sf_request')->getGetParameters() ?>
+  <section id="action-icons">
+    <ul>
+      <li>
+        <a href="<?php echo url_for(array('module' => 'actor', 'action' => 'browse') + $params + array('printReport' => true,)) ?>" target="_blank">
+          <i class="fa fa-print"></i>
+          <?php echo __('Print') ?>
+        </a>
+      </li>
+    </ul>
+  </section>
 <?php end_slot() ?>

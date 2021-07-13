@@ -1,0 +1,27 @@
+<?php use_helper('Text') ?>
+
+<article class="search-result">
+
+  <div class="search-result-description">
+
+    <p class="title"><?php echo get_search_i18n($doc, 'authorizedFormOfName'), array('module' => 'actor', 'slug' => $doc['slug']) ?></p>
+
+    <ul class="result-details">
+
+      <?php if (isset($doc['descriptionIdentifier']) && !empty($doc['descriptionIdentifier'])): ?>
+        <li class="reference-code"><?php echo $doc['descriptionIdentifier'] ?></li>
+      <?php endif; ?>
+
+      <?php if (isset($doc['entityTypeId']) && isset($types[$doc['entityTypeId']])): ?>
+        <li class="level-description"><?php echo $types[$doc['entityTypeId']] ?></li>
+      <?php endif; ?>
+
+      <li class="dates">
+        <?php echo get_search_i18n($doc, 'datesOfExistence') ?>
+      </li>
+
+    </ul>
+
+  </div>
+
+</article>

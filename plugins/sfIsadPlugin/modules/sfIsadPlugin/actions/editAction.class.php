@@ -146,6 +146,19 @@ class sfIsadPluginEditAction extends InformationObjectEditAction
 
         break;
 
+      case 'institutionResponsibleIdentifier':
+        $this->form->setDefault('institutionResponsibleIdentifier', $this->resource['institutionResponsibleIdentifier']);
+
+        if (!isset($this->resource->id))
+        {
+          $this->form->setDefault('institutionResponsibleIdentifier', QubitInformationObject::generateInstitutionIdentifier());
+        }
+
+        $this->form->setValidator('institutionResponsibleIdentifier', new sfValidatorString);
+        $this->form->setWidget('institutionResponsibleIdentifier', new sfWidgetFormInput(array(), array('disabled' => 'disabled')));
+
+        break;
+
       default:
 
         return parent::addField($name);
@@ -156,6 +169,10 @@ class sfIsadPluginEditAction extends InformationObjectEditAction
   {
     switch ($field->getName())
     {
+      case 'institutionResponsibleIdentifier':
+
+        break;
+
       case 'creators':
         $value = $filtered = array();
         foreach ($this->form->getValue('creators') as $item)

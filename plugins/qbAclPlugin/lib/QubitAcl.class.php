@@ -35,6 +35,7 @@ class QubitAcl
     'create' => 'Create',
     'update' => 'Update',
     'delete' => 'Delete',
+    'loan'   => 'Loan',
     'translate' => 'Translate'
   );
 
@@ -179,6 +180,10 @@ class QubitAcl
       case 'QubitMenu':
       case 'QubitStaticPage':
       case 'QubitAclGroup':
+      case 'QubitLoan':
+      case 'QubitBorrower':
+        $hasAccess = ($user->isAuthenticated() || self::$ACTIONS['read'] == $action);
+        break;
       case 'QubitAclUser':
         $hasAccess = $user->hasGroup(QubitAclGroup::ADMINISTRATOR_ID);
         break;

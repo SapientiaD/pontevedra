@@ -39,6 +39,10 @@ class ContactInformationTableMap extends TableMap {
 		$this->addForeignKey('ACTOR_ID', 'actorId', 'INTEGER', 'actor', 'ID', true, null, null);
 		$this->addColumn('PRIMARY_CONTACT', 'primaryContact', 'BOOLEAN', false, null, null);
 		$this->addColumn('CONTACT_PERSON', 'contactPerson', 'VARCHAR', false, 1024, null);
+		$this->addColumn('FIRST_SURNAME', 'firstSurname', 'VARCHAR', false, 1024, null);
+		$this->addColumn('SECOND_SURNAME', 'secondSurname', 'VARCHAR', false, 1024, null);
+		$this->addColumn('INSTITUTION', 'institution', 'VARCHAR', false, 1024, null);
+		$this->addColumn('DEPARTMENT', 'department', 'VARCHAR', false, 1024, null);
 		$this->addColumn('STREET_ADDRESS', 'streetAddress', 'LONGVARCHAR', false, null, null);
 		$this->addColumn('WEBSITE', 'website', 'VARCHAR', false, 1024, null);
 		$this->addColumn('EMAIL', 'email', 'VARCHAR', false, 255, null);
@@ -61,8 +65,8 @@ class ContactInformationTableMap extends TableMap {
 	 */
 	public function buildRelations()
 	{
-    $this->addRelation('actor', 'actor', RelationMap::MANY_TO_ONE, array('actor_id' => 'id', ), 'CASCADE', null);
-    $this->addRelation('contactInformationI18n', 'contactInformationI18n', RelationMap::ONE_TO_MANY, array('id' => 'id', ), 'CASCADE', null);
+		$this->addRelation('actor', 'actor', RelationMap::MANY_TO_ONE, array('actor_id' => 'id', ), 'CASCADE', null);
+		$this->addRelation('contactInformationI18n', 'contactInformationI18n', RelationMap::ONE_TO_MANY, array('id' => 'id',), 'CASCADE', null);
 	} // buildRelations()
 
 } // ContactInformationTableMap

@@ -29,8 +29,6 @@ class arElasticSearchTerm extends arElasticSearchModelBase
 
     $terms = QubitPdo::fetchAll($sql, array(QubitTerm::ROOT_ID, 'QubitTerm'));
 
-    $this->count = count($terms);
-
     return $terms;
   }
 
@@ -38,17 +36,28 @@ class arElasticSearchTerm extends arElasticSearchModelBase
   {
     $errors = array();
 
+    $terms = $this->load();
+
+    $this->count = count($terms);
+
+    $ids = [];
+    foreach ($terms as $key => $item)
+    {
+      $ids[] = $item->id;
+    }
+
+    $serials = arElasticSearchTermPdo::bulkSerialize($ids, false);
+    $count = count($serials);
+    $i = 1;
+
     // Loop through results, and add to search index
-    foreach ($this->load() as $key => $item)
+    foreach ($serials as $serial)
     {
       try
       {
-        $node = new arElasticSearchTermPdo($item->id);
-        $data = $node->serialize();
-
-        QubitSearch::getInstance()->addDocument($data, 'QubitTerm');
-
-        $this->logEntry($data['i18n'][$data['sourceCulture']]['name'], $key + 1);
+        QubitSearch::getInstance()->addDocument($serial, 'QubitTerm');
+        self::log($serial['id'] . ' actualizado (' . $i . ' de ' . $count . ')');
+        $i++;
       }
       catch (sfException $e)
       {

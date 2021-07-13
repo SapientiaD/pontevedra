@@ -295,6 +295,11 @@ class ActorBrowseAction extends DefaultBrowseAction
 
         break;
 
+      case 'lastCreated':
+        $this->search->query->setSort(array('createdAt' => $request->sortDir));
+
+        break;
+
       case 'lastUpdated':
       default:
         $this->search->query->setSort(array('updatedAt' => $request->sortDir));
@@ -570,6 +575,17 @@ class ActorBrowseAction extends DefaultBrowseAction
 
     // Perform search and paging
     $resultSet = $this->doSearch($request);
+
+    if ($request->getGetParameter('printReport'))
+    {
+      $this->setTemplate('printReportActorObjects');
+      $this->pager = new QubitSearchPager($resultSet);
+
+      $this->pager->setPage($request->page ? $request->page : 1);
+      $this->pager->setMaxPerPage($request->limit);
+      $this->pager->init();
+      return sfView::SUCCESS;
+    }
 
     $this->pager = new QubitSearchPager($resultSet);
     $this->pager->setPage($request->page ? $request->page : 1);

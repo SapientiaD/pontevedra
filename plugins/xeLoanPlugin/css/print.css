@@ -1,0 +1,123 @@
+/**
+ * This file is part of Xercode Loan Plugin, made for manage loans in
+ * Access to Memory (AtoM) software.
+ *
+ * @author Edgar Rodriguez <edgar.rodriguez@xercode.es>
+ */
+
+@media print, screen{
+    * {
+        margin:0;
+        padding:0;
+    }
+    body {
+        font-family: arial;
+        text-align:center;
+    }
+    #wrapper {
+        width: 900px;
+        margin:auto;
+    }
+    .box {
+        border-left: 1px solid #006088;
+        border-right: 1px solid #006088;
+
+        position:relative;
+    }
+
+    .box .field  {
+        border-bottom: 1px solid #006088;
+        text-align:left;
+        height:30px;
+    }
+    .box .field-dinamic{
+        border-bottom: 1px solid #006088;
+        text-align:left;
+    }
+    .field-dinamic ul{
+        list-style:square;
+        font-size:10pt;
+        width:870px;
+        padding-left:20px;
+    }
+    .left{
+        float:left;
+        width:696px;
+        border-right:1px solid #006088;
+        border-left:1px solid #006088;
+        margin-left:-1px;
+    }
+    .right{
+        float:right;
+        width:200px;
+        border-right:1px solid #006088;
+    }
+    .box .title {
+        position: absolute;
+        top:2px;
+        left: 5px;
+        color:white
+    }
+    .box .supertitle {
+        position: absolute;
+        top:30%;
+        left: 40%;
+        color:white;
+        font-size:14pt;
+    }
+    .label {
+        font-size: 8pt;
+        margin: 0 5px;
+    }
+    .content {
+        font-size: 10pt;
+    }
+    .clear {
+        clear:both;
+    }
+    .air {
+        height: 5px;
+    }
+    #logo {float:left;}
+    #rte {
+        float:right;
+        text-align:right;
+        font-size:8pt;
+    }
+    .background {
+        width: 898px; height: 20px;
+    }
+    .backgroundTitle {
+        width: 898px; height: 50px;
+    }
+    .signleft{
+        text-align:left;
+        float:left;
+        width:447px;
+        border-right:1px solid #006088;
+        border-left:1px solid #006088;
+        margin-left:-1px;
+        height:100px;
+        border-bottom: 1px solid #006088;
+    }
+    .date {
+        padding-top:60px;
+        font-size:10pt;
+        text-align:right;
+        width:95%;
+    }
+    .signright{
+        text-align:left;
+        float:right;
+        width:450px;
+        border-right:1px solid #006088;
+        height:100px;
+        margin-right: -1px;
+        border-bottom: 1px solid #006088;
+    }
+    .legal_notes {
+        font-size:8pt;
+        width:100%;
+        text-align:justify;
+    }
+}

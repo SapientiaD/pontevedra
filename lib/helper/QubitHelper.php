@@ -523,3 +523,209 @@ function render_search_result_date($date)
     return Qubit::renderDateStartEnd($displayDate, $startDate, $endDate);
   }
 }
+
+function render_show_input_hidden($label, $value, $id)
+{
+  $html = "<div class='field'>"
+    . "<h3>$label</h3>"
+    . "<div>"
+    . "<span id='$id"."Txt'>$value</span>"
+    . "</div></div>";
+
+  return $html;
+}
+
+function render_show_date($str_date = null)
+{
+  if (!is_null($str_date))
+  {
+    return date('Y-m-d', strtotime($str_date));
+  }
+  else
+  {
+    return "";
+  }
+}
+
+function render_borrower($borrower)
+{
+  $borrowerPrimaryContact = $borrower->getPrimaryContact();
+  $borrowerString = render_value($borrowerPrimaryContact->contactPerson)
+    . " " . render_value($borrowerPrimaryContact->firstSurname)
+    . " " . render_value($borrowerPrimaryContact->secondSurname);
+
+  $borrowerString .= " [". $borrower->institutionResponsibleIdentifier ."]";
+
+  return $borrowerString;
+}
+
+/**
+ *
+ * @param type $inventory
+ */
+function render_inventory($inventory, $level = 0)
+{
+  $total = $inventory['udc'] + $inventory['uds'];
+  $html = "<div class='level_".$level."'>"
+        . "<span class='reduced_reference_code'>".$inventory['reducedReferenceCode'] . "</span>"
+        . "<span class='title'> "  .$inventory['title']." </span>"
+        . "<span class='datas'> (" .$inventory['dates'].") </span>"
+        . "<span class='level'> "  .$inventory['levelOfDescription']." </span>"
+        . "<span class='depo_id'> ".$inventory['institutionResponsibleIdentifier']."</span>"
+        . "<span class='count'>  [".$inventory['udc'] . "/". $inventory['uds']."::".$total."]</span>"
+        . "<span class='box'>    (".$inventory['box'] . ")</span>"
+        . "</div>";
+
+  if (!empty($inventory['child']))
+  {
+    foreach($inventory['child'] as $inventoryItem)
+    {
+      $html .= render_inventory($inventoryItem, $level+1);
+    }
+  }
+
+  return $html;
+}
+
+function render_inventory_publication_status($inventory, $level = 0)
+{
+  $html = "<div class='level_".$level."'>"
+        . "<span class='title'>" . $inventory['data']['title']."</span>"
+        . "<span class='level'> "  .$inventory['data']['levelOfDescription']." </span>"
+        . "<span class='depo_id'> ".$inventory['data']['institutionResponsibleIdentifier']."</span>";
+
+  if (isset($inventory['childStatus']))
+  {
+    $html .= "<span class='count'> <b>[P :".$inventory['childStatus']['public']."]"
+          .  " [R :".$inventory['childStatus']['private']."]"
+          .  " [B :".$inventory['childStatus']['draft']."]</b></span>";
+  }
+
+  switch ($inventory['data']['publicationStatusId'])
+  {
+    case QubitTerm::PUBLICATION_STATUS_DRAFT_ID:
+      $publicationStatusColor = 'royalblue';
+
+      break;
+
+    case QubitTerm::PUBLICATION_STATUS_PRIVATE_ID:
+      $publicationStatusColor = 'red';
+
+      break;
+
+    case QubitTerm::PUBLICATION_STATUS_PUBLISHED_ID:
+      $publicationStatusColor = 'green';
+
+      break;
+    }
+
+  $html .= "<span class='box' style='color: ".$publicationStatusColor."'> (".$inventory['data']['publicationStatus'].")</span></div>";
+
+  if (!empty($inventory['child']))
+  {
+    foreach($inventory['child'] as $inventoryItem)
+      {
+        $html .= render_inventory_publication_status($inventoryItem, $level+1);
+      }
+  }
+
+  return $html;
+}
+
+function render_csv($rows, $separator, $newline)
+{
+  foreach ($rows as &$row)
+  {
+    $row = implode($separator, $row);
+  }
+
+  return implode($newline, $rows);
+}
+
+function render_inventory_publication_status_csv($inventory, $level = 0)
+{
+  $rows = [];
+  if (!$level)
+  {
+    $rows[] = [
+      'Profundidad',
+      'Título',
+      'Nivel de descr.',
+      'Identificador institución',
+      'Públicos',
+      'Privados',
+      'Borradores',
+      'Estado publicación'
+    ];
+  }
+
+  $row = [
+    $level,
+    $inventory['data']['title'],
+    $inventory['data']['levelOfDescription'],
+    $inventory['data']['institutionResponsibleIdentifier']
+  ];
+
+  if (isset($inventory['childStatus']))
+  {
+    $row[] = $inventory['childStatus']['public'];
+    $row[] = $inventory['childStatus']['private'];
+    $row[] = $inventory['childStatus']['draft'];
+  }
+
+  $row[] = $inventory['data']['publicationStatus'];
+  $rows[] = $row;
+
+  if (!empty($inventory['child']))
+  {
+    foreach($inventory['child'] as $inventoryItem)
+    {
+      $rows = array_merge($rows, render_inventory_publication_status_csv($inventoryItem, $level+1));
+    }
+  }
+
+  if (!$level)
+  {
+    return render_csv($rows, ',', ";\n");
+  }
+
+  return $rows;
+}
+
+function render_inventory_table($inventory, $level = 0)
+{
+  $html = "<table class='inventory'>";
+  $html.= "<tr>";
+  $html.= "<th>Nivel de descrici&oacute;n</th><th>Data</th><th>UI</th><th>EXP</th>";
+  $html.= "</tr>";
+  $html.= render_inventory_row($inventory, $level);
+  $html.= "</table>";
+
+  return $html;
+}
+
+function render_inventory_row($inventory, $level = 0)
+{
+  $total = $inventory['udc'] + $inventory['uds'];
+  $html  = "<tr class='level_".$level."'>"
+    ."<td class='title tab_".$level."'> ".$inventory['title']." </td>"
+    ."<td class='datas'> ".$inventory['dates']." </td>"
+    ."<td class='box'>   ".$inventory['box']."</td>"
+
+    // . "<td class='level'> "  .$inventory['levelOfDescription']." </td>"
+    // . "<td class='depo_id'> ".$inventory['institutionResponsibleIdentifier']."</td>"
+    ."<td class='count'>  ".$total."</td>"
+    //. "<td class='box'>    (".$inventory['box'] . ")</td>"
+    ."</tr>";
+
+  if (!empty($inventory['child']))
+  {
+    $html .= "<td class='separador_".$level."' colspan=4 >&nbsp;</td>";
+    foreach ($inventory['child'] as $inventoryItem)
+    {
+      $html .= render_inventory_row($inventoryItem, $level + 1);
+    }
+  }
+
+  return $html;
+}

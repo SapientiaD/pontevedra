@@ -116,6 +116,11 @@ class QubitMetadataRoute extends QubitRoute
 
           break;
 
+        case $this->resource instanceof QubitBorrower;
+          $parameters['module'] = 'borrower';
+
+          break;
+
         case $this->resource instanceof QubitRights:
           $parameters['module'] = 'right';
 
@@ -170,6 +175,11 @@ class QubitMetadataRoute extends QubitRoute
 
         case $this->resource instanceof QubitDeaccession:
           $parameters['module'] = 'deaccession';
+
+          break;
+
+        case $this->resource instanceof QubitLoan:
+          $parameters['module'] = 'loan';
 
           break;
 

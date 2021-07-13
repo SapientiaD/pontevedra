@@ -67,7 +67,7 @@ informationobject/action:
   class: QubitResourceRoute
   param:
     module: informationobject
-    action: { pattern: 'fileList|multiFileUpload|rename|reports|slugPreview|modifications|calculateDates' }
+    action: { pattern: 'fileList|multiFileUpload|rename|reports|slugPreview|modifications|calculateDates|reports' }
 
 term/action:
   url: /:slug/:action

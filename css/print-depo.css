@@ -1,0 +1,140 @@
+
+/* 
+    Created on : 13-feb-2015, 11:06:01
+    Author     : Edgar
+*/
+
+.field_print h3
+{
+  margin: 0.3em 0.3em 0.3em 0.5em;
+}
+.field_print div
+{
+  margin: 0.3em 0.3em 0.3em 1em;
+}
+
+body
+{
+  font-family:    "Open Sans Regular", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-size: 10pt !important;
+}
+
+#header
+{
+  display:block !important;
+}
+
+#logo
+{
+  float:left;
+}
+
+#rte
+{
+  float:right;
+  margin: 80px 10px 10px;
+}
+
+.titleBoxList
+{
+  clear: both;
+  margin: 10px;
+  font-size: 18px;
+  color: #11a;
+  padding-top: 20px;
+}
+.titleRepo
+{
+  color: #006088;
+  font-variant: small-caps;
+  font-size: 16px;
+}
+
+.search-result
+{
+  padding:10px;
+  border-bottom:1px solid #eee;
+}
+.search-result .title
+{
+  font-size: 16.25px;
+  margin-bottom: 0 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #062d6a;
+}
+.search-result .result-details li:after
+{
+  content: '·';
+  padding: 0px 4px;
+  color: #000000;
+}
+ul.result-details
+{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.search-result .result-details
+{
+  color:#c6c6c6;
+  font-size:90%;
+}
+.search-result .result-details li
+{
+  display: inline-block;
+}
+
+li
+{
+  line-height:20px;
+  margin:0;
+  }
+
+li.reference-code
+{
+  color:#b6c61d;
+}
+.institutionResponsibleIdentifier span
+{
+  border: 1px solid #bcbcbc;
+  padding: 2px;
+}
+
+.level_0
+{
+    padding-left:0px;
+}
+.level_1
+{
+  padding-left:10px;
+}
+.level_2
+{
+  padding-left:20px;
+}
+.level_3
+{
+  padding-left:30px;
+}
+.level_4
+{
+  padding-left:40px;
+}
+.level_5
+{
+  padding-left:50px;
+}
+.level_6
+{
+  padding-left:60px;
+}
+.box
+{
+  color: #b6c61d;
+}
+.exp
+{
+  color: #062d6a;
+}

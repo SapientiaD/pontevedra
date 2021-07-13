@@ -203,6 +203,14 @@ class DefaultBrowseAction extends sfAction
       $this->limit = $request->limit;
     }
 
+    $requestParameters = $request->getGetParameters();
+    $requestLimit = $requestParameters['limit'];
+
+    if (isset($requestLimit) && ($requestLimit == 10 || $requestLimit == 25 || $requestLimit == 50 || $requestLimit == 100 || $requestLimit == 500))
+    {
+      $this->limit = $request->limit = $requestLimit;
+    }
+
     $skip = 0;
     if (isset($request->page) && ctype_digit($request->page))
     {

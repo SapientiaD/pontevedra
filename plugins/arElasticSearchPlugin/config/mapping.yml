@@ -33,6 +33,10 @@ mapping:
     dynamic: strict
     properties:
       contact_person: { type: keyword }
+      first_surname: { type: keyword }
+      second_surname: { type: keyword }
+      institution: { type: keyword }
+      department: { type: keyword }
       street_address: { type: text, index: false }
       postal_code: { type: text, include_in_all: false }
       country_code: { type: keyword, include_in_all: false }
@@ -79,6 +83,15 @@ mapping:
       type_id: { type: integer, include_in_all: false }
 
   donor:
+    _attributes:
+      i18nExtra: [actor]
+      nested_only: true
+    _foreign_types: { contact_informations: contact_information }
+    dynamic: true
+    properties:
+      slug: { type: keyword }
+
+  borrower:
     _attributes:
       i18nExtra: [actor]
       nested_only: true
@@ -285,12 +298,6 @@ mapping:
           registry_name: { type: keyword, include_in_all: false }
           registry_key: { type: keyword, include_in_all: false }
 
-  physical_object:
-    _attributes:
-      i18n: true
-      nested_only: true
-    dynamic: strict
-
   property:
     _attributes:
       i18n: true
@@ -321,7 +328,7 @@ mapping:
       filename: { type: keyword, include_in_all: false }
       size_on_disk: { type: long, include_in_all: false }
       digital_object_count: { type: integer, include_in_all: false }
-      created_at: { type: date, include_in_all: false }
+      created_at_aip: { type: date, include_in_all: false }
 
   term:
     _attributes:
@@ -403,6 +410,15 @@ mapping:
             type: keyword
       date: { type: date, include_in_all: false }
 
+  physical_object:
+    _attributes:
+      i18n: true
+      timestamp: true
+    dynamic: true
+    properties:
+      slug: { type: keyword }
+      type_id: { type: integer }
+
   repository:
     _attributes:
       i18n: true
@@ -447,6 +463,30 @@ mapping:
           untouched:
             type: keyword
 
+  loan:
+    _attributes:
+        i18n: true
+        timestamp: true
+        analyzedAndUntouchedFields: [identifier]
+    _foreign_types:
+      repository: repository
+      borrower: borrower
+      notes: note
+    dynamic: true
+    properties:
+      slug: { type: keyword }
+      identifier: { type: text, include_in_all: true }
+      exit_date: { type: date, include_in_all: false }
+      return_date: { type: date, include_in_all: false }
+      expiration_date: { type: date, include_in_all: false }
+      request_date: { type: date, include_in_all: false }
+      exit_date_string: { type: keyword }
+      return_date_string: { type: keyword }
+      status_type_id: { type: integer }
+      loan_type_id: {type: integer }
+      request_date_string: { type: keyword }
+      information_objects: { type: keyword, include_in_all: true }
+
   information_object:
     _attributes:
       i18n: true
@@ -483,14 +523,6 @@ mapping:
         properties:
           id: { type: integer }
           slug: { type: keyword }
-      repository:
-        _i18nFields: [authorizedFormOfName]
-        _rawFields: [authorizedFormOfName]
-        dynamic: strict
-        properties:
-          id: { type: integer }
-          slug: { type: keyword }
-          identifier: { type: keyword }
       names:
         _i18nFields: [authorizedFormOfName]
         dynamic: strict
@@ -501,6 +533,8 @@ mapping:
           parallel_names: other_name
           standardized_names: other_name
     _foreign_types:
+      repository: repository
+      names: actor
       creators: actor
       inherited_creators: actor
       subjects: term
@@ -541,6 +575,7 @@ mapping:
       direct_places: { type: integer, include_in_all: false }
       direct_genres: { type: integer, include_in_all: false }
       has_digital_object: { type: boolean, include_in_all: false }
+      highlight: { type: boolean, include_in_all: false }
       finding_aid:
         type: object
         properties:

@@ -28,6 +28,7 @@ class PhysicalObjectEditAction extends DefaultEditAction
 {
   public static
     $NAMES = array(
+      'containers',
       'location',
       'name',
       'type');
@@ -58,6 +59,12 @@ class PhysicalObjectEditAction extends DefaultEditAction
   {
     switch ($name)
     {
+      case 'containers':
+        $this->form->setValidator('containers', new sfValidatorPass);
+        $this->form->setWidget('containers', new sfWidgetFormSelect(array('choices' => array(), 'multiple' => true)));
+
+        break;
+
       case 'location':
       case 'name':
         $this->form->setDefault($name, $this->resource[$name]);
@@ -83,6 +90,18 @@ class PhysicalObjectEditAction extends DefaultEditAction
   {
     switch ($field->getName())
     {
+      case 'parent':
+        unset($this->resource[$field->getName()]);
+        $value = $this->form->getValue($field->getName());
+
+        if (isset($value))
+        {
+          $params = $this->context->routing->parse(Qubit::pathInfo($value));
+          $this->resource[$field->getName()] = $params['_sf_route']->resource;
+        }
+
+        break;
+
       case 'type':
         unset($this->resource->type);
 

@@ -24,7 +24,7 @@
  * @subpackage arElasticSearchPlugin
  * @author     David Juhasz <david@artefactual.com>
  */
-class arElasticSearchInformationObjectPdo
+class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 {
   public
     $ancestors,
@@ -36,11 +36,19 @@ class arElasticSearchInformationObjectPdo
 
   protected
     $data = array(),
-    $events;
+    $events,
+    $languges = array(),
+    $scripts = array();
 
   protected static
     $conn,
-    $statements;
+    $statements,
+    $lookup,
+    $parentMap = [],
+    $childrenMap = [],
+    $ancestorMap = [],
+    $idParentMap = [],
+    $dateCache = [];
 
   public function __construct($id, $options = array())
   {
@@ -714,6 +722,34 @@ class arElasticSearchInformationObjectPdo
     return self::$statements['aips']->fetchAll(PDO::FETCH_OBJ);
   }
 
+  protected function checkHighlight()
+  {
+    $sql = 'SELECT id FROM highlight WHERE id = ' . $this->id;
+
+    if (self::$conn->query($sql)->rowCount() == 0)
+    {
+      return FALSE;
+    }
+    else
+    {
+      return TRUE;
+    }
+  }
+
+  protected function checkDigitalized()
+  {
+    $sql = 'SELECT id FROM digitalized WHERE id = '.$this->id;
+
+    if (self::$conn->query($sql)->rowCount() == 0)
+    {
+      return false;
+    }
+    else
+    {
+      return true;
+    }
+  }
+
   protected function getPhysicalObjects()
   {
     $sql  = 'SELECT
@@ -865,6 +901,11 @@ class arElasticSearchInformationObjectPdo
       $serialized['hasDigitalObject'] = false;
     }
 
+    if ($serialized['hasDigitalObject'] == false)
+    {
+      $serialized['hasDigitalObject'] = $this->checkDigitalized();
+    }
+
     // Dates
     foreach ($this->events as $event)
     {
@@ -886,7 +927,7 @@ class arElasticSearchInformationObjectPdo
 
       if (!empty($event->end_date))
       {
-        $serialized['endDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($event->end_date, true);
+        $serialized['endDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($event->end_date);
       }
     }
 
@@ -911,15 +952,7 @@ class arElasticSearchInformationObjectPdo
     // Repository
     if (null !== $repository = $this->getRepository())
     {
-      $serialized['repository']['id'] = $this->repository->id;
-      $serialized['repository']['slug'] = $this->repository->slug;
-      $serialized['repository']['identifier'] = $this->repository->identifier;
-
-      $serialized['repository']['i18n'] = arElasticSearchModelBase::serializeI18ns(
-        $repository->id,
-        array('QubitActor'),
-        array('fields' => array('authorized_form_of_name'))
-      );
+      $serialized['repository'] = arElasticSearchRepository::serialize($repository);
     }
 
     // Related terms
@@ -1021,7 +1054,8 @@ class arElasticSearchInformationObjectPdo
     // Physical objects
     foreach ($this->getPhysicalObjects() as $item)
     {
-      $serialized['physicalObjects'][] = arElasticSearchPhysicalObject::serialize($item);
+      $node = new arElasticSearchPhysicalObjectPdo($item->id);
+      $serialized['physicalObjects'][] = $node->serialize();
     }
 
     // Notes
@@ -1121,6 +1155,7 @@ class arElasticSearchInformationObjectPdo
         array('fields' => array('title'))
       );
 
+      $serialized['highlight'] = $this->checkHighlight();
       $serialized['partOf']['id'] = $collectionRootId;
       $serialized['partOf']['sourceCulture'] = $rootSourceCulture;
       $serialized['partOf']['slug'] = $rootSlug;
@@ -1128,5 +1163,991 @@ class arElasticSearchInformationObjectPdo
     }
 
     return $serialized;
+  }
+
+  public static function bulkGetDateMap($ids)
+  {
+    if (empty($ids))
+    {
+      return [];
+    }
+
+    $sql = 'SELECT event.id, event.object_id AS object_id
+            FROM ' . QubitEvent::TABLE_NAME . ' event
+            JOIN ' . QubitEventI18n::TABLE_NAME . ' i18n ON event.id = i18n.id
+            WHERE event.object_id IN (' . implode(',', $ids) . ')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    $dateMap = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($dateMap[$item->object_id]))
+      {
+        $dateMap[$item->object_id] = [];
+      }
+      $dateMap[$item->object_id][] = $item->id;
+    }
+    return $dateMap;
+  }
+
+  protected static function bulkGetRelatedTerms($ids, $typeId)
+  {
+    $sql  = 'SELECT DISTINCT term.id, otr.object_id';
+    $sql .= ' FROM ' . QubitObjectTermRelation::TABLE_NAME . ' otr';
+    $sql .= ' JOIN ' . QubitTerm::TABLE_NAME . ' current
+                ON otr.term_id = current.id';
+    $sql .= ' JOIN ' . QubitTerm::TABLE_NAME . ' term
+                ON term.lft <= current.lft AND term.rgt >= current.rgt';
+    $sql .= ' WHERE otr.object_id IN (' . implode(',', $ids) . ')
+               AND term.taxonomy_id = ?';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute([$typeId]);
+    $ret = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($ret[$item->object_id]))
+      {
+        $ret[$item->object_id] = [];
+      }
+
+      $ret[$item->object_id][] = $item->id;
+    }
+
+    return $ret;
+  }
+
+  protected static function bulkGetDirectlyRelatedTerms($ids, $typeId)
+  {
+    $sql  = 'SELECT
+               DISTINCT current.id,
+                otr.object_id';
+    $sql .= ' FROM '.QubitObjectTermRelation::TABLE_NAME.' otr';
+    $sql .= ' JOIN '.QubitTerm::TABLE_NAME.' current
+                ON otr.term_id = current.id';
+    $sql .= ' WHERE otr.object_id IN ('.implode(',', $ids).')
+                AND current.taxonomy_id = ?';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute([$typeId]);
+    $ret = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($ret[$item->object_id]))
+      {
+        $ret[$item->object_id] = [];
+      }
+      $ret[$item->object_id][] = $item->id;
+    }
+
+    return $ret;
+  }
+
+  protected static function bulkGetAncestorsMap($ids, $depth = 0)
+  {
+    self::log('Obteniendo mapa de ancestors, nivel '.$depth);
+
+    if ($depth > 1000)
+    {
+      self::log('Límite de profundidad alcanzado');
+
+      return [];
+    }
+
+    $sql = 'SELECT parent_id, id
+            FROM '.QubitInformationObject::TABLE_NAME.'
+            WHERE id IN ('.implode(',', $ids).')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+    $ancestorsMap = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (!empty($item->parent_id))
+      {
+        $ancestorsMap[$item->id] = $item->parent_id;
+      }
+    }
+
+    if (!empty($ancestorsMap))
+    {
+      $diff = array_diff($ids, $ancestorsMap);
+      if (empty($diff))
+      {
+        /* Dependencia cíclica entre informationObjects:
+         * A es padre de B y B es padre de A.
+         */
+        self::log('Dependencia cíclica detectada: '.print_r($ancestorsMap, true));
+        $upstream = [];
+
+        foreach ($ancestorsMap as $k => $v)
+        {
+          $upstream[$k] = [$v];
+        }
+      }
+      else
+      {
+        $upstream = self::bulkGetAncestorsMap($ancestorsMap, $depth + 1);
+      }
+
+      foreach ($ancestorsMap as $objectId => $parentId)
+      {
+        if (array_key_exists($parentId, $upstream))
+        {
+          $ancestorsMap[$objectId] = array_merge($upstream[$parentId], [$parentId]);
+        }
+        else
+        {
+          $ancestorsMap[$objectId] = [$parentId];
+        }
+      }
+    }
+
+    return $ancestorsMap;
+  }
+
+
+  public static function bulkSerializeGetAncestors($id)
+  {
+    // echo "Llamando con ID $id; ".microtime(true)."\n";
+    if (array_key_exists($id, self::$ancestorMap))
+    {
+      return self::$ancestorMap[$id];
+    }
+
+    if (!empty(self::$idParentMap[$id]))
+    {
+      self::$ancestorMap[$id] = array_merge(self::bulkSerializeGetAncestors(self::$idParentMap[$id]), [self::$idParentMap[$id]]);
+    }
+    else
+    {
+      self::$ancestorMap[$id] = [];
+    }
+
+    return self::$ancestorMap[$id];
+  }
+
+  private static function bulkSerializeGetDirectDescendants($id)
+  {
+    $children = self::$parentMap[$id];
+
+    if (!$children)
+    {
+      return [];
+    }
+
+    return $children;
+  }
+
+  private static function bulkSerializeGetDescendants($id)
+  {
+    if (!empty(self::$childrenMap[$id]))
+    {
+      return self::$childrenMap[$id];
+    }
+
+    $children = self::$parentMap[$id];
+
+    if (!$children)
+    {
+      $children = [];
+    }
+
+    $subchildren = [];
+
+    foreach ($children as $child)
+    {
+      $subchildren = array_merge($subchildren, self::bulkSerializeGetDescendants($child));
+    }
+
+    self::$childrenMap[$id] = array_merge($children, $subchildren);
+
+    if (!(count(self::$childrenMap) % 1000))
+    {
+      self::log(count(self::$childrenMap));
+    }
+
+    return self::$childrenMap[$id];
+  }
+
+  public static function bulkGetActorMap($eventMap, $options = [])
+  {
+    $actorMap = [];
+
+    if (!empty($eventMap))
+    {
+      foreach ($eventMap as $objectId => $events)
+      {
+        foreach ($events as $event)
+        {
+          if (!empty($event['actorId']))
+          {
+            if (!empty($options['typeId']) && $options['typeId'] != $event['typeId'])
+            {
+              continue;
+            }
+
+            $actorMap[$objectId][] = $event['actorId'];
+          }
+        }
+      }
+    }
+
+    $actorIds = call_user_func_array('array_merge', $actorMap);
+
+    if (empty($actorIds))
+    {
+      return [];
+    }
+
+    $sql  = 'SELECT
+                actor.id,
+                actor.entity_type_id,
+                slug.slug';
+    $sql .= ' FROM '.QubitActor::TABLE_NAME.' actor';
+    $sql .= ' JOIN '.QubitSlug::TABLE_NAME.' slug
+                ON actor.id = slug.object_id';
+    $sql .= ' WHERE actor.id IN ('.implode(',', $actorIds).')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    $actorSerials = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $actor)
+    {
+      $actorSerials[$actor->id] = $actor;
+    }
+
+    $ret = [];
+
+    foreach ($actorMap as $objectId => $thisActorIds)
+    {
+      $ret[$objectId] = $thisActorIds;
+    }
+
+    return $ret;
+  }
+
+  public static function bulkGetNameAccessPointMap($ids)
+  {
+    if (empty($ids)) return [];
+
+    $sql  = 'SELECT actor.id, relation.subject_id';
+    $sql .= ' FROM ' . QubitActor::TABLE_NAME . ' actor';
+    $sql .= ' JOIN ' . QubitRelation::TABLE_NAME . ' relation
+                ON actor.id = relation.object_id';
+    $sql .= ' WHERE relation.subject_id IN (' . implode(',', $ids) . ')
+                AND relation.type_id = :typeId';
+
+    $stmt = self::$conn->prepare($sql);
+
+    $stmt->execute([
+      ':typeId' => QubitTerm::NAME_ACCESS_POINT_ID
+    ]);
+
+    $map = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $map[$item->subject_id][] = $item->id;
+    }
+
+    foreach (self::bulkGetActorMap(self::$dateCache) as $objectId => $actors)
+    {
+      $map[$objectId] = $actors;
+    }
+
+    return $map;
+  }
+
+  public static function bulkSerialize($objectIds, $cache = false)
+  {
+    if (empty($objectIds))
+    {
+      return [];
+    }
+
+    self::$conn = Propel::getConnection();
+
+    /* Cache */
+    if ($cache)
+    {
+      $allObjectIds = $objectIds;
+      $objectIds = self::bulkSerializeGetUncachedIds($allObjectIds);
+
+      if (empty($objectIds))
+      {
+        return self::bulkSerializeGetCache($allObjectIds);
+      }
+    }
+    else
+    {
+      self::$parentMap = [];
+      self::$childrenMap = [];
+      self::$ancestorMap = [];
+      self::$idParentMap = [];
+      self::$dateCache = [];
+    }
+
+    $serials = [];
+    $objects = [];
+
+    self::log('Obteniendo InformationObjects (número de IDs: ' . count($objectIds) . ')');
+
+    /* InformationObjects */
+    $sql = 'SELECT node.*, object.created_at, object.updated_at, slug.slug,
+              pubstat.status_id as publication_status_id,
+              do.id as digital_object_id,
+              do.media_type_id as media_type_id,
+              do.path as path,
+              do.usage_id,
+              do.name as filename,
+              highlight.id AS highlight,
+              dig.id AS digitalized
+           FROM ' . QubitInformationObject::TABLE_NAME . ' node
+           LEFT JOIN digitalized dig ON dig.id = node.id
+           LEFT JOIN highlight ON highlight.id = node.id
+           LEFT JOIN ' . QubitObject::TABLE_NAME . ' object ON node.id = object.id
+           LEFT JOIN ' . QubitSlug::TABLE_NAME . ' slug ON slug.object_id = object.id
+           JOIN ' . QubitStatus::TABLE_NAME . ' pubstat ON node.id = pubstat.object_id
+           LEFT JOIN ' . QubitDigitalObject::TABLE_NAME . ' do ON node.id = do.object_id
+           WHERE node.id IN (' . implode(',', $objectIds) . ')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $object)
+    {
+      $object->id = intval($object->id);
+      $objects[$object->id] = $object;
+      $serials[$object->id] = [
+        'findingAid' => array(
+          'transcript' => null,
+          'status' => null
+        ),
+        'id' => $object->id,
+        'slug' => $object->slug,
+        'identifier' => $object->identifier,
+        'levelOfDescriptionId' => $object->level_of_description_id,
+        'createdAt' => arElasticSearchPluginUtil::convertDate($object->created_at),
+        'updatedAt' => arElasticSearchPluginUtil::convertDate($object->updated_at),
+        'sourceCulture' => $object->source_culture,
+        'publicationStatusId' => $object->publication_status_id,
+        'parentId' => $object->parent_id,
+        'highlight' => (bool)$object->highlight
+      ];
+    }
+
+    /* Children */
+    self::log('Creando mapa de padres');
+
+    $sql = 'SELECT MIN(lft) AS min_lft, MAX(rgt) AS max_rgt
+            FROM ' . QubitInformationObject::TABLE_NAME . '
+            WHERE id IN (' . implode(',', $objectIds) . ')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    $row = reset($stmt->fetchAll(PDO::FETCH_OBJ));
+    $min_lft = $row->min_lft;
+    $max_rgt = $row->max_rgt;
+    $sql = 'SELECT id, parent_id FROM ' . QubitInformationObject::TABLE_NAME . '
+            WHERE lft >= ? AND rgt <= ?';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute([$min_lft, $max_rgt]);
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $item->parent_id = intval($item->parent_id);
+
+      if (empty(self::$parentMap[$item->parent_id]))
+      {
+        self::$parentMap[$item->parent_id] = [];
+      }
+      self::$parentMap[$item->parent_id][] = $item->id;
+    }
+
+    self::log('Obteniendo children');
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $children = self::bulkSerializeGetDirectDescendants($serialId);
+
+      if (!empty($children))
+      {
+        $serial['children'] = $children;
+      }
+    }
+
+    self::log('Obteniendo AlternativeIdentifiers');
+
+    /* AlternativeIdentifiers */
+    $sql = 'SELECT node.name AS name,  i18n.value AS value, node.object_id as information_object_id
+            FROM ' . QubitProperty::TABLE_NAME . ' node
+            JOIN ' . QubitPropertyI18n::TABLE_NAME . ' i18n
+            ON node.id = i18n.id
+            WHERE node.source_culture = i18n.culture
+            AND node.object_id IN (' . implode(',', $objectIds) . ')
+            AND node.scope = "alternativeIdentifiers"';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $altIdentifiers = &$serials[$item->information_object_id]['alternativeIdentifiers'];
+
+      if (empty($altIdentifiers))
+      {
+        $altIdentifiers = [];
+      }
+      $altIdentifiers[] = [
+        'label' => $item->name,
+        'identifier' => $item->value
+      ];
+    }
+
+    /* Ancestors */
+    self::log('Creando mapa de Ancestors');
+    $time = microtime(true);
+
+    /* No se puede usar "lft" y "rgt" para esto, ya que lo que necesitamos
+     * son todos los padres de todos los objectIds, de forma recursiva, y no
+     * todos los padres *y sus hermanos*. Por lo tanto, hacemos una query
+     * por cada nivel.
+     */
+    $ancestorsMap = self::bulkGetAncestorsMap($objectIds);
+    $ancestorIds = call_user_func_array('array_merge', $ancestorsMap);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $serial['ancestors'] = $ancestorsMap[$serialId];
+
+      $collectionRootId = $serial['ancestors'][1];
+      $rootSlug = QubitPdo::fetchColumn('SELECT slug FROM slug WHERE object_id=?', array($collectionRootId));
+
+      $rootSourceCulture = QubitPdo::fetchColumn( 'SELECT source_culture FROM information_object WHERE id=?',
+                                                  array($collectionRootId));
+
+      $i18nFields = arElasticSearchModelBase::serializeI18ns(
+        $collectionRootId,
+        array('QubitInformationObject'),
+        array('fields' => array('title'))
+      );
+
+      $serial['partOf']['id'] = $collectionRootId;
+      $serial['partOf']['sourceCulture'] = $rootSourceCulture;
+      $serial['partOf']['slug'] = $rootSlug;
+      $serial['partOf']['i18n'] = $i18nFields;
+    }
+
+    self::log('Obteniendo identificadores de los ancestors');
+
+    if (!empty($ancestorIds))
+    {
+      $ancestorIdentifierMap = [];
+      $sql = 'SELECT identifier, id
+              FROM ' . QubitInformationObject::TABLE_NAME . '
+              WHERE id IN (' . implode(',', $ancestorIds) . ')';
+
+      $stmt = self::$conn->prepare($sql);
+      $stmt->execute();
+
+      foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+      {
+        $ancestorIdentifierMap[$item->id] = $item->identifier;
+      }
+    }
+    else
+    {
+      self::log('ADVERTENCIA: no hay ancestors');
+    }
+
+    /* Repositories */
+    self::log('Obteniendo Repositories');
+    $repositoryMap = [];
+
+    foreach ($objects as $object)
+    {
+      if (!empty($object->repository_id))
+      {
+        $repositoryMap[$object->id] = $object->repository_id;
+      }
+      else
+      {
+        foreach ($serials[$object->id]['ancestors'] as $ancestor)
+        {
+          if (!empty($ancestor->repository_id))
+          {
+            $repositoryMap[$object->id] = $ancestor->repository_id;
+          }
+        }
+      }
+    }
+
+    $repositoryIds = array_filter(array_unique(array_values($repositoryMap)));
+    $repositorySerials = arElasticSearchRepository::bulkSerialize($repositoryIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $serial['repository'] = $repositorySerials[$repositoryMap[$serialId]];
+    }
+
+    self::log('Obteniendo PrimaryContact de Repositories');
+    $repositoryPrimaryContactMap = [];
+
+    $sql = 'SELECT actor_id, id
+            FROM ' . QubitContactInformation::TABLE_NAME . ' contact
+            WHERE actor_id IN (' . implode(',', $repositoryIds) . ') AND contact.primary_contact = 1';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $repositoryPrimaryContactMap[$item->actor_id] = $item->id;
+    }
+
+    self::log('Obteniendo CountryCode de Repositories');
+
+    $repositoryCountryCodeMap = [];
+
+    foreach ($repositorySerials as $repositoryId => $repositorySerial)
+    {
+      $primaryContactId = &$repositoryPrimaryContactMap[$repositoryId];
+      $countryCode = false;
+
+      foreach ($repositorySerial['contactInformations'] as $contactInformationId => $contactInformation)
+      {
+        $thisCountryCode = $contactInformation['countryCode'];
+        if (!empty($primaryContactId) && $primaryContactId == $contactInformationId)
+        {
+          if (!empty($thisCountryCode))
+          {
+            $countryCode = $thisCountryCode;
+            break;
+          }
+        }
+        if (empty($countryCode))
+        {
+          $countryCode = $thisCountryCode;
+        }
+      }
+
+      $repositoryCountryCodeMap[$repositoryId] = $countryCode;
+    }
+
+    /* InheritReferenceCodes */
+    /* CountryCode del repository + ' ' + Identifier del repository + ' ' + implode(separador, Identifier de todos los ancestors) */
+    foreach ($serials as $serialId => &$serial)
+    {
+      $serial['referenceCode'] = '';
+
+      if (!empty($serial['repository']))
+      {
+        $serial['referenceCode'] .= $repositoryCountryCodeMap[$serial['repository']['id']] . ' ';
+        $serial['referenceCode'] .= $serial['repository']['identifier'] . ' ';
+      }
+
+      $identifiers = [];
+      $ancestors = $serial['ancestors'];
+      $ancestors[] = $serialId;
+
+      foreach ($ancestors as $ancestorId)
+      {
+        if (empty($ancestorIdentifierMap[$ancestorId]))
+        {
+          continue;
+        }
+
+        $identifiers[$ancestorId] = $ancestorIdentifierMap[$ancestorId];
+      }
+
+      $identifiers[$serialId] = $serial['identifier'];
+      $serial['referenceCode'] .= implode(sfConfig::get('app_separator_character', '-'), $identifiers);
+      $serial['referenceCodeWithoutCountryAndRepo'] = implode(sfConfig::get('app_separator_character', '-'), $identifiers);
+    }
+
+    /* Copyrights */
+    self::log('Obteniendo Copyrights');
+
+    $sql  = 'SELECT copyright_status_id, rel.subject_id
+             FROM ' . QubitRights::TABLE_NAME . ' rights
+             JOIN ' . QubitRelation::TABLE_NAME . ' rel
+             ON rights.id = rel.object_id
+             WHERE rel.subject_id IN (' . implode(',', $objectIds) . ')
+             AND rel.type_id = ' . QubitTerm::RIGHT_ID;
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $copyrights[$item->subject_id] = $item->copyright_status_id;
+    }
+
+    /* MaterialTypeIds */
+    self::log('Obteniendo MaterialTypeIds');
+    $sql = 'SELECT term_id, object_id
+            FROM ' . QubitObjectTermRelation::TABLE_NAME . ' otr
+            JOIN ' . QubitTerm::TABLE_NAME . ' term
+            WHERE object_id IN (' . implode(',', $objectIds) . ')
+            AND term.taxonomy_id = ' . QubitTaxonomy::MATERIAL_TYPE_ID;
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $materialTypeIds[$item->object_id] = $item->term_id;
+    }
+
+    /* Media */
+    self::log('Obteniendo Medias');
+    $digitalObjects = [];
+
+    foreach ($objects as $object)
+    {
+      if ($object->media_type_id)
+      {
+        $digitalObjects[$object->id] = [
+          'mediaTypeId' => $object->media_type_id,
+          'usageId' => $object->usage_id
+        ];
+
+        if (QubitTerm::EXTERNAL_URI_ID === $object->usage_id)
+        {
+          $digitalObjects[$object->id]['thumbnailPath'] = $object->path;
+        }
+
+        $serials[$object->id]['hasDigitalObject'] = true;
+      }
+      else
+      {
+        $serials[$object->id]['hasDigitalObject'] = !empty($object->digitalized);
+      }
+    }
+
+    /* Dates
+     * Access points necesita Actors, y Actors necesita Dates, así que
+     * aquí se crea la caché de Dates
+     */
+    self::log('Obteniendo Dates');
+
+    $dateMap = self::bulkGetDateMap($objectIds);
+    $dateIds = call_user_func_array('array_merge', $dateMap);
+    $dateSerials = arElasticSearchEvent::bulkSerialize($dateIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      foreach ($dateMap[$serialId] as $dateId)
+      {
+        if (empty($serial['dates']))
+        {
+          $serial['dates'] = [];
+        }
+
+        // The dates indexed above are nested objects and that complicates sorting.
+        // Additionally, we only show the first populated dates on the search
+        $serial['dates'][] = $dateSerials[$dateId];
+        self::$dateCache[$serialId][] = $dateSerials[$dateId];
+
+        // results. Indexing the first populated dates on different fields makes
+        // sorting easier and more intuitive.
+        if (isset($serial['startDateSort']) || isset($serial['endDateSort']))
+        {
+          continue;
+        }
+
+        if (!empty($dateSerials[$dateId]['startDate']))
+        {
+          $serial['startDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($dateSerials[$dateId]['startDate']);
+        }
+
+        if (!empty($dateSerials[$dateId]['endDate']))
+        {
+          $serial['endDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($dateSerials[$dateId]['endDate']);
+        }
+      }
+   }
+
+   /* Places */
+    self::log('Obteniendo Places (placeMap)');
+
+    $placeMap = self::bulkGetRelatedTerms($objectIds, QubitTaxonomy::PLACE_ID);
+
+    self::log('Obteniendo Places (placeIds)');
+
+    $placeIds = call_user_func_array('array_merge', $placeMap);
+
+    self::log('Llamando a bulkSerialize');
+
+    $placeSerials = arElasticSearchTermPdo::bulkSerialize($placeIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      if (empty($serial['places']) && !empty($placeMap[$serialId]))
+      {
+        $serial['places'] = [];
+      }
+
+      foreach ($placeMap[$serialId] as $thisPlaceId)
+      {
+        $serial['places'][] = $placeSerials[$thisPlaceId];
+      }
+    }
+
+    /* DirectPlaces */
+    self::log('Obteniendo DirectPlaces');
+    $placeMap = self::bulkGetDirectlyRelatedTerms($objectIds, QubitTaxonomy::PLACE_ID);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      if (empty($serial['directPlaces']) && !empty($placeMap[$serialId]))
+      {
+        $serial['directPlaces'] = [];
+      }
+
+      foreach ($placeMap[$serialId] as $thisPlaceId)
+      {
+        $serial['directPlaces'][] = $thisPlaceId;
+      }
+    }
+
+   /* Subjects */
+    self::log('Obteniendo Subjects (subjectMap)');
+
+    $subjectMap = self::bulkGetRelatedTerms($objectIds, QubitTaxonomy::SUBJECT_ID);
+
+    self::log('Obteniendo Subjects (subjectIds)');
+
+    $subjectIds = call_user_func_array('array_merge', $subjectMap);
+
+    self::log('Llamando a bulkSerialize');
+
+    $subjectSerials = arElasticSearchTermPdo::bulkSerialize($subjectIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      if (empty($serial['subjects']) && !empty($subjectMap[$serialId]))
+      {
+        $serial['subjects'] = [];
+      }
+      foreach ($subjectMap[$serialId] as $thisSubjectId)
+      {
+        $serial['subjects'][] = $subjectSerials[$thisSubjectId];
+      }
+    }
+
+    /* DirectSubjects */
+    self::log('Obteniendo DirectSubjects');
+
+    $subjectMap = self::bulkGetDirectlyRelatedTerms($objectIds, QubitTaxonomy::SUBJECT_ID);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      if (empty($serial['directSubjects']) && !empty($subjectMap[$serialId]))
+      {
+        $serial['directSubjects'] = [];
+      }
+
+      foreach ($subjectMap[$serialId] as $thisSubjectId)
+      {
+        $serial['directSubjects'][] = $thisSubjectId;
+      }
+    }
+
+    /* NameAccessPoints */
+    self::log('Obteniendo NameAccessPoints');
+
+    $accessPointMap = self::bulkGetNameAccessPointMap($objectIds);
+    $accessPointIds = call_user_func_array('array_merge', $accessPointMap);
+    $accessPointSerials = arElasticSearchActorPdo::bulkSerialize($accessPointIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      foreach ($accessPointMap[$serialId] as $thisItemId)
+      {
+        $serial['names'][] = $accessPointSerials[$thisItemId];
+      }
+    }
+
+    // Creators
+    self::log('Obteniendo Creators');
+
+    $creatorMap = self::bulkGetActorMap(self::$dateCache, ['typeId' => QubitTerm::CREATION_ID]);
+    $creatorIds = call_user_func_array('array_merge', $creatorMap);
+
+    $creatorSerials = arElasticSearchActorPdo::bulkSerialize($creatorIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      foreach ($creatorMap[$serialId] as $thisItemId)
+      {
+        $serial['creators'][] = $creatorSerials[$thisItemId];
+      }
+    }
+
+    // Physical objects
+    self::log('Obteniendo Physical objects');
+    $sql  = 'SELECT relation.object_id, phys.id, phys.source_culture
+             FROM ' . QubitPhysicalObject::TABLE_NAME . ' phys
+             JOIN ' . QubitRelation::TABLE_NAME . ' relation
+                ON phys.id = relation.subject_id
+             WHERE relation.object_id IN (' . implode(',', $objectIds) . ')
+                AND relation.type_id = ' . QubitTerm::HAS_PHYSICAL_OBJECT_ID;
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    $physicalObjectMap = [];
+    $physicalObjectIds = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($physicalObjectMap[$item->object_id]))
+      {
+        $physicalObjectMap[$item->object_id] = [];
+      }
+      $physicalObjectMap[$item->object_id][] = $item->id;
+      $physicalObjectIds[] = $item->id;
+    }
+
+    $physicalObjectIds = array_filter(array_unique($physicalObjectIds));
+    $physicalObjectSerials = arElasticSearchPhysicalObjectPdo::bulkSerialize($physicalObjectIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $thisPhysicalObject = [];
+      foreach ($physicalObjectMap[$serialId] as $physicalObjectId)
+      {
+        $thisPhysicalObject[] = $physicalObjectSerials[$physicalObjectId];
+      }
+      if (!empty($thisPhysicalObject))
+      {
+        $serial['physicalObjects'][] = $thisPhysicalObject;
+      }
+    }
+
+    // General notes
+    self::log('Obteniendo General notes');
+    $sql = 'SELECT id, source_culture, object_id
+            FROM ' . QubitNote::TABLE_NAME . '
+            WHERE object_id IN (' . implode(',', $objectIds) . ')
+            AND type_id = ' . QubitTerm::GENERAL_NOTE_ID;
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    $generalNotesMap = [];
+    $generalNotesIds = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($generalNotesMap[$item->object_id]))
+      {
+        $generalNotesMap[$item->object_id] = [];
+      }
+      $generalNotesMap[$item->object_id][] = $item->id;
+      $generalNotesIds[] = $item->id;
+    }
+
+    $generalNotesIds = array_filter(array_unique($generalNotesIds));
+    $generalNotesSerials = arElasticSearchNote::bulkSerialize($generalNotesIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $thisGeneralNotes = [];
+      foreach ($generalNotesMap[$serialId] as $generalNotesId)
+      {
+        $thisGeneralNotes[] = $generalNotesSerials[$generalNotesId];
+      }
+      if (!empty($thisGeneralNotes))
+      {
+        $serial['generalNotes'][] = $thisGeneralNotes;
+      }
+    }
+
+    // Archivists notes
+    self::log('Obteniendo Archivists notes');
+    $sql = 'SELECT id, source_culture, object_id
+            FROM ' . QubitNote::TABLE_NAME . '
+            WHERE object_id IN (' . implode(',', $objectIds) . ')
+            AND type_id = ' . QubitTerm::ARCHIVIST_NOTE_ID;
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    $archivistsNotesMap = [];
+    $archivistsNotesIds = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($archivistsNotesMap[$item->object_id]))
+      {
+        $archivistsNotesMap[$item->object_id] = [];
+      }
+      $archivistsNotesMap[$item->object_id][] = $item->id;
+      $archivistsNotesIds[] = $item->id;
+    }
+
+    $archivistsNotesIds = array_filter(array_unique($archivistsNotesIds));
+    $archivistsNotesSerials = arElasticSearchNote::bulkSerialize($archivistsNotesIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $thisArchivistsNotes = [];
+      foreach ($archivistsNotesMap[$serialId] as $archivistsNotesId)
+      {
+        $thisArchivistsNotes[] = $archivistsNotesSerials[$archivistsNotesId];
+      }
+      if (!empty($thisArchivistsNotes))
+      {
+        $serial['archivistsNotes'][] = $thisArchivistsNotes;
+      }
+    }
+
+    foreach ($serials as $id => &$serial)
+    {
+      $node = new arElasticSearchInformationObjectPdo($id);
+
+      // Inherited creators
+      foreach ($node->inheritedCreators as $item)
+      {
+        $nodeActor = new arElasticSearchActorPdo($item->id);
+        $serial['inheritedCreators'][] = $nodeActor->serialize();
+      }
+
+      $serial['actRights'] = $node->getActRights();
+      $serial['basisRights'] = $node->getBasisRights();
+    }
+
+   /* I18ns */
+   self::log('Obteniendo i18ns');
+
+   $i18ns = arElasticSearchModelBase::bulkSerializeI18nsSql($objectIds, array('QubitInformationObject'));
+
+   foreach ($serials as $id => &$serial)
+   {
+      $serial['i18n'] = $i18ns[$id];
+   }
+
+   if ($cache)
+   {
+      self::bulkSerializePopulateCache($serials);
+      return self::bulkSerializeGetCache($allObjectIds);
+    }
+   else
+   {
+      return $serials;
+    }
   }
 }

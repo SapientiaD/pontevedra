@@ -612,7 +612,8 @@ class InformationObjectEditAction extends DefaultEditAction
 
     $this->deleteNotes();
     $this->updateChildLevels();
-    $this->removeDuplicateRepositoryAssociations();
+    // It is commented because it causes repository duplication in depo version
+    // $this->removeDuplicateRepositoryAssociations();
     $this->incrementMaskCounter();
   }
 

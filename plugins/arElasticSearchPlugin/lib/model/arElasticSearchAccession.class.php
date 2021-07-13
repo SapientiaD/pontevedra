@@ -38,15 +38,23 @@ class arElasticSearchAccession extends arElasticSearchModelBase
   {
     $errors = array();
 
-    foreach ($this->load() as $key => $id)
+    $ids = [];
+
+    foreach ($this->load() as $key)
+    {
+      $ids[] = $key;
+    }
+
+    $serials = self::bulkSerialize($ids, false);
+    $i = 1;
+
+    foreach ($serials as $serial)
     {
       try
       {
-        $data = self::serialize($id);
-
-        $this->search->addDocument($data, 'QubitAccession');
-
-        $this->logEntry($data['identifier'], $key + 1);
+        $this->search->addDocument($serial, 'QubitAccession');
+        self::log($serial['id'] . ' actualizado (' . $i . ' de ' . $this->count . ')');
+        $i++;
       }
       catch (sfException $e)
       {
@@ -57,7 +65,7 @@ class arElasticSearchAccession extends arElasticSearchModelBase
     return $errors;
   }
 
-  private static function serialize($id)
+  public static function serialize($id)
   {
     if (!isset(self::$conn))
     {
@@ -66,10 +74,10 @@ class arElasticSearchAccession extends arElasticSearchModelBase
 
     if (!isset(self::$statements['accession']))
     {
-      $sql = 'SELECT acc.*, slug.slug
-        FROM '.QubitAccession::TABLE_NAME.' acc
-        JOIN '.QubitSlug::TABLE_NAME.' slug ON acc.id = slug.object_id
-        WHERE acc.id = :id';
+      $sql = 'SELECT acc.*,slug.slug
+              FROM ' . QubitAccession::TABLE_NAME . ' acc
+              JOIN ' . QubitSlug::TABLE_NAME . ' slug ON acc.id = slug.object_id
+              WHERE acc.id = :id';
 
       self::$statements['accession'] = self::$conn->prepare($sql);
     }
@@ -79,7 +87,7 @@ class arElasticSearchAccession extends arElasticSearchModelBase
 
     if (false === $data)
     {
-      throw new sfException("Couldn't find accession (id: $id)");
+      throw new sfException("Couldn't find accession (id: $id )");
     }
 
     $serialized = array();
@@ -92,9 +100,11 @@ class arElasticSearchAccession extends arElasticSearchModelBase
     $serialized['sourceCulture'] = $data['source_culture'];
     $serialized['i18n'] = self::serializeI18ns($id, array('QubitAccession'));
 
-    $sql = "SELECT o.id, o.source_culture, o.type_id FROM ".QubitOtherName::TABLE_NAME." o \r
-              INNER JOIN ".QubitTerm::TABLE_NAME." t ON o.type_id=t.id \r
-              WHERE o.object_id = ? AND t.taxonomy_id= ?";
+    $sql = "SELECT o.id, o.source_culture, o.type_id
+            FROM ".QubitOtherName::TABLE_NAME." o \r
+            INNER JOIN ".QubitTerm::TABLE_NAME." t ON o.type_id=t.id \r
+            WHERE o.object_id = ? AND t.taxonomy_id= ?";
+
     $params = array($id, QubitTaxonomy::ACCESSION_ALTERNATIVE_IDENTIFIER_TYPE_ID);
 
     foreach (QubitPdo::fetchAll($sql, $params) as $item)
@@ -114,6 +124,164 @@ class arElasticSearchAccession extends arElasticSearchModelBase
     }
 
     return $serialized;
+  }
+
+  public static function bulkSerialize($objectIds, $cache = false)
+  {
+    if (empty($objectIds))
+    {
+      return [];
+    }
+
+    self::$conn = Propel::getConnection();
+
+    /* Cache */
+    if ($cache)
+    {
+      $allObjectIds = $objectIds;
+      $objectIds = self::bulkSerializeGetUncachedIds($allObjectIds);
+
+      if (empty($objectIds))
+      {
+        return self::bulkSerializeGetCache($allObjectIds);
+      }
+    }
+
+    $serials = [];
+    $objects = [];
+
+    /* Accessions */
+    self::log('Obteniendo Accessions');
+
+    $sql = 'SELECT node.*, slug.slug
+            FROM ' . QubitAccession::TABLE_NAME . ' node
+            LEFT JOIN ' . QubitSlug::TABLE_NAME . ' slug ON slug.object_id = node.id
+            WHERE node.id IN (' . implode(',', $objectIds) . ')';
+
+    self::log($objectIds);
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $object)
+    {
+      $object->id = intval($object->id);
+      $objects[$object->id] = $object;
+      $serials[$object->id] = [
+        'id' => $object->id,
+        'slug' => $object->slug,
+        'identifier' => $object->identifier,
+        'date' => arElasticSearchPluginUtil::convertDate($object->date),
+        'createdAt' => arElasticSearchPluginUtil::convertDate($object->created_at),
+        'updatedAt' => arElasticSearchPluginUtil::convertDate($object->updated_at),
+        'sourceCulture' => $object->source_culture
+      ];
+    }
+
+    /* i18n */
+    $i18ns = arElasticSearchModelBase::bulkSerializeI18nsSql($objectIds, array('QubitAccession'));
+
+    foreach ($serials as $id => &$serial)
+    {
+      $serial['i18n'] = $i18ns[$id];
+    }
+
+    /* Donors */
+    self::log('Obteniendo Donors');
+
+    $sql = 'SELECT relation.object_id, relation.subject_id
+            FROM ' . QubitRelation::TABLE_NAME . ' relation
+            WHERE relation.subject_id IN (' . implode(',', $objectIds) . ')
+            AND relation.type_id = ?';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute([QubitTerm::DONOR_ID]);
+
+    $donorMap = [];
+    $donorIds = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $item->subject_id = intval($item->subject_id);
+
+      if (empty($donorMap[$item->subject_id]))
+      {
+        $donorMap[$item->subject_id] = [];
+      }
+
+      $donorMap[$item->subject_id][] = $item->object_id;
+      $donorIds[] = $item->object_id;
+    }
+
+    $donorIds = array_filter(array_unique($donorIds));
+    $donorSerials = arElasticSearchDonor::bulkSerialize($donorIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      foreach ($donorMap[$serialId] as $thisDonorId)
+      {
+        if (empty($serial['donors']))
+        {
+          $serial['donors'] = [];
+        }
+
+        $serial['donors'][] = $donorSerials[$thisDonorId];
+      }
+    }
+
+    /* Creators */
+    self::log('Obteniendo Creators');
+
+    $sql = 'SELECT relation.object_id, relation.subject_id
+            FROM ' . QubitRelation::TABLE_NAME . ' relation
+            WHERE relation.object_id IN (' . implode(',', $objectIds) . ')
+            AND relation.type_id = ?';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute([QubitTerm::CREATION_ID]);
+
+    $creatorMap = [];
+    $creatorIds = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $item->object_id = intval($item->object_id);
+
+      if (empty($creatorMap[$item->object_id]))
+      {
+        $creatorMap[$item->object_id] = [];
+      }
+
+      $creatorMap[$item->object_id][] = $item->subject_id;
+      $creatorIds[] = $item->subject_id;
+    }
+
+    $creatorIds = array_filter(array_unique($creatorIds));
+
+    $creatorSerials = arElasticSearchActorPdo::bulkSerialize($creatorIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      foreach ($creatorMap[$serialId] as $thisCreatorId)
+      {
+        if (empty($serial['creators']))
+        {
+          $serial['creators'] = [];
+        }
+
+        $serial['creators'][] = $creatorSerials[$thisCreatorId];
+      }
+    }
+
+    if ($cache)
+    {
+      self::bulkSerializePopulateCache($serials);
+      return self::bulkSerializeGetCache($allObjectIds);
+    }
+    else
+    {
+      return $serials;
+    }
   }
 
   public static function update($object)

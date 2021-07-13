@@ -23,6 +23,19 @@
 
       <fieldset class="collapsible">
 
+        <legend><?php echo __('Add container parent') ?></legend>
+
+        <div class="form-item">
+          <?php echo $form->containers->renderLabel() ?>
+          <?php echo $form->containers->render(array('class' => 'form-autocomplete')) ?>
+            <input class="add" type="hidden" value="<?php echo url_for(array($resource, 'module' => 'physicalobject', 'action' => 'edit')) ?> #name"/>
+            <input class="list" type="hidden" value="<?php echo url_for(array('module' => 'physicalobject', 'action' => 'autocomplete')) ?>"/>
+        </div>
+
+      </fieldset>
+
+      <fieldset class="collapsible">
+
         <legend><?php echo __('Edit %1%', array('%1%' => sfConfig::get('app_ui_label_physicalobject'))) ?></legend>
 
         <?php echo render_field($form->name, $resource) ?>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xliff PUBLIC "-//XLIFF//DTD XLIFF//EN" "http://www.oasis-open.org/committees/xliff/documents/xliff.dtd">
+<xliff version="1.0">
+  <file source-language="EN" target-language="gl" datatype="plaintext" original="messages" date="2014-03-28T16:24:47Z" product-name="messages">
+    <header/>
+    <body>
+      <trans-unit id="1">
+        <source>Go to item</source>
+        <target>Ir á ficha</target>
+      </trans-unit>
+      <trans-unit id="2">
+        <source>Add alternative identifier(s)</source>
+        <target>Engadir código(s) de referencia alternativo(s)</target>
+      </trans-unit>
+      <trans-unit id="3">
+        <source>Alternative identifier(s)</source>
+        <target>Código(s) de referencia alternativo(s)</target>
+      </trans-unit>
+      <trans-unit id="4">
+        <source>User</source>
+        <target>Usuario</target>
+      </trans-unit>
+      <trans-unit id="5">
+        <source>Sorry, unrecognized user or password</source>
+        <target>Sentímolo, o usuario é descoñecido ou o contrasinal non é válido</target>
+      </trans-unit>
+      <trans-unit id="6">
+        <source>You must enter your user name</source>
+        <target>Introduza o seu nome de usuario</target>
+      </trans-unit>
+      <trans-unit id="7">
+        <source>Link to pdf file</source>
+        <target>Acceder ao arquivo PDF</target>
+      </trans-unit>
+      <trans-unit id="8">
+        <source>Browse highlights</source>
+        <target>Navegar por destacados</target>
+      </trans-unit>
+      <trans-unit id="9">
+        <source>Highlights</source>
+        <target>Destacados</target>
+      </trans-unit>
+      <trans-unit id="10">
+        <source>Set highlight</source>
+        <target>Engadir a destacados</target>
+      </trans-unit>
+      <trans-unit id="11">
+        <source>Unset highlight</source>
+        <target>Quitar de destacados</target>
+      </trans-unit>
+      <trans-unit id="12">
+        <source>List of boxes from</source>
+        <target>Lista de caixas de</target>
+      </trans-unit>
+      <trans-unit id="13">
+        <source>Box list</source>
+        <target>Listado de caixas</target>
+      </trans-unit>
+      <trans-unit id="14">
+        <source>Inventory</source>
+        <target>Inventario / árbore de clasificación</target>
+      </trans-unit>
+      <trans-unit id="15">
+        <source>Files / Items</source>
+        <target>Unidades documentais compostas / simples</target>
+      </trans-unit>
+      <trans-unit id="16">
+        <source>Box</source>
+        <target>Caixa</target>
+      </trans-unit>
+      <trans-unit id="17">
+        <source>Total boxes</source>
+        <target>Caixas totais</target>
+      </trans-unit>
+      <trans-unit id="18">
+        <source>Total expedients</source>
+        <target>Expedientes totais</target>
+      </trans-unit>
+      <trans-unit id="19">
+        <source>Corporate name</source>
+        <target>Nome corporativo</target>
+      </trans-unit>
+      <trans-unit id="20">
+        <source>Personal name</source>
+        <target>Nome persoal</target>
+      </trans-unit>
+      <trans-unit id="21">
+        <source>Authority type</source>
+        <target>Tipo de autoridade</target>
+      </trans-unit>
+      <trans-unit id="22">
+        <source>Treeview</source>
+        <target>Vista de árbore</target>
+      </trans-unit>
+      <trans-unit id="23">
+        <source>List</source>
+        <target>Lista</target>
+      </trans-unit>
+      <trans-unit id="24">
+        <source>No results found</source>
+        <target>Non se atoparon resultados</target>
+      </trans-unit>
+      <trans-unit id="25">
+        <source>%1% Results for %2%</source>
+        <target>%1% Resultados para %2%</target>
+      </trans-unit>
+      <trans-unit id="26">
+        <source>Broader term</source>
+        <target>Termo xeral</target>
+      </trans-unit>
+      <trans-unit id="27">
+        <source>No. Narrower terms</source>
+        <target>Termos específicos</target>
+      </trans-unit>
+      <trans-unit id="28">
+        <source>Exclude narrower terms</source>
+        <target>Excluir termos específicos</target>
+      </trans-unit>
+      <trans-unit id="29">
+        <source>Downloading the PDF may take a long time.</source>
+        <target>A descarga do PDF pode levar moito tempo.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

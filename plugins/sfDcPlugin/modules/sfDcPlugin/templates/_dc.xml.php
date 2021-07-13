@@ -1,75 +1,101 @@
-<oai_dc:dc
+<oai_dc:dc xmlns="http://purl.org/dc/elements/1.1/"
     xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
-    xmlns:dc="http://purl.org/dc/elements/1.1/"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/
-    http://www.openarchives.org/OAI/2.0/oai_dc.xsd">
+    xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">
 
-  <?php if (!empty($resource->title)): ?>
-    <dc:title><?php echo esc_specialchars(strval($resource->title)) ?></dc:title>
-  <?php endif; ?>
+  <title><![CDATA[<?php echo $resource->title ?>]]></title>
 
-  <?php foreach ($dc->creators as $item): ?>
-    <dc:creator><?php echo esc_specialchars(strval($item)) ?></dc:creator>
+  <?php foreach ($ancestor->getCreators() as $itemAncestor): ?>
+          <?php if (0 < count($resource->getCreators())): ?>
+            <?php foreach ($resource->getCreators() as $item): ?>
+              <creator><![CDATA[<?php echo $item ?>]]></creator>
+            <?php endforeach; ?>
+          <?php else: ?>
+              <creator><![CDATA[<?php echo $itemAncestor ?>]]></creator>
+          <?php endif; ?>
+ <?php endforeach; ?>
+
+  <creator><![CDATA[<?php echo $institutionCreator ?>]]></creator>
+
+  <?php foreach ($dc->subject as $item): ?>
+    <subject><![CDATA[<?php echo $item ?>]]></subject>
   <?php endforeach; ?>
 
   <?php foreach ($dc->subject as $item): ?>
-    <dc:subject><?php echo esc_specialchars(strval($item)) ?></dc:subject>
+        <?php if (isset($item->otherNames)) : ?>
+            <?php foreach ($item->otherNames as $otherName): ?>
+                <subject><![CDATA[K#<?php echo __('%1%', array('%1%' => render_title($otherName))) ?>]]></subject>
+            <?php endforeach; ?>
+        <?php else : ?>
+            <subject><![CDATA[<?php echo $item ?>]]></subject>
+        <?php endif; ?>
   <?php endforeach; ?>
 
-  <?php if (!empty($resource->scopeAndContent)): ?>
-    <dc:description><?php echo esc_specialchars(strval($resource->scopeAndContent)) ?></dc:description>
-  <?php endif; ?>
+  <?php foreach ($dc->contributor as $item): ?>
+    <contributor><![CDATA[<?php echo $item ?>]]></contributor>
+  <?php endforeach; ?>
+
+  <description><![CDATA[<?php echo $resource->scopeAndContent ?>]]></description>
 
   <?php foreach ($resource->getPublishers() as $item): ?>
-    <dc:publisher><?php echo esc_specialchars(strval($item)) ?></dc:publisher>
+    <publisher><![CDATA[<?php echo $item ?>]]></publisher>
   <?php endforeach; ?>
 
   <?php foreach ($resource->getContributors() as $item): ?>
-    <dc:contributor><?php echo esc_specialchars(strval($item)) ?></dc:contributor>
+    <contributor><![CDATA[<?php echo $item ?>]]></contributor>
   <?php endforeach; ?>
 
   <?php foreach ($dc->date as $item): ?>
-    <dc:date><?php echo esc_specialchars(strval($item)) ?></dc:date>
+    <date><![CDATA[<?php echo $item ?>]]></date>
   <?php endforeach; ?>
 
   <?php foreach ($dc->type as $item): ?>
-    <dc:type><?php echo esc_specialchars(strval($item)) ?></dc:type>
+    <type><![CDATA[<?php echo $item ?>]]></type>
   <?php endforeach; ?>
+  <type><![CDATA[<?php echo render_value($resource->levelOfDescription) ?>]]></type>
 
   <?php foreach ($dc->format as $item): ?>
-    <dc:format><?php echo esc_specialchars(strval($item)) ?></dc:format>
+    <format><![CDATA[<?php echo $item ?>]]></format>
   <?php endforeach; ?>
 
-  <dc:identifier><?php echo esc_specialchars(sfConfig::get('app_siteBaseUrl') .'/'.$resource->slug) ?></dc:identifier>
-
-  <?php if (!empty($resource->identifier)): ?>
-    <?php if (sfConfig::get('app_inherit_code_dc_xml', false)): ?>
-      <dc:identifier><?php echo esc_specialchars(strval($resource->getInheritedReferenceCode())) ?></dc:identifier>
-    <?php else: ?>
-      <dc:identifier><?php echo esc_specialchars(strval($resource->identifier)) ?></dc:identifier>
-    <?php endif; ?>
+  <?php
+    //Hack. All digital objects in DEPO are of mimetype image/jpeg
+    if ($digitalized) : ?>
+    <format>image/jpeg</format>
   <?php endif; ?>
 
-  <?php if (!empty($resource->locationOfOriginals)): ?>
-    <dc:source><?php echo esc_specialchars(strval($resource->locationOfOriginals)) ?></dc:source>
-  <?php endif; ?>
+  <identifier><![CDATA[<?php echo $institutionIdentifier ?>]]></identifier>
+
+  <source><![CDATA[<?php echo $resource->locationOfOriginals ?>]]></source>
+
+  <source><![CDATA[<?php echo $levelsChain ?>]]></source>
+  <source><![CDATA[<?php echo "RC#".render_value($isad->referenceCode) ?>]]></source>
+  <source><![CDATA[<?php echo "LI#".$resource->identifier ?>]]></source>
+    <source><![CDATA[<?php echo "DI#" . ($resource->digitalized(true) ? 'Yes' : 'No') ?>]]></source>
+
 
   <?php foreach ($resource->language as $code): ?>
-    <dc:language xsi:type="dcterms:ISO639-3"><?php echo esc_specialchars(strval(strtolower($iso639convertor->getID3($code)))) ?></dc:language>
+    <language xsi:type="dcterms:ISO639-3"><?php echo strtolower($iso639convertor->getID3($code)) ?></language>
+  <?php endforeach; ?>
+  <?php foreach ($resource->languageOfDescription as $code): ?>
+    <language xsi:type="dcterms:ISO639-3">L<?php echo format_language($code) ?></language>
   <?php endforeach; ?>
 
   <?php if (isset($resource->repository)): ?>
-    <dc:relation><?php echo esc_specialchars(sfConfig::get('app_siteBaseUrl').'/'.$resource->repository->slug) ?></dc:relation>
-    <dc:relation><?php echo esc_specialchars(strval($resource->repository->authorizedFormOfName)) ?></dc:relation>
+    <relation><![CDATA[<?php echo url_for(array($resource->repository, 'module' => 'repository'), true) ?>]]></relation>
+    <relation><![CDATA[<?php echo $resource->repository ?>]]></relation>
+  <?php endif; ?>
+
+  <?php if (isset($relations)): ?>
+    <?php foreach ($relations as $item): ?>
+        <relation><![CDATA[<?php echo $item ?>]]></relation>
+    <?php endforeach; ?>
   <?php endif; ?>
 
   <?php foreach ($dc->coverage as $item): ?>
-    <dc:coverage><?php echo esc_specialchars(strval($item)) ?></dc:coverage>
+    <coverage><![CDATA[<?php echo $item ?>]]></coverage>
   <?php endforeach; ?>
 
-  <?php if (!empty($resource->accessConditions)): ?>
-    <dc:rights><?php echo esc_specialchars(strval($resource->accessConditions)) ?></dc:rights>
-  <?php endif; ?>
+  <rights><![CDATA[<?php echo $resource->accessConditions ?>]]></rights>
 
 </oai_dc:dc>

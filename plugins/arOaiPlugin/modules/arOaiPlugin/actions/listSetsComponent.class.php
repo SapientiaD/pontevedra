@@ -24,7 +24,7 @@
  * @subpackage oai
  * @author     Mathieu Fortin Library and Archives Canada <mathieu.fortin@lac-bac.gc.ca>
  */
-class arOaiPluginlistSetsComponent extends arOaiPluginComponent
+class arOaiPluginlistSetsComponent extends sfComponent
 {
   /**
    * Executes action
@@ -33,24 +33,26 @@ class arOaiPluginlistSetsComponent extends arOaiPluginComponent
    */
   public function execute($request)
   {
-    $this->setUpdateParametersFromRequest($request);
-    $this->getPagedOaiSets($request);
-    $this->setRequestAttributes($request);
-  }
+    $request->setRequestFormat('xml');
+    $this->date = QubitOai::getDate();
+    $this->path = $this->request->getUriPrefix() . $this->request->getPathInfo();
+    $this->attributes = $this->request->getGetParameters();
 
-  private function getPagedOaiSets($request)
-  {
-    $options = array('filterDrafts' => true);
-    if (isset($this->cursor))
+    $this->attributesKeys = array_keys($this->attributes);
+    $this->requestAttributes = '';
+
+    foreach ($this->attributesKeys as $key)
     {
-      $options['offset'] = $this->cursor;
+      $this->requestAttributes .= ' ' . $key . '="' . $this->attributes[$key] . '"';
     }
-    $options['limit'] = QubitSetting::getByName('resumption_token_limit')->__toString();
+    $this->sets = array();
 
-    $results = QubitOai::getOaiSets($options);
-    $this->oaiSets = $results['data'];
-    $this->remaining = $results['remaining'];
-    $resumptionCursor = $this->cursor + $options['limit'];
-    $this->resumptionToken  = base64_encode(json_encode(array('cursor' => $resumptionCursor)));
+    foreach (QubitInformationObject::getCollections() as $el)
+    {
+      $this->sets[] = array(
+        'setSpec' => $el->getOaiIdentifier(),
+        'setName' => $el->getTitle()
+      );
+    }
   }
 }

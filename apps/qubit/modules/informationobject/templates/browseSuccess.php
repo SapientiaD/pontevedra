@@ -14,7 +14,12 @@
     <h1 aria-describedby="results-label">
       <?php if (isset($pager) && $pager->getNbResults()): ?>
         <?php echo __('Showing %1% results', array('%1%' => $pager->getNbResults())) ?>
-      <?php else: ?>
+        <?php $params = $sf_data->getRaw('sf_request')->getGetParameters() ?>
+          <span class="fa fa-print"><a href="<?php echo url_for(array('module' => 'informationobject', 'action' => 'browse') + $params + array('printReport' => true,)) ?>" target="_blank">
+            <?php echo __('Print'); ?>
+          </a>
+        </span>
+      <?php else : ?>
         <?php echo __('No results found') ?>
       <?php endif; ?>
     </h1>
@@ -115,6 +120,12 @@
           'aggs' => $aggs,
           'filters' => $search->filters)) ?>
 
+        <?php echo get_partial('search/aggregation', array(
+          'target' => '#facet-status',
+          'label' => __('Publication status'),
+          'name' => 'publicationstatus',
+          'aggs' => $aggs,
+          'filters' => $filters)) ?>
       </div>
 
     </section>
@@ -156,7 +167,6 @@
   <?php if (isset($pager) && $pager->getNbResults()): ?>
 
     <section class="browse-options">
-      <?php echo get_partial('default/printPreviewButton') ?>
 
       <?php if (sfConfig::get('app_treeview_show_browse_hierarchy_page', 'no') === 'yes'): ?>
         <a href="<?php echo url_for(array('module' => 'browse', 'action' => 'hierarchy')) ?>">
@@ -181,13 +191,23 @@
         <?php echo get_partial('default/sortPickers', array(
           'options' => array(
             'lastUpdated'   => __('Date modified'),
+            'lastCreated'   => __('Created at'),
             'alphabetic'    => __('Title'),
             'relevance'     => __('Relevance'),
             'identifier'    => __('Identifier'),
             'referenceCode' => __('Reference code'),
             'startDate'     => __('Start date'),
             'endDate'       => __('End date')))) ?>
+
+        <?php echo get_partial('default/resultsPerPage', array(
+          'options' => array(
+            '10' => '10',
+            '25' => '25',
+            '50' => '50',
+            '100' => '100',
+            '500' => '500'))) ?>
       </div>
+
     </section>
 
     <div id="content" class="browse-content">
@@ -206,6 +226,8 @@
         </div>
       <?php endif; ?>
 
+      <?php echo get_component('informationobject', 'clipboardSelectAllButton', array('pager' => $pager)) ?>
+
       <?php if ($view === $tableView): ?>
         <?php echo get_partial('informationobject/tableViewResults', array('pager' => $pager, 'selectedCulture' => $selectedCulture)) ?>
       <?php elseif ($view === $cardView): ?>
@@ -219,6 +241,44 @@
 
 <?php if (isset($pager)): ?>
   <?php slot('after-content') ?>
+
+    <section class="browse-options">
+
+      <div class="pickers">
+        <?php echo get_partial('default/sortPickers', array(
+          'options' => array(
+            'lastUpdated'   => __('Date modified'),
+            'lastCreated'   => __('Created at'),
+            'alphabetic'    => __('Title'),
+            'relevance'     => __('Relevance'),
+            'identifier'    => __('Identifier'),
+            'referenceCode' => __('Reference code'),
+            'startDate'     => __('Start date'),
+            'endDate'       => __('End date')))) ?>
+
+        <?php echo get_partial('default/resultsPerPage', array(
+          'options' => array(
+            '10' => '10',
+            '25' => '25',
+            '50' => '50',
+            '100' => '100',
+            '500' => '500'))) ?>
+      </div>
+
+    </section>
+
     <?php echo get_partial('default/pager', array('pager' => $pager)) ?>
+
+      <section id="action-icons">
+        <ul>
+          <li>
+            <a href="<?php echo url_for(array('module' => 'informationobject', 'action' => 'browse') + $params + array('printReport' => true,)) ?>" target="_blank">
+            <i class="fa fa-print"></i>
+            <?php echo __('Print') ?>
+            </a>
+          </li>
+        </ul>
+      </section>
+
   <?php end_slot() ?>
 <?php endif; ?>

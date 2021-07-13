@@ -24,5 +24,103 @@ class sfDcPluginDcComponent extends sfComponent
     $this->iso639convertor = new fbISO639_Map;
 
     $this->dc = new sfDcPlugin($this->resource);
+
+    $this->isad = new sfIsadPlugin($this->resource);
+
+    // Campos adicionales creados especificamente para el OAI de Vufind en la depo
+    if (isset($this->resource->levelOfDescriptionId))
+    {
+      $this->levelOfDescription = QubitTerm::getById($this->resource->levelOfDescriptionId)->__toString();
+    }
+
+    $this->levelsChain = $this->makeLevelChain();
+    $this->institutionIdentifier = $this->resource->institutionResponsibleIdentifier;
+    $this->institutionCreator = "I#" . $this->getRepository();
+    $this->relations = $this->getRelations();
+    $this->digitalized = ($this->resource->digitalized(TRUE) && $this->resource->validCopyright());
+
+    foreach ($this->resource->ancestors->andSelf()->orderBy('rgt') as $this->ancestor)
+    {
+      if (0 < count($this->ancestor->getCreators()))
+      {
+        break;
+      }
+    }
+  }
+
+  public function makeLevelChain()
+  {
+      $levelChain = "M#";
+
+      if (QubitInformationObject::ROOT_ID != $this->resource->parentId)
+      {
+        $ancestors = $this->resource->getAncestors()->orderBy('lft');
+
+        foreach ($ancestors as $parent)
+        {
+          if (QubitInformationObject::ROOT_ID != $parent->id)
+          {
+            $informationObject = QubitInformationObject::getById($parent->id);
+            $levelChain .= "[". QubitTerm::getById($informationObject->levelOfDescriptionId) . "]";
+            $levelChain .= $informationObject->__toString() . ";" ;
+          }
+        }
+      }
+      return $levelChain;
+  }
+
+  public function getRepository()
+  {
+    if (isset($this->resource->repository))
+    {
+      return $this->resource->repository->__toString();
+    }
+
+    foreach ($this->resource->ancestors->orderBy('rgt') as $item)
+    {
+      if (isset($item->repository))
+      {
+        return $item->repository->__toString();
+      }
+    }
+  }
+
+  public function getRelations()
+  {
+    $relatedIO = array();
+
+    foreach ($this->resource->relationsRelatedBysubjectId as $item)
+    {
+      if (isset($item->type) && QubitTerm::RELATED_MATERIAL_DESCRIPTIONS_ID == $item->type->id)
+      {
+        $relatedIO[] = $item->object;
+      }
+    }
+
+    foreach ($this->resource->relationsRelatedByobjectId as $item)
+    {
+      if (isset($item->type) && QubitTerm::RELATED_MATERIAL_DESCRIPTIONS_ID == $item->type->id)
+      {
+        $relatedIO[] = $item->subject;
+      }
+    }
+
+    if (count($relatedIO) > 0)
+    {
+      $relations = array();
+      foreach ($relatedIO as $item)
+      {
+        $informationObject = QubitInformationObject::getById($item->id);
+        $isad = new sfIsadPlugin($informationObject);
+        $ioString = "ID#" . $isad->referenceCode ."-". $informationObject->identifier;
+        $ioString.= ";" . $informationObject->__toString();
+        $relations[] = $ioString;
+      }
+      return $relations;
+    }
+    else
+    {
+      return null;
+    }
   }
 }

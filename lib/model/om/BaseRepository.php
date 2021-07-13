@@ -102,6 +102,11 @@ abstract class BaseRepository extends QubitActor implements ArrayAccess
       return true;
     }
 
+    if ('loans' == $name)
+    {
+      return true;
+    }
+
     try
     {
       if (!$value = call_user_func_array(array($this->getCurrentrepositoryI18n($options), '__isset'), $args) && !empty($options['cultureFallback']))
@@ -168,6 +173,23 @@ abstract class BaseRepository extends QubitActor implements ArrayAccess
       }
 
       return $this->refFkValues['repositoryI18ns'];
+    }
+
+    if ('loans' == $name)
+    {
+      if (!isset($this->refFkValues['loans']))
+      {
+        if (!isset($this->id))
+        {
+          $this->refFkValues['loans'] = QubitQuery::create();
+        }
+        else
+        {
+          $this->refFkValues['loans'] = self::getloansById($this->id, array('self' => $this) + $options);
+        }
+      }
+
+      return $this->refFkValues['loans'];
     }
 
     try
@@ -296,6 +318,26 @@ abstract class BaseRepository extends QubitActor implements ArrayAccess
   public function addrepositoryI18nsCriteria(Criteria $criteria)
   {
     return self::addrepositoryI18nsCriteriaById($criteria, $this->id);
+  }
+
+  public static function addloansCriteriaById(Criteria $criteria, $id)
+  {
+    $criteria->add(QubitLoan::REPOSITORY_ID, $id);
+
+    return $criteria;
+  }
+
+  public static function getloansById($id, array $options = array())
+  {
+    $criteria = new Criteria;
+    self::addloansCriteriaById($criteria, $id);
+
+    return QubitLoan::get($criteria, $options);
+  }
+
+  public function addloansCriteria(Criteria $criteria)
+  {
+    return self::addloansCriteriaById($criteria, $this->id);
   }
 
   public function getCurrentrepositoryI18n(array $options = array())

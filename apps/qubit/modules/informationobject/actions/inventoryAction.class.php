@@ -17,166 +17,207 @@
  * along with Access to Memory (AtoM).  If not, see <http://www.gnu.org/licenses/>.
  */
 
-class InformationObjectInventoryAction extends DefaultBrowseAction
+/**
+ * Inventory report
+ *
+ * @package    AccesstoMemory
+ * @subpackage informationobject
+ * @author     Edgar Rodríguez <edgar.rodriguez@xercode.es>
+ */
+class InformationObjectInventoryAction extends sfAction
 {
-  private static $levels;
+
+  private $levelsAvailables = array();
 
   public function execute($request)
   {
     $this->resource = $this->getRoute()->resource;
-
-    // Check that this isn't the root
-    if (!isset($this->resource->parent))
+    if (!isset($this->resource))
     {
       $this->forward404();
     }
 
-    // Set title header
-    sfContext::getInstance()->getConfiguration()->loadHelpers(array('Qubit'));
-    $title = strip_markdown($this->resource);
-    $this->response->setTitle("$title - Inventory list - {$this->response->getTitle()}");
+    $culture = $culture = $this->context->user->getCulture();
+    $this->levelsAvailables = $this->getLevelAvailables($culture);
 
-    $limit = sfConfig::get('app_hits_per_page');
-    if (isset($request->limit) && ctype_digit($request->limit))
-    {
-      $limit = $request->limit;
-    }
+    $this->inventory = $this->getInventory($this->resource->id, $culture);
+    $this->repository = QubitRepository::getById($this->resource->repositoryId);
+    $this->repoAddress= QubitInformationObject::getPrimaryContactByPDO($this->repository->id);
 
-    $page = 1;
-    if (isset($request->page) && ctype_digit($request->page))
-    {
-      $page = $request->page;
-    }
-
-    // Avoid pagination over 10000 records
-    if ((int)$limit * $page > 10000)
-    {
-      // Show alert
-      $message = $this->context->i18n->__("We've redirected you to the first page of results. To avoid using vast amounts of memory, AtoM limits pagination to 10,000 records. To view the last records in the current result set, try changing the sort direction.");
-      $this->getUser()->setFlash('notice', $message);
-
-      // Redirect to fist page
-      $params = $request->getParameterHolder()->getAll();
-      unset($params['page']);
-      $this->redirect($params);
-    }
-
-    $resultSet = self::getResults($this->resource, $limit, $page, $request->sort);
-
-    // Page results
-    $this->pager = new QubitSearchPager($resultSet);
-    $this->pager->setPage($page);
-    $this->pager->setMaxPerPage($limit);
-    $this->pager->init();
   }
 
-  private static function getLevels()
+  private function getInventory($id, $culture, $processedParentIds = [])
   {
-    if (self::$levels !== null)
+    $doc = QubitSearch::getInstance()->index->getType('QubitInformationObject')->getDocument($id)->getData();
+    $inventory = array();
+    $processedParentIds[] = $id;
+    if (!empty($doc['children']))
     {
-      return self::$levels;
-    }
+      switch ($doc['levelOfDescriptionId'])
+      {
+        case QubitTerm::LEVEL_FONDO:
+        case QubitTerm::LEVEL_SECCION:
+        case QubitTerm::LEVEL_SECCION_DIVISION_1:
+        case QubitTerm::LEVEL_SECCION_DIVISION_2:
+        case QubitTerm::LEVEL_SECCION_DIVISION_3:
+        case QubitTerm::LEVEL_SECCION_DIVISION_4:
+          $inventory = $this->fillData($doc, $culture);
+          $inventory['udc'] = $this->countChildren($id, QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA);
+          $inventory['uds'] = $this->countChildren($id, QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE);
+          $inventory['box'] = $this->countBoxes($id);
+          foreach($doc['children'] as $idChild)
+          {
+            if (in_array($idChild, $processedParentIds))
+            {
+              $this->logMessage('Recursive structure when calling getInventory with ID '.$id.', child '.$idChild.' is parent of itself.', 'warning');
 
-    $setting = QubitSetting::getByName('inventory_levels');
-    if (null === $setting || false === $value = unserialize($setting->getValue()))
+              continue;
+            }
+
+            $child = $this->getInventory($idChild, $culture, $processedParentIds);
+
+            if (!empty($child))
+            {
+              $inventory['child'][$idChild] = $child;
+            }
+          }
+
+          break;
+
+        case QubitTerm::LEVEL_SERIE:
+          $inventory = $this->fillData($doc, $culture);
+          $inventory['udc'] = $this->countChildren($id, QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA);
+          $inventory['uds'] = $this->countChildren($id, QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE);
+          $inventory['box'] = $this->countBoxes($id);
+
+          break;
+
+        default:
+          return null;
+        }
+
+        return $inventory;
+    }
+    else
     {
-      return;
+      return $this->fillData($doc, $culture);
     }
-
-    if (!is_array($value) || 0 === count($value))
-    {
-      return;
-    }
-
-    self::$levels = $value;
-
-    return $value;
   }
 
-  private static function getResults($resource, $limit = 10, $page = 1, $sort = null)
+  private function fillData($doc, $culture)
   {
-    $query = new \Elastica\Query;
-    $query->setSize($limit);
-    if (!empty($page))
-    {
-      $query->setFrom(($page - 1) * $limit);
-    }
+    $inventoryItem = array();
+    // ES ES.GA.36001.AM.ARB. ES.GA.36001.AM.ARB.-3-1-1-1  => ['ES', 'ES.GA.36001.AM.ARB.', 'ES.GA.36001.AM.ARB.-3-1-1-1']
+    $referenceSplit = explode(' ', $doc['referenceCode']);
+    // 'ES.GA.36001.AM.ARB.-3-1-1-1'
+    $lastCodes = $referenceSplit[count($referenceSplit)-1];
+    // 'ES.GA.36001.AM.ARB.-3-1-1-1' => ['ES.GA.36001.AM.ARB.', '3', '1', '1,' '1']
+    $lastCodesSplit = explode('-', $lastCodes);
+    // ['3', '1', '1', '1']
+    unset($lastCodesSplit[0]);
+    // 3.1.1.1
+    $reducedReferenceCode = implode('.', $lastCodesSplit);
 
-    $queryBool = new \Elastica\Query\BoolQuery;
+    $inventoryItem['reducedReferenceCode'] = $reducedReferenceCode;
+    $inventoryItem['institutionResponsibleIdentifier'] = $doc['i18n'][$culture]['institutionResponsibleIdentifier'];
+    $inventoryItem['levelOfDescription'] = $this->levelsAvailables[$doc['levelOfDescriptionId']];
+    $inventoryItem['title'] = $doc['i18n'][$culture]['title'];
+    $inventoryItem['dates'] = $this->getDates($doc);
 
-    $q1 = new \Elastica\Query\Term;
-    $q1->setTerm('ancestors', $resource->id);
-    $queryBool->addMust($q1);
-    $q2 = new \Elastica\Query\Terms;
-    $q2->setTerms('levelOfDescriptionId', self::getLevels());
-    $queryBool->addMust($q2);
-
-    $i18n = sprintf('i18n.%s.', sfContext::getInstance()->getUser()->getCulture());
-    switch ($sort)
-    {
-      case 'identifierDown':
-        $query->setSort(array('identifier.untouched' => 'desc'));
-
-        break;
-
-      case 'titleUp':
-        $query->setSort(array($i18n.'title.alphasort' => 'asc'));
-
-        break;
-
-      case 'titleDown':
-        $query->setSort(array($i18n.'title.alphasort' => 'desc'));
-
-        break;
-
-      case 'levelUp':
-        $query->setSort(array('levelOfDescriptionId' => 'asc'));
-
-        break;
-
-      case 'levelDown':
-        $query->setSort(array('levelOfDescriptionId' => 'desc'));
-
-        break;
-
-      case 'dateUp':
-        $query->setSort(array(
-          'startDateSort' => 'asc',
-          'endDateSort' => 'asc'));
-
-        break;
-
-      case 'dateDown':
-        $query->setSort(array(
-          'startDateSort' => 'desc',
-          'endDateSort' => 'desc'));
-
-        break;
-
-      // Avoid sorting when we are just counting records
-      case null:
-        break;
-
-      case 'identifierUp':
-      default:
-        $query->setSort(array('identifier.untouched' => 'asc'));
-    }
-
-    QubitAclSearch::filterDrafts($queryBool);
-    $query->setQuery($queryBool);
-
-    return QubitSearch::getInstance()->index->getType('QubitInformationObject')->search($query);
+    return $inventoryItem;
   }
 
-  public static function showInventory($resource)
+  private function getDates($doc)
   {
-    if (empty(self::getLevels()))
+    if (array_key_exists('dates',$doc) && array_key_exists('startDateString', $doc['dates']))
     {
-      return false;
+      return $doc['dates']['startDateString'] . "/" . $doc['dates']['endDateString'];
     }
 
-    $resultSet = self::getResults($resource);
+    if (array_key_exists('dates', $doc))
+    {
+      foreach ($doc['dates'] as $dates)
+      {
+        if (array_key_exists('startDateString', $dates))
+        {
+          return $dates['startDateString'] . "/" . $dates['endDateString'];
+        }
+      }
+    }
+  }
 
-    return $resultSet->getTotalHits() > 0;
+  private function getLevelAvailables($culture)
+  {
+    $levels = array();
+
+    $levels[QubitTerm::LEVEL_FONDO] = QubitTerm::getById(QubitTerm::LEVEL_FONDO)->getName(array('culture'=>$culture));
+    $levels[QubitTerm::LEVEL_SECCION] = QubitTerm::getById(QubitTerm::LEVEL_SECCION)->getName(array('culture'=>$culture));
+    $levels[QubitTerm::LEVEL_SECCION_DIVISION_1] = QubitTerm::getById(QubitTerm::LEVEL_SECCION_DIVISION_1)->getName(array('culture'=>$culture));
+    $levels[QubitTerm::LEVEL_SECCION_DIVISION_2] = QubitTerm::getById(QubitTerm::LEVEL_SECCION_DIVISION_2)->getName(array('culture'=>$culture));
+    $levels[QubitTerm::LEVEL_SECCION_DIVISION_3] = QubitTerm::getById(QubitTerm::LEVEL_SECCION_DIVISION_3)->getName(array('culture'=>$culture));
+    $levels[QubitTerm::LEVEL_SECCION_DIVISION_4] = QubitTerm::getById(QubitTerm::LEVEL_SECCION_DIVISION_4)->getName(array('culture'=>$culture));
+    $levels[QubitTerm::LEVEL_SERIE] = QubitTerm::getById(QubitTerm::LEVEL_SERIE)->getName(array('culture'=>$culture));
+
+    return $levels;
+  }
+
+  private function countChildren($id, $levelOfDescription)
+  {
+    $sql = "SELECT lft, rgt, repository_id FROM information_object WHERE id = ?";
+
+    $result = QubitPdo::fetchOne($sql, array($id));
+
+    $sql = 'SELECT count(1) from information_object
+              WHERE lft > ? and rgt < ? and repository_id = ? and level_of_description_id = ?';
+
+    $params = array( $result->lft, $result->rgt, $result->repository_id, $levelOfDescription);
+
+    return QubitPdo::fetchColumn($sql, $params);
+  }
+
+  private function countBoxes($id)
+  {
+    $sql = "SELECT lft, rgt, repository_id FROM information_object WHERE id = ?";
+
+    $result = QubitPdo::fetchOne($sql, array($id));
+
+    $sql = "SELECT count(distinct(substring_index(`identifier`,'/',1))) AS boxes
+            FROM `information_object`
+            WHERE (level_of_description_id = ?
+            OR level_of_description_id = ?)
+            AND repository_id = ? and lft > ? AND rgt < ?";
+
+    $params = array( QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA, QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE, $result->repository_id, $result->lft, $result->rgt);
+
+    return QubitPdo::fetchColumn($sql, $params);
+  }
+
+  private function getListOfBoxes($id)
+  {
+    $sql = "SELECT lft, rgt, repository_id FROM information_object WHERE id = ?";
+
+    $result = QubitPdo::fetchOne($sql, array($id));
+
+    $sql = "SELECT count(substring_index(`identifier`,'/',1)) AS expedientes, "
+            .   "substring_index(`identifier`,'/',1) AS box "
+            . "FROM `information_object` "
+            . "WHERE (level_of_description_id = ? OR level_of_description_id = ?) "
+            .   "AND repository_id = ? "
+            .   "AND lft > ? "
+            .   "AND rgt < ? "
+            . "GROUP BY substring_index(`identifier`,'/',1)";
+
+    $params = array( QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA, QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE, $result->repository_id, $result->lft, $result->rgt);
+
+    $boxes = array();
+    foreach(QubitPdo::fetchAll($sql, $params) as $row)
+    {
+      $boxes['totalExpedientes'] += $row->expedientes;
+
+      $boxes['boxes'][] = array('expedientes' => $row->expedientes,
+                                'box'         => $row->box);
+    }
+
+    return $boxes;
   }
 }

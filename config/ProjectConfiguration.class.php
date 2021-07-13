@@ -33,6 +33,7 @@ class ProjectConfiguration extends sfProjectConfiguration
 
     $plugins = array(
       'qbAclPlugin',
+      'xeLoanPlugin',
       'qtAccessionPlugin',
       'sfDrupalPlugin',
       'sfHistoryPlugin',
@@ -41,6 +42,10 @@ class ProjectConfiguration extends sfProjectConfiguration
       'sfThumbnailPlugin',
       'sfTranslatePlugin',
       'sfWebBrowserPlugin',
+      'arOaiPlugin',
+      'xeSoapPlugin',
+      'xeDigitalizedPlugin',
+      'xeHighlightsPlugin',
 
       // sfInstallPlugin and sfPluginAdminPlugin depend on sfPropelPlugin, so
       // must be enabled last

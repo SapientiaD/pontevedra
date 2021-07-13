@@ -187,6 +187,13 @@
                   ->label(__('General material designation'))
                   ->renderRow() ?>
               </div>
+
+              <div class="filter-left">
+                <?php echo $form->publicationstatus
+                  ->label(__('Publication status'))
+                  ->renderRow() ?>
+              </div>
+
             <?php endif; ?>
 
           </div>

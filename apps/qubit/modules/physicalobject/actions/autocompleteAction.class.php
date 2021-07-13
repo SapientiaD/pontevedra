@@ -44,7 +44,9 @@ class PhysicalObjectAutocompleteAction extends sfAction
       $criteria->add(QubitPhysicalObjectI18n::NAME, "$request->query%", Criteria::LIKE);
     }
 
+    $criteria->addAscendingOrderByColumn('LENGTH('.QubitPhysicalObjectI18n::NAME.')');
     $criteria->addAscendingOrderByColumn(QubitPhysicalObjectI18n::NAME);
+
 
     $this->pager = new QubitPager('QubitPhysicalObject');
     $this->pager->setCriteria($criteria);

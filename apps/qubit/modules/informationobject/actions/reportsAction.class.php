@@ -25,17 +25,49 @@ class InformationObjectReportsAction extends sfAction
       'report'
     );
 
+  protected function addField($name)
+  {
+    switch ($name)
+    {
+      case 'report':
+
+        // Hide if DC or MODS since they don't use such levels of description
+        if (!in_array($this->resource->sourceStandard, array('Dublin Core Simple version 1.1', 'MODS version 3.3')))
+        {
+          $choices = array(
+            $this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'fileList')) => $this->context->i18n->__('File list'),
+            $this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'itemList')) => $this->context->i18n->__('Item list'),
+            $this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'loanList')) => $this->context->i18n->__('Loan list'),
+            $this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'inventory')) => $this->context->i18n->__('Inventory'),
+            $this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'boxList')) => $this->context->i18n->__('Box list'),
+            $this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'inventoryPublicationStatus')) => $this->context->i18n->__('Inventory Publication Status'),
+            $this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'inconsistentDatesList')) => $this->context->i18n->__('Inconsistent dates'),
+          );
+        }
+        else
+        {
+          $choices = array();
+        }
+
+        if ($this->getUser()->isAuthenticated())
+        {
+          $choices[$this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'storageLocations'))] = $this->context->i18n->__('Physical storage locations');
+          $choices[$this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'boxLabelCsv'))] = $this->context->i18n->__('Box label CSV');
+        }
+
+        $this->form->setDefault($name, $this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'fileList')));
+        $this->form->setValidator($name, new sfValidatorChoice(array('choices' => array_keys($choices))));
+        $this->form->setWidget($name, new sfWidgetFormChoice(array(
+          'expanded' => true,
+          'choices' => $choices)));
+
+        break;
+    }
+  }
+
   public function execute($request)
   {
-    $this->typeLabels = array(
-      'fileList' => $this->context->i18n->__('File list'),
-      'itemList' => $this->context->i18n->__('Item list'),
-      'storageLocations' => $this->context->i18n->__('Physical storage locations'),
-      'boxLabel' => $this->context->i18n->__('Box label')
-    );
-
     $this->resource = $this->getRoute()->resource;
-    $this->getExistingReports();
 
     if (!isset($this->resource))
     {
@@ -56,82 +88,6 @@ class InformationObjectReportsAction extends sfAction
       {
         $this->redirect($this->form->getValue('report'));
       }
-    }
-  }
-
-  private function getExistingReports()
-  {
-    $formats = array('csv', 'html');
-    $types = array_keys($this->typeLabels);
-    $this->existingReports = array();
-
-    foreach ($types as $type)
-    {
-      foreach ($formats as $format)
-      {
-        $path = arGenerateReportJob::getFilename($this->resource, $format, $type);
-
-        if (file_exists($path))
-        {
-          if (!sfContext::getInstance()->user->isAuthenticated() &&
-              in_array($type, array('storageLocations', 'boxLabel')))
-          {
-            continue;
-          }
-
-          $this->existingReports[] = array(
-            'path' => sfConfig::get('app_siteBaseUrl').'/'.$path,
-            'type' => $this->typeLabels[$type],
-            'format' => strtoupper($format),
-          );
-        }
-      }
-    }
-  }
-
-  protected function addField($name)
-  {
-    switch ($name)
-    {
-      case 'report':
-
-        // Hide if DC or MODS since they don't use such levels of description
-        if (!in_array($this->resource->sourceStandard, array('Dublin Core Simple version 1.1', 'MODS version 3.3')))
-        {
-          $choices = array();
-
-          if ($this->resource->containsLevelOfDescription('File')) {
-            $choices[$this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'itemOrFileList', 'type' => 'file'))] = $this->context->i18n->__('File list');
-          }
-
-          if ($this->resource->containsLevelOfDescription('Item')) {
-            $choices[$this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'itemOrFileList', 'type' => 'item'))] = $this->context->i18n->__('Item list');
-          }
-        }
-        else
-        {
-          $choices = array();
-        }
-
-        if ($this->getUser()->isAuthenticated())
-        {
-          $choices[$this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'storageLocations'))] = $this->context->i18n->__('Physical storage locations');
-          $choices[$this->context->routing->generate(null, array($this->resource, 'module' => 'informationobject', 'action' => 'boxLabel'))] = $this->context->i18n->__('Box label');
-        }
-
-        $this->reportsAvailable = !empty($choices);
-
-        if ($this->reportsAvailable)
-        {
-          $available_routes = array_keys($choices);
-          $this->form->setDefault($name, $available_routes[0]);
-          $this->form->setValidator($name, new sfValidatorChoice(array('choices' => $available_routes)));
-          $this->form->setWidget($name, new sfWidgetFormChoice(array(
-            'expanded' => true,
-            'choices' => $choices)));
-        }
-
-        break;
     }
   }
 }

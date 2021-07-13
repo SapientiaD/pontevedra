@@ -36,15 +36,25 @@ class arElasticSearchRepository extends arElasticSearchModelBase
 
     $repositories = $this->load();
 
+    $this->count = count($repositories);
+    $ids = [];
+
     foreach ($repositories as $key => $repository)
+    {
+      $ids[] = $repository->id;
+    }
+
+    $serials = self::bulkSerialize($ids, false);
+    $i = 1;
+    $count = count($serials);
+
+    foreach ($serials as $serial)
     {
       try
       {
-        $data = self::serialize($repository);
-
-        $this->search->addDocument($data, 'QubitRepository');
-
-        $this->logEntry($repository->__toString(), $key + 1);
+        $this->search->addDocument($serial, 'QubitRepository');
+        self::log($serial['id'] . ' actualizado (' . $i . ' de ' . $count . ')');
+        $i++;
       }
       catch (sfException $e)
       {
@@ -139,6 +149,227 @@ class arElasticSearchRepository extends arElasticSearchModelBase
       {
         $i18n[$lang]['region'] = $object->getRegion(array('culture' => $lang));
       }
+    }
+  }
+
+  public static function bulkSerialize($objectIds, $cache = false)
+  {
+    if (empty($objectIds))
+    {
+      return [];
+    }
+
+    self::$conn = Propel::getConnection();
+
+    /* Cache */
+    if ($cache)
+    {
+      $allObjectIds = $objectIds;
+      $objectIds = self::bulkSerializeGetUncachedIds($allObjectIds);
+      if (empty($objectIds))
+      {
+        return self::bulkSerializeGetCache($allObjectIds);
+      }
+    }
+
+    $serials = [];
+    $objects = [];
+
+    /* Repositories */
+    self::log('Obteniendo Repositories');
+    $sql = 'SELECT node.*, object.created_at, object.updated_at, slug.slug
+            FROM ' . QubitRepository::TABLE_NAME . ' node
+            LEFT JOIN ' . QubitObject::TABLE_NAME . ' object ON node.id = object.id
+            LEFT JOIN ' . QubitSlug::TABLE_NAME . ' slug ON slug.object_id = node.id
+            WHERE node.id IN (' . implode(',', $objectIds) . ')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $object)
+    {
+      $object->id = intval($object->id);
+      $objects[$object->id] = $object;
+      $serials[$object->id] = [
+        'createdAt' => arElasticSearchPluginUtil::convertDate($object->created_at),
+        'updatedAt' => arElasticSearchPluginUtil::convertDate($object->updated_at),
+        'sourceCulture' => $object->source_culture,
+        'identifier' => $object->identifier,
+        'slug' => $object->slug,
+        'id' => $object->id
+      ];
+    }
+
+    /* Types */
+    self::log('Obteniendo Types');
+    $sql = 'SELECT *
+            FROM ' . QubitObjectTermRelation::TABLE_NAME . ' relation
+            LEFT JOIN ' . QubitTerm::TABLE_NAME . ' term ON relation.term_id = term.id
+            WHERE term.taxonomy_id = ' . QubitTaxonomy::REPOSITORY_TYPE_ID . '
+            AND relation.object_id IN (' . implode(',', $objectIds) . ')
+            ORDER BY relation.id ASC';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($serials[$item->object_id]['types']))
+      {
+        $serials[$item->object_id]['types'] = [];
+      }
+
+      $serials[$item->object_id]['types'][] = $item->id;
+    }
+
+    /* ContactInformations */
+    self::log('Obteniendo ContactInformations');
+    $sql = 'SELECT id, contact.actor_id
+            FROM ' . QubitContactInformation::TABLE_NAME . ' contact
+            WHERE contact.actor_id IN (' . implode(',', $objectIds) . ')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+    $contactInformationMap = [];
+    $contactInformationIds = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($contactInformationMap[$item->actor_id]))
+      {
+        $contactInformationMap[$item->actor_id] = [];
+      }
+      $contactInformationMap[$item->actor_id][] = $item->id;
+      $contactInformationIds[] = $item->id;
+    }
+
+    $contactInformationIds = array_filter(array_unique($contactInformationIds));
+    $contactInformationSerials = arElasticSearchContactInformation::bulkSerialize($contactInformationIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $thisContactInformationSerials = [];
+
+      foreach ($contactInformationMap[$serialId] as $contactInformationId)
+      {
+        $thisContactInformationSerials[] = $contactInformationSerials[$contactInformationId];
+      }
+      if (!empty($thisContactInformationSerials))
+      {
+        $serial['contactInformations'] = $thisContactInformationSerials;
+      }
+    }
+
+    /* Other names and parallel names */
+    self::log('Obteniendo OtherNames');
+
+    $sql = 'SELECT id, type_id, object_id
+            FROM ' . QubitOtherName::TABLE_NAME . ' node
+            WHERE object_id IN (' . implode(',', $objectIds) . ')
+            AND type_id IN (' . implode(',', [QubitTerm::OTHER_FORM_OF_NAME_ID, QubitTerm::PARALLEL_FORM_OF_NAME_ID]) . ')';
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    $otherNameMap = [];
+    $parallelNameMap = [];
+    $nameIds = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if ($item->type_id == QubitTerm::OTHER_FORM_OF_NAME_ID)
+      {
+        if (empty($otherNameMap[$item->object_id]))
+        {
+          $otherNameMap[$item->object_id] = [];
+        }
+        $otherNameMap[$item->object_id][] = $item->id;
+      }
+      else if ($item->type_id == QubitTerm::PARALLEL_FORM_OF_NAME_ID)
+      {
+        if (empty($parallelNameMap[$item->object_id]))
+        {
+          $parallelNameMap[$item->object_id] = [];
+        }
+        $parallelNameMap[$item->object_id][] = $item->id;
+      }
+      $nameIds[] = $item->id;
+    }
+
+    $nameIds = array_filter(array_unique($nameIds));
+    $nameSerials = arElasticSearchOtherName::bulkSerialize($nameIds, $cache);
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $thisOtherNameIds = $otherNameMap[$serialId];
+      foreach ($thisOtherNameIds as $otherNameId)
+      {
+        if (empty($serial['otherNames']))
+        {
+          $serial['otherNames'] = [];
+        }
+        $serial['otherNames'][] = $nameSerials[$otherNameId];
+      }
+      $thisParallelNameIds = $parallelNameMap[$serialId];
+      foreach ($thisParallelNameIds as $parallelNameId)
+      {
+        if (empty($serial['parallelNames']))
+        {
+          $serial['parallelNames'] = [];
+        }
+        $serial['parallelNames'][] = $nameSerials[$parallelNameId];
+      }
+    }
+
+    foreach ($serials as $id => &$serial)
+    {
+      // Related terms
+      $relatedTerms = arElasticSearchModelBase::getRelatedTerms(
+        $id,
+        array(
+          QubitTaxonomy::REPOSITORY_TYPE_ID,
+          QubitTaxonomy::THEMATIC_AREA_ID,
+          QubitTaxonomy::GEOGRAPHIC_SUBREGION_ID
+        )
+      );
+
+      if (isset($relatedTerms[QubitTaxonomy::THEMATIC_AREA_ID]))
+      {
+        $serials[$id]['thematicAreas'] = $relatedTerms[QubitTaxonomy::THEMATIC_AREA_ID];
+      }
+
+      if (isset($relatedTerms[QubitTaxonomy::GEOGRAPHIC_SUBREGION_ID]))
+      {
+        $serials[$id]['geographicSubregions'] = $relatedTerms[QubitTaxonomy::GEOGRAPHIC_SUBREGION_ID];
+      }
+
+      $object = QubitRepository::getById($id);
+      if ($object->existsLogo())
+      {
+        $serials[$id]['logoPath'] = $object->getLogoPath();
+      }
+    }
+
+    self::log('Obteniendo i18ns');
+    $i18ns = self::bulkSerializeI18nsSql($objectIds, array('QubitActor', 'QubitRepository'));
+    foreach ($serials as $id => &$serial)
+    {
+      if (empty($i18ns[$id]))
+      {
+        $i18ns[$id] = [
+          'languages' => []
+        ];
+      }
+      $serial['i18n'] = $i18ns[$id];
+      self::addExtraSortInfo($serial['i18n'], QubitRepository::getById($id));
+    }
+
+    if ($cache)
+    {
+      self::bulkSerializePopulateCache($serials);
+      return self::bulkSerializeGetCache($allObjectIds);
+    } else {
+      return $serials;
     }
   }
 

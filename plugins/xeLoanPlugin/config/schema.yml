@@ -1,0 +1,21 @@
+propel:
+  _attributes: { package: plugins.xeLoanPlugin.lib.model }
+  
+  loan:
+    id: {type: integer, required: true, primaryKey: true, foreignTable: object, foreignReference: id, onDelete: cascade, inheritanceKey: true }
+    repository_id: { type: integer, foreignTable: repository, foreignReference: id, onDelete: cascade }
+    loan_type_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }
+    status_type_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }
+    exit_date: { type: timestamp }
+    return_date: { type: timestamp }
+    expiration_date: { type: timestamp }
+    request_date: { type: timestamp }
+    identifier: { type: varchar(255), index: unique }
+    created_at:
+    updated_at:
+  
+  loan_i18n:
+    description: longvarchar
+    
+  borrower:
+    id: { type: integer, required: true, primaryKey: true, foreignTable: actor, foreignReference: id, onDelete: cascade, inheritanceKey: true }

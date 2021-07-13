@@ -157,11 +157,6 @@ class QubitTerm extends BaseTerm
     SUPPORTING_DOCUMENTATION_ID = 181,
     SUPPORTING_TECHNOLOGY_ID = 182,
 
-    // Job statuses
-    JOB_STATUS_IN_PROGRESS_ID = 183,
-    JOB_STATUS_COMPLETED_ID = 184,
-    JOB_STATUS_ERROR_ID = 185,
-
     // Digital object usage taxonomy (addition)
     OFFLINE_ID = 186,
 
@@ -178,7 +173,42 @@ class QubitTerm extends BaseTerm
     EXTERNAL_FILE_ID = 191,
 
     // Accession alternative identifier taxonomy
-    ACCESSION_ALTERNATIVE_IDENTIFIER_DEFAULT_TYPE_ID = 192;
+    ACCESSION_ALTERNATIVE_IDENTIFIER_DEFAULT_TYPE_ID = 192,
+
+    PUBLICATION_STATUS_PRIVATE_ID = 13053105,
+    // Loan plugin terms
+    LOAN_ID = 183,
+    BORROWER_ID = 184,
+    LOAN_STATUS_REQUESTED = 185, // Requested no active / Solicitado, no activado
+    LOAN_STATUS_LOANED = 13053100,    // Loaned, active / En préstamo, activo
+    LOAN_STATUS_ANNULLED = 13053101,  // Loan requested / En préstamo, activo, fecha de devolución superada
+    LOAN_STATUS_REJECTED = 13053102,
+    LOAN_STATUS_RETURNED = 13053103,     // Returned, inactive. / Devuelto, inactivo, préstamo finalizado
+    LOAN_PRIVATE_NOTE_ID = 5075190,     // Used in notes taxonomy
+    LOAN_TYPE_ROOM_CONSULTATION = 5075405,
+    LOAN_TYPE_LOAN = 5075406,
+    LOAN_TYPE_REPRODUCTION = 5075407,
+    LOAN_TYPE_DILIGENCE = 5075408,
+    LOAN_STATUS_CANCELLED = 5075409, // Loan cancelled / Préstamo cancelado, un préstamo no se puede borrar nunca, sólo cancelarlo
+    LOAN_ADMIN_NOTE_ID = 5075410,
+    LOAN_TYPE_HISTORIC = 5083411,
+    LOAN_TYPE_ELECTRONIC_CONSULTATION = 12596959,
+
+    LEVEL_FONDO = 231,
+    LEVEL_SERIE = 234,
+    LEVEL_SUBSERIE = 235,
+    LEVEL_UNIDAD_DOC_COMPUESTA = 236,
+    LEVEL_UNIDAD_DOC_SIMPLE = 237,
+    LEVEL_SECCION = 296,
+    LEVEL_SECCION_DIVISION_1 = 297,
+    LEVEL_SECCION_DIVISION_2 = 298,
+    LEVEL_SECCION_DIVISION_3 = 299,
+    LEVEL_SECCION_DIVISION_4 = 300,
+
+    // Job statuses
+    JOB_STATUS_IN_PROGRESS_ID = 12596943,
+    JOB_STATUS_COMPLETED_ID = 12596944,
+    JOB_STATUS_ERROR_ID = 12596945;
 
   public static function isProtected($id)
   {

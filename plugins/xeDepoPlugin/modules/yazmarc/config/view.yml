@@ -1,0 +1,7 @@
+querySuccess:
+  javascripts:
+    /vendor/jquery-simple-pagination/jquery-simple-pagination-plugin.js:
+    returnDataWindow:
+  
+  stylesheets:
+    /vendor/jquery-simple-pagination/css.css: { media: all, position: last }

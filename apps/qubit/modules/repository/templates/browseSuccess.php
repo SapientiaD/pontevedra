@@ -91,6 +91,14 @@
               'lastUpdated' => __('Date modified'),
               'alphabetic' => __('Name'),
               'identifier' => __('Identifier')))) ?>
+        <?php echo get_partial('default/resultsPerPage',
+          array(
+            'options' => array(
+              '10' => '10',
+              '25' => '25',
+              '50' => '50',
+              '100' => '100',
+              '500' => '500'))) ?>
       </div>
     </div>
   </section>

@@ -384,6 +384,7 @@ class arElasticSearchPlugin extends QubitSearchEngine
         $class->setTimer($timer);
 
         $typeErrors = $class->populate();
+
         if (count($typeErrors) > 0)
         {
           $showErrors = true;

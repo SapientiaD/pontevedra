@@ -26,7 +26,57 @@ abstract class arElasticSearchModelBase
   protected static
     $conn,
     $termParentList,
-    $allowedLanguages;
+    $allowedLanguages,
+    $bulkSerializeCache = [],
+    $logTimerLast = 0,
+    $logTimerStart = 0;
+
+  protected static function bulkSerializeGetUncachedIds($objectIds)
+  {
+    $class = get_called_class();
+
+    if (!array_key_exists($class, self::$bulkSerializeCache))
+    {
+      self::$bulkSerializeCache[$class] = [];
+    }
+
+    return array_diff($objectIds, array_keys(self::$bulkSerializeCache[$class]));
+  }
+
+  protected static function bulkSerializeGetCache($objectIds)
+  {
+    self::log('Obteniendo cache de serialización');
+    $class = get_called_class();
+
+    if (!array_key_exists($class, self::$bulkSerializeCache))
+    {
+      self::$bulkSerializeCache[$class] = [];
+    }
+
+    $cache = [];
+
+    foreach ($objectIds as $objectId)
+    {
+      $cache[$objectId] = self::$bulkSerializeCache[$class][$objectId];
+    }
+
+    return $cache;
+  }
+
+  protected static function bulkSerializePopulateCache($serials)
+  {
+    $class = get_called_class();
+
+    if (!array_key_exists($class, self::$bulkSerializeCache))
+    {
+      self::$bulkSerializeCache[$class] = [];
+    }
+
+    $count = count(self::$bulkSerializeCache[$class]);
+
+    self::log('Populando cache de serialización con ' . count($serials) . ' elementos (hay ' . $count . ' elementos ahora)');
+    self::$bulkSerializeCache[$class] = self::$bulkSerializeCache[$class] + $serials;
+  }
 
   public function __construct()
   {
@@ -50,9 +100,24 @@ abstract class arElasticSearchModelBase
     $this->timer = $timer;
   }
 
-  protected function log($message)
+  protected static function log($message)
   {
-    $this->search->log($message);
+    if (!empty($this))
+    {
+      return $this->instanceLog($message);
+    }
+
+    if (empty(self::$logTimerStart))
+    {
+      self::$logTimerStart = microtime(true);
+      self::$logTimerLast = self::$logTimerStart;
+    }
+
+    $now = microtime(true);
+    $diff = $now - self::$logTimerLast;
+
+    self::$logTimerLast = $now;
+    echo '[' . number_format($diff, 2) . ' / ' . number_format($now - self::$logTimerStart, 2) . ']' . "\t\t" . get_called_class() . "\t\t\t" . $message . "\n";
   }
 
   protected function logEntry($title, $count)
@@ -63,6 +128,97 @@ abstract class arElasticSearchModelBase
       $this->timer->elapsed(),
       $count,
       $this->getCount()));
+  }
+
+  public static function bulkSerializeI18nsSql($ids, array $classes, $options = array())
+  {
+    if (1 > count($classes))
+    {
+      throw new sfException('At least one class name must be passed.');
+    }
+
+   if (!isset(self::$conn))
+   {
+     self::$conn = Propel::getConnection();
+   }
+
+   // Build an array of i18n languages
+   $allowedLanguages = array();
+   foreach (QubitSetting::getByScope('i18n_languages') as $setting)
+   {
+     $allowedLanguages[] = $setting->getValue(array('sourceCulture' => true));
+   }
+
+   // Properties
+   $i18ns = [];
+
+   $i = 0;
+   $j = 0;
+
+   // Tableize class name
+   foreach ($classes as &$class)
+   {
+     $class = str_replace('Qubit', '', $class);
+     $class = sfInflector::tableize($class);
+     $class .= '_i18n';
+
+     // Build SQL query per table. I tried with joins but for some reason the
+     // culture value appears empty although it works in the command line
+     $sql  = sprintf('SELECT * FROM %s WHERE id IN (' . implode(',', $ids) . ') ORDER BY culture ASC', $class);
+     $stmt = self::$conn->prepare($sql);
+     $stmt->execute();
+
+     foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $item)
+     {
+       // Any i18n record within a culture previously not configured will
+       // be ignored since the search engine will only accept known languages
+       if (!in_array($item['culture'], $allowedLanguages))
+       {
+         continue;
+       }
+
+       // Collect cultures added
+        $i18ns[$item]['languages'][] = $item['culture'];
+
+       foreach ($item as $key => $value)
+       {
+         // Pass if the column is unneeded or null, or if it's not set in options fields
+         if (
+           in_array($key, array('id', 'culture')) || is_null($value)
+           || (isset($options['fields']) && !in_array($key, $options['fields']))
+         )
+          {
+            continue;
+          }
+
+          $camelized = lcfirst(sfInflector::camelize($key));
+          $i18ns[$item['id']][$item['culture']][$camelized] = $value;
+       }
+
+       if ($j >= 1000)
+       {
+         self::log($i);
+         $j = 0;
+       }
+
+       $i++;
+       $j++;
+      }
+    }
+
+   foreach ($ids as $id)
+   {
+     if (empty($i18ns[$id]))
+     {
+       $i18ns[$id] = ['languages' => []];
+     }
+     else
+     {
+       $i18ns[$id]['languages'] = array_unique($i18ns[$id]['languages']);
+     }
+   }
+
+   return $i18ns;
   }
 
   public static function serializeI18ns($id, array $classes, $options = array())
@@ -132,7 +288,6 @@ abstract class arElasticSearchModelBase
     return $i18ns;
   }
 
-  # abstract public function update($object);
   public static function update($object)
   {
     return true;

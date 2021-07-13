@@ -16,15 +16,6 @@
       </a>
     </li>
 
-    <?php if (InformationObjectInventoryAction::showInventory($resource)): ?>
-      <li>
-        <a href="<?php echo url_for(array($resource, 'module' => 'informationobject', 'action' => 'inventory')) ?>">
-          <i class="fa fa-list-alt"></i>
-          <?php echo __('Inventory') ?>
-        </a>
-      </li>
-    <?php endif; ?>
-
     <li>
       <?php if (isset($resource) && sfConfig::get('app_enable_institutional_scoping') && $sf_user->hasAttribute('search-realm') ): ?>
         <a href="<?php echo url_for(array(

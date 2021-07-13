@@ -27,6 +27,17 @@
 
 # Composer installed vendor files
 /vendor/composer/
+composer.json
+composer.lock
 
 # PHPUnit cache
 /.phpunit.result.cache
+
+# Workspace
+.dir-locals.el
+.directory
+.php_cs
+.php_cs.cache
+GPATH
+GRTAGS
+GTAGS

@@ -1,4 +1,4 @@
-<?php decorate_with('layout_3col.php') ?>
+<?php decorate_with('layout_1col.php') ?>
 
 <?php slot('title') ?>
   <h1 class="multiline">

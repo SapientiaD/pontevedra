@@ -10,10 +10,12 @@
     "require-dev": {
         "mikey179/vfsstream": "^1.6",
         "phpunit/phpunit": "^8",
-        "phing/phing": "2.*"
+        "phing/phing": "2.*",
+        "friendsofphp/php-cs-fixer": "^2.18"
     },
     "require": {
-        "league/csv": "^9.4"
+        "league/csv": "^9.4",
+        "friendsofphp/php-cs-fixer": "^2.18"
     },
     "autoload-dev": {
         "psr-4": {
@@ -21,6 +23,7 @@
         }
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+        "php-cs-fixer": "php-cs-fixer"
     }
 }

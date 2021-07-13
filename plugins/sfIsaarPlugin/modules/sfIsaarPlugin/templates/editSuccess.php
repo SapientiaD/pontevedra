@@ -50,6 +50,8 @@
           ->label(__('Other form(s) of name'))
           ->renderRow() ?>
 
+        <?php echo link_to(__('Search'), array($resource, 'module' => 'yazmarc', 'action' => 'query', 'type' => 'isaar'), array('class' => 'c-btn c-btn-submit', 'popup' => array('popupWindow', 'width=310,height=400,left=320,top=0'))) ?>
+
         <?php echo render_field($form->corporateBodyIdentifiers
           ->help(__('"Record where possible any official number or other identifier (e.g. a company registration number) for the corporate body and reference the jurisdiction and scheme under which it has been allocated." (ISAAR 5.1.6)'))
           ->label(__('Identifiers for corporate bodies')), $resource) ?>

@@ -10,6 +10,10 @@ abstract class BaseContactInformation implements ArrayAccess
     ACTOR_ID = 'contact_information.ACTOR_ID',
     PRIMARY_CONTACT = 'contact_information.PRIMARY_CONTACT',
     CONTACT_PERSON = 'contact_information.CONTACT_PERSON',
+    FIRST_SURNAME = 'contact_information.FIRST_SURNAME',
+    SECOND_SURNAME = 'contact_information.SECOND_SURNAME',
+    INSTITUTION = 'contact_information.INSTITUTION',
+    DEPARTMENT = 'contact_information.DEPARTMENT',
     STREET_ADDRESS = 'contact_information.STREET_ADDRESS',
     WEBSITE = 'contact_information.WEBSITE',
     EMAIL = 'contact_information.EMAIL',
@@ -30,6 +34,10 @@ abstract class BaseContactInformation implements ArrayAccess
     $criteria->addSelectColumn(QubitContactInformation::ACTOR_ID);
     $criteria->addSelectColumn(QubitContactInformation::PRIMARY_CONTACT);
     $criteria->addSelectColumn(QubitContactInformation::CONTACT_PERSON);
+    $criteria->addSelectColumn(QubitContactInformation::FIRST_SURNAME);
+    $criteria->addSelectColumn(QubitContactInformation::SECOND_SURNAME);
+    $criteria->addSelectColumn(QubitContactInformation::INSTITUTION);
+    $criteria->addSelectColumn(QubitContactInformation::DEPARTMENT);
     $criteria->addSelectColumn(QubitContactInformation::STREET_ADDRESS);
     $criteria->addSelectColumn(QubitContactInformation::WEBSITE);
     $criteria->addSelectColumn(QubitContactInformation::EMAIL);
@@ -58,7 +66,7 @@ abstract class BaseContactInformation implements ArrayAccess
   public static function getFromRow(array $row)
   {
     $keys = array();
-    $keys['id'] = $row[15];
+    $keys['id'] = $row[19];
 
     $key = serialize($keys);
     if (!isset(self::$contactInformations[$key]))
