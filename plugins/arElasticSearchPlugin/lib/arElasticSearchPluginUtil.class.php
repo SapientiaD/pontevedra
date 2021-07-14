@@ -41,6 +41,12 @@ class arElasticSearchPluginUtil
     {
       // Fix the (incorrect) dates that Atom used to save
       // A date like this: 2016-00-00 would be indexed in ES like this: 2015-11-30
+      // Fix case 2000-00-00
+      if (strpos($date, '0-00-00') !== false)
+      {
+        $date = str_replace('0-00-00', '0-01-01', $date);
+      }
+
       if (strpos($date, '00-00') !== false)
       {
         $date = str_replace('00-00', '01-01', $date);
@@ -108,12 +114,12 @@ class arElasticSearchPluginUtil
       return null;
     }
 
-    if ((int)$month === 0)
+    if ((int)$month === 0 || (int)$month === 1)
     {
       $month = $endDate ? '12' : '01';
     }
 
-    if ((int)$day === 0)
+    if ((int)$day === 0 || (int)$day === 1)
     {
       $day = $endDate ? cal_days_in_month(CAL_GREGORIAN, $month, $year) : '01';
     }

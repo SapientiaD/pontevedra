@@ -178,7 +178,7 @@ abstract class arElasticSearchModelBase
        }
 
        // Collect cultures added
-        $i18ns[$item]['languages'][] = $item['culture'];
+       $i18ns[$item['id']]['languages'][] = $item['culture'];
 
        foreach ($item as $key => $value)
        {
@@ -228,10 +228,11 @@ abstract class arElasticSearchModelBase
       throw new sfException('At least one class name must be passed.');
     }
 
-    // Get an array of i18n languages
-    if (!isset(self::$allowedLanguages))
+    // Build an array of i18n languages
+    $allowedLanguages = array();
+    foreach (QubitSetting::getByScope('i18n_languages') as $setting)
     {
-      self::$allowedLanguages = sfConfig::get('app_i18n_languages');
+      $allowedLanguages[] = $setting->getValue(array('sourceCulture' => true));
     }
 
     // Properties
@@ -259,7 +260,7 @@ abstract class arElasticSearchModelBase
       {
         // Any i18n record within a culture previously not configured will
         // be ignored since the search engine will only accept known languages
-        if (!in_array($row['culture'], self::$allowedLanguages))
+        if (!in_array($row['culture'], $allowedLanguages))
         {
           continue;
         }

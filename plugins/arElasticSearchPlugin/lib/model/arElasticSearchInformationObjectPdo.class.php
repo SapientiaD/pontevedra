@@ -927,7 +927,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
       if (!empty($event->end_date))
       {
-        $serialized['endDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($event->end_date);
+        $serialized['endDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($event->end_date, true);
       }
     }
 
@@ -1778,8 +1778,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
     /* Copyrights */
     self::log('Obteniendo Copyrights');
-
-    $sql  = 'SELECT copyright_status_id, rel.subject_id
+    $sql  = 'SELECT rights.copyright_status_id, rel.subject_id
              FROM ' . QubitRights::TABLE_NAME . ' rights
              JOIN ' . QubitRelation::TABLE_NAME . ' rel
              ON rights.id = rel.object_id
@@ -1788,6 +1787,36 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
     $stmt = self::$conn->prepare($sql);
     $stmt->execute();
+
+    $copyrightStatusIdMap = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($copyrightStatusIdMap[$item->subject_id]))
+      {
+        $copyrightStatusIdMap[$item->subject_id] = [];
+      }
+      $copyrightStatusIdMap[$item->subject_id][] = $item->copyright_status_id;
+    }
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $thisCopyrightStatusId = null;
+
+      foreach ($copyrightStatusIdMap[$serialId] as $item)
+      {
+        if (isset($item))
+        {
+          $thisCopyrightStatusId = $item;
+          break;
+        }
+      }
+
+      if (!empty($thisCopyrightStatusId))
+      {
+        $serial['copyrightStatusId'] = $thisCopyrightStatusId;
+      }
+    }
 
     foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
     {
@@ -1869,12 +1898,14 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
         if (!empty($dateSerials[$dateId]['startDate']))
         {
-          $serial['startDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($dateSerials[$dateId]['startDate']);
+          $date = new DateTime($dateSerials[$dateId]['startDate']);
+          $serial['startDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($date->format('Y-m-d'));
         }
 
         if (!empty($dateSerials[$dateId]['endDate']))
         {
-          $serial['endDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($dateSerials[$dateId]['endDate']);
+          $date = new DateTime($dateSerials[$dateId]['endDate']);
+          $serial['endDateSort'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($date->format('Y-m-d'), true);
         }
       }
    }
@@ -2033,7 +2064,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
       }
       if (!empty($thisPhysicalObject))
       {
-        $serial['physicalObjects'][] = $thisPhysicalObject;
+        $serial['physicalObjects'] = $thisPhysicalObject;
       }
     }
 
@@ -2072,7 +2103,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
       }
       if (!empty($thisGeneralNotes))
       {
-        $serial['generalNotes'][] = $thisGeneralNotes;
+        $serial['generalNotes'] = $thisGeneralNotes;
       }
     }
 
@@ -2111,23 +2142,148 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
       }
       if (!empty($thisArchivistsNotes))
       {
-        $serial['archivistsNotes'][] = $thisArchivistsNotes;
+        $serial['archivistsNotes'] = $thisArchivistsNotes;
       }
+    }
+
+    // inheritedCreators
+    self::log('Obteniendo inheritedCreators');
+    $sql  = 'SELECT event.actor_id as id, event.object_id
+             FROM '.QubitEvent::TABLE_NAME.' event
+             WHERE event.actor_id IS NOT NULL
+             AND event.object_id IN (' . implode(',', array_values(array_unique(array_values($ancestorIds))) ) . ')
+             AND event.type_id = '.QubitTerm::CREATION_ID;
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      $node = new arElasticSearchActorPdo($item->id);
+      $inheritedCreators[$item->object_id] = $node->serialize();
     }
 
     foreach ($serials as $id => &$serial)
     {
-      $node = new arElasticSearchInformationObjectPdo($id);
-
-      // Inherited creators
-      foreach ($node->inheritedCreators as $item)
+      $ancestorSerialized = [];
+      foreach (array_reverse($ancestorsMap[$id]) as $item)
       {
-        $nodeActor = new arElasticSearchActorPdo($item->id);
-        $serial['inheritedCreators'][] = $nodeActor->serialize();
+        if (empty($inheritedCreators[$item]))
+        {
+          continue;
+        }
+
+        $ancestorSerialized[] = $inheritedCreators[$item];
+
+        if (!empty($ancestorSerialized))
+        {
+          break;
+        }
       }
 
-      $serial['actRights'] = $node->getActRights();
-      $serial['basisRights'] = $node->getBasisRights();
+      $serial['inheritedCreators'] = $ancestorSerialized;
+    }
+
+    // BasisRights
+    self::log('Obteniendo basisRights');
+    $sql  = 'SELECT rights.*, rightsi18n.*, rel.subject_id
+             FROM '.QubitRights::TABLE_NAME.' rights
+             JOIN '.QubitRightsI18n::TABLE_NAME.' rightsi18n
+               ON rights.id = rightsi18n.id
+             JOIN '.QubitRelation::TABLE_NAME.' rel
+               ON rights.id = rel.object_id
+             WHERE rel.subject_id IN (' . implode(',', $objectIds) . ')
+             AND rel.type_id = '.QubitTerm::RIGHT_ID;
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    $basisRightsMap = [];
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($basisRightsMap[$item->subject_id]))
+      {
+        $basisRightsMap[$item->subject_id] = [];
+      }
+      $basisRightsMap[$item->subject_id][] = $item;
+    }
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $thisBasisRights = [];
+      $i = 0;
+      foreach ($basisRightsMap[$serialId] as $basisRight)
+      {
+        $thisBasisRights[$i] = [
+          'startDate' => arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($basisRight->start_date),
+          'endDate' => arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($basisRight->end_date, true),
+          'rightsNote' => $item->rights_note,
+          'licenseTerms' => $item->license_terms
+        ];
+
+        if ($basisRight->rigths_holder_id)
+        {
+          $thisBasisRights[$i]['rightsHolder'] = QubitActor::getById($basisRight->rights_holder_id)->getAuthorizedFormOfName();
+        }
+
+        if ($basisRight->basis_id)
+        {
+          $thisBasisRights[$i]['basis'] = QubitTerm::getById($basisRight->basis_id)->getName();
+        }
+
+        if ($basisRight->copyright_status_id)
+        {
+          $thisBasisRights[$i]['copyrightStatus'] = QubitTerm::getById($basisRight->copyright_status_id)->getName();
+        }
+
+        $i++;
+      }
+
+      $serial['basisRights'] = $thisBasisRights;
+    }
+
+    // ActRights
+    self::log('Obteniendo actRights');
+    $sql  = 'SELECT gr.*, rel.subject_id
+             FROM '.QubitGrantedRight::TABLE_NAME.' gr
+             JOIN '.QubitRelation::TABLE_NAME.' rel
+               ON gr.rights_id = rel.object_id
+             WHERE rel.subject_id IN (' . implode(',', $objectIds) . ')
+             AND rel.type_id = '.QubitTerm::RIGHT_ID;
+
+    $stmt = self::$conn->prepare($sql);
+    $stmt->execute();
+
+    $actRightsMap = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    {
+      if (empty($actRightsMap[$item->subject_id]))
+      {
+        $actRightsMap[$item->subject_id] = [];
+      }
+      $actRightsMap[$item->subject_id][] = $item;
+    }
+
+    foreach ($serials as $serialId => &$serial)
+    {
+      $thisActRights = [];
+      $i = 0;
+      foreach ($actRightsMap[$serialId] as $actRight)
+      {
+        if ($actRight->act_id)
+        {
+          $thisActRights[$i]['act'] =  QubitTerm::getById($actRight->act_id)->getName();
+        }
+
+        $thisActRights[$i]['restriction'] = QubitGrantedRight::getRestrictionString($actRight->restriction);
+        $thisActRights[$i]['startDate'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($actRight->start_date, true);
+        $thisActRights[$i]['endDate'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($actRight->end_date, true);
+
+        $i++;
+      }
+
+      $serial['actRights'] = $thisActRights;
     }
 
    /* I18ns */
