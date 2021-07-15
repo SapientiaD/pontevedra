@@ -119,6 +119,14 @@
 
       <div class="criteria">
 
+        <?php if (!empty($form->parent)) : ?>
+          <div class="filter">
+            <?php echo $form->parent
+               ->label(__('Ancestor description'))
+               ->renderRow() ?>
+          </div>
+        <?php endif; ?>
+
         <?php if (sfConfig::get('app_multi_repository')): ?>
           <div class="filter-row">
             <div class="filter">

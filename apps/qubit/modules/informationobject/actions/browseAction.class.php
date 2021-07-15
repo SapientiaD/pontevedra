@@ -41,26 +41,28 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
       'topLod',
       'rangeType',
       'findingAidStatus',
-      'publicationstatus'
+      'publicationstatus',
+      'parent'
     ),
 
     $FILTERTAGS = array(
-      'repos'            => array('model' => 'QubitRepository'),
-      'collection'       => array('model' => 'QubitInformationObject'),
-      'creators'         => array('model' => 'QubitActor'),
-      'names'            => array('model' => 'QubitActor'),
-      'places'           => array('model' => 'QubitTerm'),
-      'levels'           => array('model' => 'QubitTerm'),
-      'subjects'         => array('model' => 'QubitTerm'),
-      'mediatypes'       => array('model' => 'QubitTerm'),
-      'copyrightStatus'  => array('model' => 'QubitTerm'),
-      'materialType'     => array('model' => 'QubitTerm'),
-      'onlyMedia'        => array(),
-      'languages'        => array(),
-      'dateRange'        => array('params' => array('startDate', 'endDate'), 'operator' => 'or'),
-      'findingAidStatus' => array(),
-      'ancestor'         => array('model' => 'QubitInformationObject'),
-      'publicationstatus'           => array('modle' => 'QubitTerm')
+      'repos'             => array('model' => 'QubitRepository'),
+      'collection'        => array('model' => 'QubitInformationObject'),
+      'creators'          => array('model' => 'QubitActor'),
+      'names'             => array('model' => 'QubitActor'),
+      'places'            => array('model' => 'QubitTerm'),
+      'levels'            => array('model' => 'QubitTerm'),
+      'subjects'          => array('model' => 'QubitTerm'),
+      'mediatypes'        => array('model' => 'QubitTerm'),
+      'copyrightStatus'   => array('model' => 'QubitTerm'),
+      'materialType'      => array('model' => 'QubitTerm'),
+      'onlyMedia'         => array(),
+      'languages'         => array(),
+      'dateRange'         => array('params' => array('startDate', 'endDate'), 'operator' => 'or'),
+      'findingAidStatus'  => array(),
+      'ancestor'          => array('model' => 'QubitInformationObject'),
+      'publicationstatus' => array('modle' => 'QubitTerm'),
+      'parent'            => array('model' => 'QubitInformationObject')
     ),
 
     $AGGS = array(
@@ -273,6 +275,21 @@ class InformationObjectBrowseAction extends DefaultBrowseAction
 
         $this->form->setValidator($name, new sfValidatorString);
         $this->form->setWidget($name, new sfWidgetFormSelect(array('choices' => $choices)));
+
+        break;
+
+      case 'parent':
+        if (($parentId = $this->request->getParameter('parent')))
+        {
+          $parent = QubitInformationObject::getById($parentId);
+          if ($parent)
+          {
+            $choices = array('' => '', $parent->id => $parent->title);
+
+            $this->form->setValidator($name, new sfValidatorChoice(array('choices' => array_keys($choices))));
+            $this->form->setWidget($name, new sfWidgetFormSelect(array('choices' => $choices)));
+          }
+        }
 
         break;
     }

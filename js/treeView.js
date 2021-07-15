@@ -530,6 +530,12 @@
 
     clickMenu: function (event)
       {
+        // Follow the href URL if it is not an anchor
+        if ($link.attr('href').indexOf('#') == -1)
+        {
+          return;
+        }
+
         event.stopPropagation();
         event.preventDefault();
 

@@ -11,6 +11,9 @@
       <?php echo __('Quick search') ?>
     </a>
   </li>
+  <li>
+    <?php echo link_to(__('Advanced search'), array('module' => 'informationobject', 'action' => 'browse', 'showAdvanced' => '1', 'parent' => $resource->id, 'topLod' => '0'), array()) ?>
+  </li>
 </ul>
 
 <div id="treeview" data-current-id="<?php echo $resource->id ?>" data-sortable="<?php echo empty($sortable) ? 'false' : 'true' ?>">

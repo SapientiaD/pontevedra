@@ -189,6 +189,15 @@ class arElasticSearchPluginQuery
       $this->queryBool->addMust($queryNested);
     }
 
+    if ($params['parent'])
+    {
+      $queryParent = new \Elastica\Query\BoolQuery;
+      $queryParent->addShould(new \Elastica\Query\Term(array('_id' => $params['parent'])));
+      $queryParent->addShould(new \Elastica\Query\Term(array('ancestors' => $params['parent'])));
+
+      $this->queryBool->addMust($queryParent);
+    }
+
     // Show descendants from resource
     if (isset($params['ancestor']) && ctype_digit($params['ancestor']))
     {
