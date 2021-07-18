@@ -58,7 +58,7 @@
           });
 
         // Bind click event to "Add" link
-        var addNewText = (this.options.addNewText === undefined) ? 'Add new' : options.addNewText;
+        var addNewText = (this.options.addNewText === undefined) ? 'Engadir novo' : options.addNewText;
         $('<a class="btn btn-small" href="#">' + addNewText + '</a>')
           .click(function (event)
             {
@@ -128,8 +128,8 @@
             thisDialog.clear(); // Clear dialog fields
           }
 
-        var submitText = (this.options.submitText === undefined) ? 'Submit' : options.submitText;
-        var cancelText = (this.options.cancelText === undefined) ? 'Cancel' : options.cancelText;
+        var submitText = (this.options.submitText === undefined) ? 'Enviar' : options.submitText;
+        var cancelText = (this.options.cancelText === undefined) ? 'Cancelar' : options.cancelText;
         this.yuiDialog = new YAHOO.widget.Dialog($yuiDialogWrapper[0], {
           buttons: [{ text: submitText, handler: handleYuiSubmit, isDefault: true },
             { text: cancelText, handler: handleYuiCancel }],

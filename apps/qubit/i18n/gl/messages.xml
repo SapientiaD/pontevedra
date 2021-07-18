@@ -181,7 +181,7 @@
       </trans-unit>
       <trans-unit id="73c0f876111616e52a79975df6ee70518eb61b7a">
         <source>%du% &lt;abbr title="1 GB = 1 000 000 000 bytes"&gt;GB&lt;/abbr&gt; of &lt;em&gt;Unlimited&lt;/em&gt;&amp;nbsp;</source>
-        <target/>
+        <target>%du% &lt;abbr title="1 GB = 1 000 000 000 bytes"&gt;GB&lt;/abbr&gt; of &lt;em&gt;Ilimitado&lt;/em&gt;&amp;nbsp;</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/repository/templates/_uploadLimit.php</note>
       </trans-unit>
       <trans-unit id="06fa8301c9a6972b241494929371df4b8d8a0c73">
@@ -236,7 +236,7 @@
       </trans-unit>
       <trans-unit id="5d5bfc4673a25430129b4f55e4549a16cbc21912">
         <source>AIP UUID</source>
-        <target/>
+        <target>AIP UUID</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/digitalobject/templates/_metadata.php</note>
       </trans-unit>
       <trans-unit id="2f81a22de0af5e9eab19326e19693f86ce612518">
@@ -1816,7 +1816,7 @@
       </trans-unit>
       <trans-unit id="aa6a2e170a2b95cd9b56092753fd17a3ebc39ffb">
         <source>Export initiated. Progress will be reported, and a download link provided, in a subsequent notification &amp;mdash; &lt;a href="javascript:location.reload();"&gt;refresh the page&lt;/a&gt; for updates.</source>
-        <target>Exportación iniciada. Informarase do progreso e proporcionarase unha ligazón de descarga nunha notificación posterior &amp;mdash; &la;a href="javascript:location.reload();"&gt;actualiza a páxina&lt;/a&gt; para actualizacións.</target>
+        <target>Exportación iniciada. Informarase do progreso e proporcionarase unha ligazón de descarga nunha notificación posterior &amp;mdash; &lt;a href="javascript:location.reload();"&gt;actualiza a páxina&lt;/a&gt; para actualizacións.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/actions/exportAction.class.php</note>
       </trans-unit>
       <trans-unit id="b5fd8d391bf8cd796020b8882794934c1edcad80">
@@ -1911,42 +1911,42 @@
       </trans-unit>
       <trans-unit id="32c2ee9329cbee93fce22aa4ce947887c5b85f48">
         <source>Finding Aid</source>
-        <target/>
+        <target>Finding Aid</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/menuComponent.class.php</note>
       </trans-unit>
       <trans-unit id="e7cf8e65d4821eb42d002d38224bced8e163c219">
         <source>Finding Aid format</source>
-        <target/>
+        <target>Finding Aid format</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsFindingAidForm.class.php</note>
       </trans-unit>
       <trans-unit id="bf45bfb57f516c5e1a3ecc2449328f8f21676a45">
         <source>Finding Aid model</source>
-        <target/>
+        <target>Finding Aid model</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsFindingAidForm.class.php</note>
       </trans-unit>
       <trans-unit id="22c83452f90bfb5f037c8b98464bfe107976c024">
         <source>Finding Aid model: 'Inventory summary' will include only key details for lower-level descriptions (file, item, part) in a table. 'Full details' includes full lower-level descriptions in the same format used throughout the finding aid.</source>
-        <target/>
+        <target>Finding Aid model:: o "Resumo do inventario" incluirá só os detalles clave das descricións de nivel inferior (ficheiro, elemento, parte) nunha táboa. "Detalles completos" inclúe descricións completas de nivel inferior no mesmo formato empregado durante toda a axuda de busca </target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsFindingAidForm.class.php</note>
       </trans-unit>
       <trans-unit id="6d87ebf5d3625a415e8a8252bf3ca39d566ef765">
         <source>Finding Aid settings</source>
-        <target/>
+        <target>Finding Aid axustes</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/findingAidSuccess.php</note>
       </trans-unit>
       <trans-unit id="92063e2c3fb1b5332c8546a21f7b263fc6a58472">
         <source>Finding aid</source>
-        <target/>
+        <target>Finding aid</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/_advancedSearch.php</note>
       </trans-unit>
       <trans-unit id="2d48b2766a8bf798e0fbe5cc6ab3a34a3924dbf2">
         <source>Finding aid settings saved.</source>
-        <target/>
+        <target>Finding aid acustes gardados.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/findingAidAction.class.php</note>
       </trans-unit>
       <trans-unit id="2c6e6fed8ab01635afb31ca592297498170c5e7d">
         <source>Finding aid text</source>
-        <target/>
+        <target>Finding aid texto</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/_advancedSearch.php</note>
       </trans-unit>
       <trans-unit id="041a5dec481d6bf0724caeaa84bc135d7d9062d4">
@@ -2011,7 +2011,7 @@
       </trans-unit>
       <trans-unit id="4276a2f35e254deb45cfc0da4fe52600bf066261">
         <source>Generate Finding Aid as public user</source>
-        <target/>
+        <target>Xera Finding Aid como usuario público</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsFindingAidForm.class.php</note>
       </trans-unit>
       <trans-unit id="83943099c04cc659ec521820d9365f061042921d">
@@ -2036,12 +2036,12 @@
       </trans-unit>
       <trans-unit id="1f09f78ad7893772931faa8689239a2b43b931a7">
         <source>Generated finding aid</source>
-        <target/>
+        <target>Finding aid xerado</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/findingAidLinkComponent.class.php</note>
       </trans-unit>
       <trans-unit id="1b420871831f4203fa147f2bb70506e805280f4e">
         <source>Generating finding aid for: %1%</source>
-        <target/>
+        <target>Xerando finding aid para: %1%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/generateFindingAidAction.class.php</note>
       </trans-unit>
       <trans-unit id="1765a374202a857a4411d997f018750fb651d2de">
@@ -2271,17 +2271,17 @@
       </trans-unit>
       <trans-unit id="781c959c92fe9cb5304dcef617e3998def02cc66">
         <source>If no levels are selected, the export will fail. You can use the control (Mac &#x2318;) and/or shift keys to multi-select values from the Levels of description menu. It is necessary to include the level(s) above the desired export level, up to and including the level contained in the clipboard. Otherwise, no records will be included in the export.</source>
-        <target/>
+        <target>Se non se seleccionan niveis, a exportación fallará. Podes usar as teclas de control (Mac &#x2318;) e / ou maiúsculas para seleccionar varios valores no menú Niveis de descrición. É necesario incluír o(s) nivel(s) por encima do nivel de exportación desexado, ata o nivel incluído no portapapeis. En caso contrario, non se incluirá ningún rexistro na exportación.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/exportSuccess.php</note>
       </trans-unit>
       <trans-unit id="f18616d6858c5afed733fffed6e2c7c70c695d02">
         <source>If the finding aid is an uploaded PDF, the transcript will be deleted too.</source>
-        <target/>
+        <target>Se a finding aid é un PDF cargado, a transcrición tamén se eliminará.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/deleteFindingAidSuccess.php</note>
       </trans-unit>
       <trans-unit id="caeb0f968c54a0f7b51ffd2cb07f0d5ba29da724">
         <source>If the page number does not exist, the derivative will be generated from the previous closest one.</source>
-        <target/>
+        <target>Se o número de páxina non existe, a derivada xerarase a partir do anterior máis próximo.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/digitalObjectDerivativesSuccess.php</note>
       </trans-unit>
       <trans-unit id="1bc34d1ad9a60bd0c7632620c5133749b5c43a11">
@@ -2291,12 +2291,12 @@
       </trans-unit>
       <trans-unit id="9f718474ff9448b7c82b04a58d2feb9fec82b746">
         <source>Ignore matches and create new records on import</source>
-        <target/>
+        <target>Ignore as coincidencias e cree novos rexistros na importación</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/importSelectSuccess.php</note>
       </trans-unit>
       <trans-unit id="9c99bf2c75218af6f1a3069c538fac1aa3033130">
         <source>Ignore matches and import as new</source>
-        <target/>
+        <target>Ignore as coincidencias e importe como novas</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/importSelectSuccess.php</note>
       </trans-unit>
       <trans-unit id="dda1218d0031499d2f2558561d0fcf5b3f592088">
@@ -2330,8 +2330,8 @@
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_actions.php</note>
       </trans-unit>
       <trans-unit id="10056615b161bc59524dda4e7814cacf67f3078c">
-        <source>Import file initiated. Check %1%job %2%%3% to view the status of the import.</source>
-        <target/>
+        <source>Import file initiated. Comprobar %1%job %2%%3% to view the status of the import.</source>
+        <target>Iniciouse a importación do ficheiro. Marque %1%%traballo %2%%3% para ver o estado da importación.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/actions/importSelectAction.class.php</note>
       </trans-unit>
       <trans-unit id="5fafca92baff4f5700464754c1cae7ec1668534a">
@@ -2356,32 +2356,32 @@
       </trans-unit>
       <trans-unit id="46ac7d4191ce56511942267ed3fddd6d980fe7a6">
         <source>In the "Action" selector, indicate whether you want to &lt;strong&gt;merge&lt;/strong&gt; the saved clipboard with the entries on the current clipboard or &lt;strong&gt;replace&lt;/strong&gt; (overwrite) the current clipboard with the saved one.</source>
-        <target/>
+        <target>No selector "Acción", indique se desexa &lt;strong&gt;merge&lt;/strong&gt; o portapapeis gardado coas entradas no portapapeis actual ou &lt;strong&gt; substitúe &lt;/strong&gt; (sobrescribe) o portapapeis actual co gardado.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/clipboardLoadSuccess.php</note>
       </trans-unit>
       <trans-unit id="1563c715de23e28b53c68ea7aac835dbcf5d7e3b">
         <source>Include all descendant levels of description</source>
-        <target/>
+        <target>Inclúe todos os niveis de descrición descendentes</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/exportSuccess.php</note>
       </trans-unit>
       <trans-unit id="f2814000ca36568f871fcc44e51d5f6924dd6b0c">
         <source>Include containers linked to accessions</source>
-        <target/>
+        <target>Inclúe contedores ligados a adhesións</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/physicalobject/templates/holdingsReportExportSuccess.php</note>
       </trans-unit>
       <trans-unit id="2bc43226df1ac86e32467495586bb46ef07591b4">
         <source>Include containers linked to descriptions</source>
-        <target/>
+        <target>Incluír contedores ligados a descricións</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/physicalobject/templates/holdingsReportExportSuccess.php</note>
       </trans-unit>
       <trans-unit id="6a3a406e4bb13f7409892a6b2de4b09ab663482d">
         <source>Include descendants</source>
-        <target/>
+        <target>Incluír descendentes</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/exportSuccess.php</note>
       </trans-unit>
       <trans-unit id="a27cc59c4c88f610ee50249c4f533677b9435ec5">
         <source>Include draft records</source>
-        <target/>
+        <target>Incluír borradores de rexistros</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/exportSuccess.php</note>
       </trans-unit>
       <trans-unit id="58feb71e31d2f20331c89098a24290d9edcf4d5d">
@@ -2391,17 +2391,17 @@
       </trans-unit>
       <trans-unit id="662881cb2081cb739ac15a618768af7447f50a56">
         <source>Include transformation script</source>
-        <target/>
+        <target>Incluír script de transformación</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/importSelectSuccess.php</note>
       </trans-unit>
       <trans-unit id="64f5b6914d348c81202834599e782f365608d838">
         <source>Include unlinked containers</source>
-        <target/>
+        <target>Incluír contedores sen ligazóns</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/physicalobject/templates/holdingsReportExportSuccess.php</note>
       </trans-unit>
       <trans-unit id="3f27c48f72c9ee913e10505d303672a33985c64b">
         <source>Incorrect clipboard ID for saved clipboard.</source>
-        <target/>
+        <target>ID de portapapeis incorrecto para o portapapeis gardado.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/clipboardLoadAction.class.php</note>
       </trans-unit>
       <trans-unit id="4b631f69842530d659306c8f06dbad594a6b1807">
@@ -2416,12 +2416,12 @@
       </trans-unit>
       <trans-unit id="90b8b9aa341fd4b58cef91ef02b5a84b32e05f70">
         <source>Inherit reference code</source>
-        <target/>
+        <target>Herdar código de referencia</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/treeviewAction.class.php</note>
       </trans-unit>
       <trans-unit id="ae62284b8ff262eb2a9dd5ed22491de9e3f5c18b">
         <source>Inherit reference code (DC XML)</source>
-        <target/>
+        <target>Herdar código de referencia (DC XML)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/identifierSuccess.php</note>
       </trans-unit>
       <trans-unit id="0953760ce30d75c4960d0196dd2bc662bc621b79">
@@ -2431,12 +2431,12 @@
       </trans-unit>
       <trans-unit id="9eaaf028998bccbc301260b89ba531b344246a9c">
         <source>Inherit rights</source>
-        <target/>
+        <target>Dereitos de herdanza</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/actions/manageAction.class.php</note>
       </trans-unit>
       <trans-unit id="8d6d30ff504936be6d22dc64e83a75042f968049">
         <source>Inheritance options</source>
-        <target/>
+        <target>Opcións de herdanza</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/manageSuccess.php</note>
       </trans-unit>
       <trans-unit id="ecd08597c7210110e1383be5f0d26da21733fba0">
@@ -2466,17 +2466,17 @@
       </trans-unit>
       <trans-unit id="64026ac187b8b54cda8e3f4a167bd98cffc5edf7">
         <source>Inventory list</source>
-        <target/>
+        <target>Lsta de inventarios</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/inventorySuccess.php</note>
       </trans-unit>
       <trans-unit id="49b1e8fa054bb954c40d9fa6b2ce8eab686b8ff6">
         <source>Inventory settings</source>
-        <target/>
+        <target>Configuración do inventario</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/inventorySuccess.php</note>
       </trans-unit>
       <trans-unit id="b34a74b83e4040fe91d34e64ddd70838deebbe4f">
         <source>Inventory settings saved.</source>
-        <target/>
+        <target>Gardouse a configuración do inventario.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/inventoryAction.class.php</note>
       </trans-unit>
       <trans-unit id="d77f41b47d186a8dda07c9dafa237fc1fe2b4e37">
@@ -2506,32 +2506,32 @@
       </trans-unit>
       <trans-unit id="6a013f3591caa3ee3f7742743ed123abf4cf8af0">
         <source>Items per page</source>
-        <target/>
+        <target>Elementos por páxina</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/treeviewSuccess.php</note>
       </trans-unit>
       <trans-unit id="4847cc1454ccb160f631e441cd95daf443a173f1">
         <source>Items per page can be a minimum of %1% and a maximum of %2%</source>
-        <target/>
+        <target>Os elementos por páxina poden ter un mínimo de %1% e un máximo de %2%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/treeviewSuccess.php</note>
       </trans-unit>
       <trans-unit id="9a81100c9f833379dda543d307a8f9806a21127a">
         <source>Job name</source>
-        <target/>
+        <target>Nome do traballo</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/browseSuccess.php</note>
       </trans-unit>
       <trans-unit id="6bcfcbfadc60c8e272724a146b8439e92f5e8040">
         <source>Job report</source>
-        <target/>
+        <target>Informe de traballo</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/reportSuccess.php</note>
       </trans-unit>
       <trans-unit id="8be5e565648f973017fe121102c6b4240fa7d617">
         <source>Job status</source>
-        <target/>
+        <target>Estado do traballo</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/browseSuccess.php</note>
       </trans-unit>
       <trans-unit id="d07d1574471a34482c5abaa52553803436ba39af">
         <source>Keep current rights in descendants and add parent rights.</source>
-        <target/>
+        <target>Manter os dereitos actuais dos descendentes e engadir dereitos dos pais.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/actions/manageAction.class.php</note>
       </trans-unit>
       <trans-unit id="d11fef55a0f4f7f77f5a743808a9e2af4cfab644">
@@ -2541,12 +2541,12 @@
       </trans-unit>
       <trans-unit id="a989c0eba5939303fb0ba4d5fc872892b28486ce">
         <source>LDAP authentication</source>
-        <target>autentificaci&#xF3;n LDAP</target>
+        <target>Autentificaci&#xF3;n LDAP</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/ldapSuccess.php</note>
       </trans-unit>
       <trans-unit id="5d905b730e0585aea7ca1a04e5b7c720684a875f">
         <source>LDAP authentication settings</source>
-        <target/>
+        <target>Axustes de autenticación LDAP</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/ldapSuccess.php</note>
       </trans-unit>
       <trans-unit id="74341e3c271df3c784e595b804b1f90be0f80429">
@@ -2561,7 +2561,7 @@
       </trans-unit>
       <trans-unit id="d7df87a75b2ee689db4b4840948afd2e48f17516">
         <source>Language saved.</source>
-        <target/>
+        <target>Idioma gardado.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/languageAction.class.php</note>
       </trans-unit>
       <trans-unit id="3bd790f090f0c28c86ac1dd8573c1f2fc5ceaca4">
@@ -2571,7 +2571,7 @@
       </trans-unit>
       <trans-unit id="32261df5e59a0d8648c5f02a29ec40d297eb62fe">
         <source>Last run:</source>
-        <target/>
+        <target>Última execución:</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_calculateDatesLink.php</note>
       </trans-unit>
       <trans-unit id="583c9e23574a88177a3d4dee17f36f82081ab201">
@@ -2631,7 +2631,7 @@
       </trans-unit>
       <trans-unit id="0aec43eb4c2b031ef28ef83c23dc31ce14b31192">
         <source>Limit administrator functionality to one or more IP addresses, separated by semicolons.</source>
-        <target/>
+        <target>Limita a funcionalidade do administrador a un ou máis enderezos IP, separados por puntos e coma.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/securityAction.class.php</note>
       </trans-unit>
       <trans-unit id="c9a63a518c70a777f5be69334e81ea8c972ca31d">
@@ -2701,12 +2701,12 @@
       </trans-unit>
       <trans-unit id="ddcb77ff769ea54ca622848f6bedd4004fa4f4fa">
         <source>Load</source>
-        <target/>
+        <target>Carga</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/clipboardLoadSuccess.php</note>
       </trans-unit>
       <trans-unit id="712d34daeb6370130057024748385f2b0c466f6f">
         <source>Load clipboard</source>
-        <target/>
+        <target>cargar o portapapeis</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/clipboardLoadSuccess.php</note>
       </trans-unit>
       <trans-unit id="530afa5bce434b05e3a10e83ff2567f7f8622af9">
@@ -2731,12 +2731,12 @@
       </trans-unit>
       <trans-unit id="8bf95ea372568c7a254ba9fada5f6f1701ebc5b5">
         <source>Log</source>
-        <target/>
+        <target>Log</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/reportSuccess.php</note>
       </trans-unit>
       <trans-unit id="43167fa327b2e9d201119a843a207aca9c2baafc">
         <source>Log creation and change of descriptions</source>
-        <target/>
+        <target>Log de rexistro e cambio de descricións</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="f7c400ed695f898b8ee9d21664aa17b5bb693828">
@@ -2751,7 +2751,7 @@
       </trans-unit>
       <trans-unit id="3c6c2baa46acb5ee9c31492ffebb9dd0f3cd24dc">
         <source>Login button</source>
-        <target/>
+        <target>Botón de inicio de sesión</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/visibleElementsSuccess.php</note>
       </trans-unit>
       <trans-unit id="83fce8327410848c9eb609acb21732c7c0fec96a">
@@ -2796,12 +2796,12 @@
       </trans-unit>
       <trans-unit id="ff0041634809ff3c6e0ce164139cd538f87a1198">
         <source>Maintained by</source>
-        <target/>
+        <target>Mantido por</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/actor/templates/browseSuccess.php</note>
       </trans-unit>
       <trans-unit id="3e8e2a2e9fd7f737bcdc670e7628ea27668b9e34">
         <source>Maintainer of</source>
-        <target/>
+        <target>Mantenedor de</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/repository/actions/maintainedActorsComponent.class.php</note>
       </trans-unit>
       <trans-unit id="e055961c6756a34479798c483a60800c7e4c96f7">
@@ -2811,7 +2811,7 @@
       </trans-unit>
       <trans-unit id="af5f36d7cf6a84b3ac9c023ab0a3b2a0c8e31420">
         <source>Make full width treeview collapsible on description pages</source>
-        <target/>
+        <target>Facer que a vista de árbore de ancho completo se peche nas páxinas de descrición</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/treeviewSuccess.php</note>
       </trans-unit>
       <trans-unit id="72ca223c258da9a7340dfad91d221f4800603d66">
@@ -2826,22 +2826,22 @@
       </trans-unit>
       <trans-unit id="1438be1e1f66058dfc3781adda22ef4198d3fc54">
         <source>Make this selection the new default for existing children</source>
-        <target/>
+        <target>Fai desta selección o novo predeterminado para nenos existentes</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_adminInfo.php</note>
       </trans-unit>
       <trans-unit id="1fa93f7f7f1db361ac3eed44ad99bf7f76114028">
         <source>Manage jobs</source>
-        <target/>
+        <target>Xestionar traballos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/browseSuccess.php</note>
       </trans-unit>
       <trans-unit id="80d943a5d27452fb18c2f9b788affe4bba40d1cb">
         <source>Manage rights inheritance</source>
-        <target/>
+        <target>Xestionar a herdanza de dereitos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/manageSuccess.php</note>
       </trans-unit>
       <trans-unit id="4e836fdc2572ab23d5dc8c36bd613ac6b0f82d63">
         <source>Manual</source>
-        <target/>
+        <target>Manual</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/treeviewAction.class.php</note>
       </trans-unit>
       <trans-unit id="69953bb6790ee524ad03b01fb3cbf0301c4dcdd8">
@@ -2851,17 +2851,17 @@
       </trans-unit>
       <trans-unit id="23e67fceae0d77dd571dd25695fc0499faf1bb77">
         <source>Markdown</source>
-        <target/>
+        <target>Marcado</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/menuComponent.class.php</note>
       </trans-unit>
       <trans-unit id="b38564a34406cb19dbafbb09eedad8ea29c36f30">
         <source>Markdown settings saved.</source>
-        <target/>
+        <target>Gardouse a configuración de marcado.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/markdownAction.class.php</note>
       </trans-unit>
       <trans-unit id="78f3842f0201c993fec13905f2ff9ec3fdd39056">
         <source>Master</source>
-        <target/>
+        <target>Mestre</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/digitalobject/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="d8c6bb5a79933e8d9cc5ef9f91915300e9fd5595">
@@ -2881,7 +2881,7 @@
       </trans-unit>
       <trans-unit id="93598a5ee127ffd8f725e92bb5f1f20ce26a2211">
         <source>Merge saved clipboard with existing clipboard results</source>
-        <target/>
+        <target>Combina o portapapeis gardado cos resultados do portapapeis existentes</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/clipboardLoadAction.class.php</note>
       </trans-unit>
       <trans-unit id="14e7b612c404e9aba4f153eabdb3fbc2d2273dcc">
@@ -2896,7 +2896,7 @@
       </trans-unit>
       <trans-unit id="405f45092d843a1d3838d8a5b8852228db0dfbb7">
         <source>Modifications</source>
-        <target/>
+        <target>Modificacións</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/modificationsSuccess.php</note>
       </trans-unit>
       <trans-unit id="4bab2d8fe13fa6ab57f80098b414f0f734c5dd25">
@@ -2921,17 +2921,17 @@
       </trans-unit>
       <trans-unit id="20f7679b69f26893d66d8e33f1654f642aae38a9">
         <source>Move failed: </source>
-        <target/>
+        <target>Fallou o movemento: </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/fullWidthTreeViewMoveAction.class.php</note>
       </trans-unit>
       <trans-unit id="42ee19070c490cdcd3b6f0a266b720b2761238fa">
         <source>Move failed: new and old positions required as numbers</source>
-        <target/>
+        <target>Fallou o movemento: necesítanse posicións novas e antigas como números</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/fullWidthTreeViewMoveAction.class.php</note>
       </trans-unit>
       <trans-unit id="0e80785e63281cdebb50c46db5d9de0098c1756e">
         <source>Move failed: resource not found</source>
-        <target/>
+        <target>Fallou o movemento: non se atopou o recurso</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/fullWidthTreeViewMoveAction.class.php</note>
       </trans-unit>
       <trans-unit id="d6f5b75c92e201012666c9d9865972c786decb4e">
@@ -2941,7 +2941,7 @@
       </trans-unit>
       <trans-unit id="984a6fa4e55c04aad028c00c1aec49b97377f7a4">
         <source>Move initiated.</source>
-        <target/>
+        <target>Movemento iniciado.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/default/actions/moveAction.class.php</note>
       </trans-unit>
       <trans-unit id="00ff477e93991a5ac5a2ec9b3edd3bef3a8cbf34">
@@ -2956,17 +2956,17 @@
       </trans-unit>
       <trans-unit id="3180f81f1cba3456db87bf31566a2a510ac91995">
         <source>Move not allowed: log in required</source>
-        <target/>
+        <target>Mover non permitido: é necesario iniciar sesión</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/fullWidthTreeViewMoveAction.class.php</note>
       </trans-unit>
       <trans-unit id="16f54870bd401584e24bcc3c72cf5e664d7e35e9">
         <source>Move not allowed: not enough permissions</source>
-        <target/>
+        <target>Mover non permitido: non hai suficientes permisos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/fullWidthTreeViewMoveAction.class.php</note>
       </trans-unit>
       <trans-unit id="cf299204f2875b146fd69f85d91734ecf5a6240a">
         <source>Move not needed: new and old positions are the same</source>
-        <target/>
+        <target>Non é necesario moverse: as posicións novas e antigas son o mesmo</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/fullWidthTreeViewMoveAction.class.php</note>
       </trans-unit>
       <trans-unit id="b4f57cd0cd5c7d88461c1718646713dea47a36c9">
@@ -2986,12 +2986,12 @@
       </trans-unit>
       <trans-unit id="08d2e98e6754af941484848930ccbaddfefe13d6">
         <source>N/A</source>
-        <target/>
+        <target>N/A</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/itemOrFileListSuccess.php</note>
       </trans-unit>
       <trans-unit id="dda732457e50448515bda76d3097e113cf5ef8c3">
         <source>NT %1%</source>
-        <target/>
+        <target>NT %1%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/term/templates/_fields.php</note>
       </trans-unit>
       <trans-unit id="709a23220f2c3d64d1e1d6d18c4d5280f8d82fca">
@@ -3026,12 +3026,12 @@
       </trans-unit>
       <trans-unit id="80c3052d33ccdee15ffaaa110c5c39072495fe63">
         <source>Never</source>
-        <target/>
+        <target>Nunca</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/calculateDatesLinkComponent.class.php</note>
       </trans-unit>
       <trans-unit id="831ab2c47aa148a9e4b124e1a68c64e9ad308c67">
         <source>New granted right</source>
-        <target/>
+        <target>Novo dereito concedido</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="d850ee188c7c55b64bc3624534de5c5051a57dc6">
@@ -3041,7 +3041,7 @@
       </trans-unit>
       <trans-unit id="792e61cd9c86da667a8e97a863646fd53fe6c14c">
         <source>Newest additions</source>
-        <target/>
+        <target>Últimas adicións</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/descriptionUpdatesSuccess.php</note>
       </trans-unit>
       <trans-unit id="bc981983e7f547dc62e19a1e383acfe00782a6d5">
@@ -3056,17 +3056,17 @@
       </trans-unit>
       <trans-unit id="36bfaa93cb2ca7a8791fe3dd4fb2370604a6b71a">
         <source>No entity type specified.</source>
-        <target/>
+        <target>Non se especificou ningún tipo de entidade</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/clipboardClearAction.class.php</note>
       </trans-unit>
       <trans-unit id="5f837da7d6b9d15a8cf041d7ae07dbad8c93306b">
         <source>No items in clipboard to save.</source>
-        <target/>
+        <target>Non hai elementos no portapapeis para gardar</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/clipboardSaveAction.class.php</note>
       </trans-unit>
       <trans-unit id="d1f13a4e448d7e3ac79951b52197c7b729802f0d">
         <source>No items in clipboard to send.</source>
-        <target/>
+        <target>Non hai elementos no portapapeis para enviar</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/clipboardSendAction.class.php</note>
       </trans-unit>
       <trans-unit id="b993b0c537190bfc94b21360ac5abe51e56be36f">
@@ -3076,7 +3076,7 @@
       </trans-unit>
       <trans-unit id="a8dbf545a405b4cbc96f75eb0729fef65f51b14b">
         <source>No results for this entity type.</source>
-        <target/>
+        <target>Non hai resultados para este tipo de entidade.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/clipboardSuccess.php</note>
       </trans-unit>
       <trans-unit id="658e79f9dc7fca34dc164cbb79e1c0be3cdebf23">
@@ -3091,7 +3091,7 @@
       </trans-unit>
       <trans-unit id="e7c3d2225afaba2338575edd35fc684a608bc519">
         <source>No. narrower terms</source>
-        <target/>
+        <target>Non. Termos máis estreitos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/term/templates/_rightContextMenu.php</note>
       </trans-unit>
       <trans-unit id="6eef6648406c333a4035cd5e60d0bf2ecf2606d7">
@@ -3106,12 +3106,12 @@
       </trans-unit>
       <trans-unit id="a3752ec29207194651ff1f8696e3e86808b151f1">
         <source>Not a CSV file (or CSV columns not recognized).</source>
-        <target/>
+        <target>Non é un ficheiro CSV (ou columnas CSV non recoñecidas).</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/actions/importSelectAction.class.php</note>
       </trans-unit>
       <trans-unit id="5d617df124304970c2677920d0c3cffce2229fcf">
         <source>Not generated yet.</source>
-        <target/>
+        <target>Aínda non se xerou.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/indexSuccess.php</note>
       </trans-unit>
       <trans-unit id="2c924e3088204ee77ba681f72be3444357932fca">
@@ -3126,17 +3126,17 @@
       </trans-unit>
       <trans-unit id="a6228fc361c1fe8d8fbdc7fa3b247c876fd5ecb8">
         <source>Note: Incorrect security settings can result in the AtoM web UI becoming inaccessible.</source>
-        <target/>
+        <target>Nota: unha configuración de seguridade incorrecta pode provocar que a interface de usuario web de AtoM sexa inaccesible.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/securitySuccess.php</note>
       </trans-unit>
       <trans-unit id="e4275c04480ee72cc6c53655ed8a839e05de00bc">
         <source>Note: While the date range update is running, the selected description should not be edited.</source>
-        <target/>
+        <target>Nota: Mentres se está executando a actualización do intervalo de datas, a descrición seleccionada non debería ser editada.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/calculateDatesSuccess.php</note>
       </trans-unit>
       <trans-unit id="03915c8a77a4b0f90d32770b849637edf0af1f6b">
         <source>Note: clipboard items unclipped in this page will be removed from the clipboard when the page is refreshed. You can re-select them now, or reload the page to remove them completely. Using the sort or print preview buttons will also cause a page reload - so anything currently deselected will be lost!</source>
-        <target/>
+        <target>Nota: os elementos do portapapeis sen recortar nesta páxina eliminaranse do portapapeis cando se actualice a páxina. Podes seleccionalos de novo agora ou recargar a páxina para eliminalos completamente. Usar os botóns de ordenación ou previsualización de impresión tamén provocará que se volva cargar a páxina, polo que se perderá calquera cousa deseleccionada actualmente.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/menu/templates/_clipboardMenu.php</note>
       </trans-unit>
       <trans-unit id="70440046a3dc2e079f23ee1c57dfa76669b732aa">
@@ -3151,17 +3151,17 @@
       </trans-unit>
       <trans-unit id="3458691a052190f93fdb11ca8c6688960a10c66f">
         <source>Notes for this Rights Basis.</source>
-        <target/>
+        <target>Notas sobre esta base de dereitos.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="92cb19318d1451bdf32d678cd44c0c79fb1926dd">
         <source>Notes for this granted right.</source>
-        <target/>
+        <target>Notas sobre este dereito concedido</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="d32d5b3879c3c18b4211871b5e4f9e22f0c528ec">
         <source>Notes regarding the copyright.</source>
-        <target/>
+        <target>Notas sobre o copyright.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="70e7c7c0accc43cc82244c8d52b59d8157148f6a">
@@ -3181,17 +3181,17 @@
       </trans-unit>
       <trans-unit id="861120aa060acd9aeda0068dc82b7bdb52ca4063">
         <source>OAI repository settings</source>
-        <target/>
+        <target>Configuración do repositorio OAI</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/oaiSuccess.php</note>
       </trans-unit>
       <trans-unit id="cac95aee2ce2056cb351a20c3bddb6bbee236a45">
         <source>OAI-PMH API access key</source>
-        <target/>
+        <target>Clave de acceso á API OAI-PMH</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="87e3fc4265838293e56bc8ce190f812d4e943c24">
         <source>OAI-PMH API key</source>
-        <target/>
+        <target>Clave API OAI-PMH</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/indexSuccess.php</note>
       </trans-unit>
       <trans-unit id="f66cd1bac11145db31d2c8b236d11017b162702c">
@@ -3201,17 +3201,17 @@
       </trans-unit>
       <trans-unit id="5ea1f83d38b9f6620e056239a8f176c5edbc5021">
         <source>Occupation</source>
-        <target/>
+        <target>Ocupación</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/actor/templates/browseSuccess.php</note>
       </trans-unit>
       <trans-unit id="81ec5237e04caca5e5ef44eae38f90ba5ae28264">
         <source>Occupation access point notes</source>
-        <target/>
+        <target>Notas de puntos de acceso de ocupación</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/actor/actions/browseAction.class.php</note>
       </trans-unit>
       <trans-unit id="b1ed85afdf9f6abd49984ba4c106f5063742d096">
         <source>Occupation access points</source>
-        <target/>
+        <target>Puntos de acceso á ocupación</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/actor/actions/browseAction.class.php</note>
       </trans-unit>
       <trans-unit id="531e2fabc65c69f4ab52560d3c4f6cea96075640">
@@ -3221,7 +3221,7 @@
       </trans-unit>
       <trans-unit id="1e175490977193b00ffdfe24a91d96611e8e9451">
         <source>Only %1% terms were shown.</source>
-        <target/>
+        <target>Só se mostraron %1% termos.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/term/templates/deleteSuccess.php</note>
       </trans-unit>
       <trans-unit id="201d45e256dd23055124e2cc676ca5195ba8929a">
@@ -3231,22 +3231,22 @@
       </trans-unit>
       <trans-unit id="32f03b751a9738dfef4f9ddbb3cb982769f8580f">
         <source>Only results directly related</source>
-        <target/>
+        <target>Só resultados relacionados directamente</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/term/templates/relatedAuthoritiesSuccess.php</note>
       </trans-unit>
       <trans-unit id="95cdbf0d9a729fff2b83e850806463e63dd45de2">
         <source>Only top-level descriptions</source>
-        <target/>
+        <target>Só descricións de nivel superior</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/browseSuccess.php</note>
       </trans-unit>
       <trans-unit id="433f456fb46c810efb1c761208597a87d277d48a">
         <source>Oops, we couldn't find any %1 level descriptions.</source>
-        <target/>
+        <target>Non se puido atopar ningunha descrición de nivel %1</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/itemOrFileListError.php</note>
       </trans-unit>
       <trans-unit id="2e759cca2dbc1c9d5887b9a37cfdbaacded11cfe">
         <source>Oops, we couldn't find any physical storage locations for the current resource.</source>
-        <target/>
+        <target>Non se atoparon localizacións de almacenamento físico para o recurso actual.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/storageLocationsError.php</note>
       </trans-unit>
       <trans-unit id="e72184f55cc026514b7160d78c3c5aef63c2a050">
@@ -3261,12 +3261,12 @@
       </trans-unit>
       <trans-unit id="01a63c03cb6a42aa67250456e3a4c786f24ba3a6">
         <source>Original filename</source>
-        <target/>
+        <target>Nome de ficheiro orixinal</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/renameSuccess.php</note>
       </trans-unit>
       <trans-unit id="a2a805e6d41827ea380f149325ff6d2ce2a61a7f">
         <source>Original slug</source>
-        <target/>
+        <target>Slug orixinal</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/renameSuccess.php</note>
       </trans-unit>
       <trans-unit id="670a29e57747a31d2d212886684c77ec3070d87d">
@@ -3301,32 +3301,32 @@
       </trans-unit>
       <trans-unit id="0efc2e6be4c23b9a513d7ce0dcff8ed80e8912e7">
         <source>Overview</source>
-        <target/>
+        <target>Visión xeral</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/reportSuccess.php</note>
       </trans-unit>
       <trans-unit id="e8f69d8c3390504ae19e36dfe9f800f98eacf6fe">
         <source>Overwrite or combine rights</source>
-        <target/>
+        <target>Sobrescribir ou combinar dereitos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/manageSuccess.php</note>
       </trans-unit>
       <trans-unit id="78a1eceb2840121f9b3c5f4e6a5b4e585a575909">
         <source>PDF page number for image derivative</source>
-        <target/>
+        <target>Número de páxina PDF para derivados de imaxes</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/digitalObjectDerivativesSuccess.php</note>
       </trans-unit>
       <trans-unit id="711ca5e1b2833adf77c758fc877e8989981c3b7e">
         <source>PREMIS access permissions</source>
-        <target/>
+        <target>Permisos de acceso PREMIS</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/permissionsSuccess.php</note>
       </trans-unit>
       <trans-unit id="53f2f7f9a21873078137f9cfa4c14d9294ae50ec">
         <source>PREMIS access statements</source>
-        <target/>
+        <target>Declaracións de acceso PREMIS</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/permissionsSuccess.php</note>
       </trans-unit>
       <trans-unit id="bf1bc68dbbe999055ba5a5a51b94d977530fc57c">
         <source>PREMIS act</source>
-        <target/>
+        <target>Acto PREMIS</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/permissionsSuccess.php</note>
       </trans-unit>
       <trans-unit id="771e0765d01bb813b5b7bb1095647fc1819a8cc3">
@@ -3386,12 +3386,12 @@
       </trans-unit>
       <trans-unit id="43d535c21db47a33a894d059428d4a5d773a730f">
         <source>Permissions saved.</source>
-        <target/>
+        <target>Permisos gardados.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/permissionsAction.class.php</note>
       </trans-unit>
       <trans-unit id="77064d5265236e0ac252f3fc4a5ba7b274b6a583">
         <source>Phone</source>
-        <target/>
+        <target>Teléfono</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/contactinformation/templates/_edit.php</note>
       </trans-unit>
       <trans-unit id="4439948303a4189909d29d02acad014e60d06818">
@@ -3421,7 +3421,7 @@
       </trans-unit>
       <trans-unit id="555478c6d98d23c90e71edc8db1f6809690eb1d7">
         <source>Physical object name</source>
-        <target/>
+        <target>Nome do obxecto físico</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/boxLabelSuccess.php</note>
       </trans-unit>
       <trans-unit id="a6508728591b3dfd1ce226ff72b94d38695eb3a1">
@@ -3451,17 +3451,17 @@
       </trans-unit>
       <trans-unit id="66c278f62abb579e90ea55e212e6e65842c53930">
         <source>Please check one or more of the export options.</source>
-        <target/>
+        <target>Comprobe unha ou máis das opcións de exportación.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/physicalobject/actions/holdingsReportExportAction.class.php</note>
       </trans-unit>
       <trans-unit id="07c0302bc855afec997f2889b2a72e5b425c64ed">
         <source>Please clear the application cache and rebuild the search index if you are changing the reference code separator setting.</source>
-        <target/>
+        <target>Limpa a caché da aplicación e reconstrúe o índice de busca se cambias a configuración do separador de código de referencia.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/identifierSuccess.php</note>
       </trans-unit>
       <trans-unit id="92dc92905b40e49ef0b4796a670906f91ae543c2">
         <source>Please configure your site base URL</source>
-        <target/>
+        <target>Configura o URL base do teu sitio</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/templates/_header.php</note>
       </trans-unit>
       <trans-unit id="bf02aa68a787161643ac8836a1487a05835ed3a5">
@@ -3471,7 +3471,7 @@
       </trans-unit>
       <trans-unit id="b09c13d9215513e4ac66885d96eeef266a0ba0b8">
         <source>Please make a selection.</source>
-        <target/>
+        <target>Por favor, faga unha selección</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/calculateDatesAction.class.php</note>
       </trans-unit>
       <trans-unit id="236b015ac66943124ea35551b7ce6699a7788cbb">
@@ -3481,7 +3481,7 @@
       </trans-unit>
       <trans-unit id="3578c9ef128de65383a1951b2cbeb0e0873d8698">
         <source>Please rebuild the search index if you are enabling/disabling Markdown support.</source>
-        <target/>
+        <target>Por favor, reconstrúe o índice de busca se está activando / desactivando o soporte de marcado.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/markdownSuccess.php</note>
       </trans-unit>
       <trans-unit id="c0b5556d773c85d08ec3aaf77ac5f08010130b38">
@@ -3501,7 +3501,7 @@
       </trans-unit>
       <trans-unit id="873285d801c75a35c32cea48ab378c80c0c52c90">
         <source>Preferred label</source>
-        <target/>
+        <target>Etiqueta preferida</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/taxonomy/templates/indexSuccess.php</note>
       </trans-unit>
       <trans-unit id="f1fbb2b43dca281d0138f4fcc92543ad143ef0b1">
@@ -3526,7 +3526,7 @@
       </trans-unit>
       <trans-unit id="487b19b411631ca1a19742f365becbcac67042ec">
         <source>Primary contract</source>
-        <target/>
+        <target>Contrato principal</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/contactinformation/templates/_edit.php</note>
       </trans-unit>
       <trans-unit id="5b221e9c2a451799d8f37e2b9874409d5e03ab05">
@@ -3546,22 +3546,22 @@
       </trans-unit>
       <trans-unit id="967f58aa5fa1e2e9c37d6a264176556f49d0f56a">
         <source>Privacy Notification</source>
-        <target/>
+        <target>Notificación de privacidade</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/menuComponent.class.php</note>
       </trans-unit>
       <trans-unit id="3c5af5352e8b122e77cc2d7d09e5a77d613be138">
         <source>Privacy Notification Message</source>
-        <target/>
+        <target>Mensaxe de notificación de privacidade</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/privacyNotificationSuccess.php</note>
       </trans-unit>
       <trans-unit id="1c342232bc8618e1802d231aa3d3f46a7beac4c1">
         <source>Privacy Notification Settings</source>
-        <target/>
+        <target>Configuración de notificacións de privacidade</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/privacyNotificationSuccess.php</note>
       </trans-unit>
       <trans-unit id="6097c6cc468677650d41c74ed4c6e477f517934d">
         <source>Privacy notification settings saved.</source>
-        <target/>
+        <target>Gardouse a configuración de notificación de privacidade </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/privacyNotificationAction.class.php</note>
       </trans-unit>
       <trans-unit id="ff4fc0276e960c348647b647235f68200887c9d2">
@@ -3611,7 +3611,7 @@
       </trans-unit>
       <trans-unit id="4b4e155ec7ba26f7cfed8ea10bd6ca44fb26f995">
         <source>Quick links</source>
-        <target/>
+        <target>Ligazóns rápidas</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/menu/templates/_quickLinksMenu.php</note>
       </trans-unit>
       <trans-unit id="3c4cdb328f1008db6ec7f064d4a9f225c0ecd6f0">
@@ -3621,12 +3621,12 @@
       </trans-unit>
       <trans-unit id="364156309502cc3dfb137be750f89299d3479581">
         <source>RAD template - area headings</source>
-        <target/>
+        <target>Modelo RAD - cabeceiras de área</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/visibleElementsSuccess.php</note>
       </trans-unit>
       <trans-unit id="7ec464b43771872f91faadbb19bcb2c9d7e1a575">
         <source>RAD template - elements</source>
-        <target/>
+        <target>Modelo RAD - elementos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/visibleElementsSuccess.php</note>
       </trans-unit>
       <trans-unit id="6359dac5e21a300db2b84d54cf9f7c483a288375">
@@ -3636,17 +3636,17 @@
       </trans-unit>
       <trans-unit id="d3b3b1ed9df51a2a4935d0eb5a3d872518da7dc9">
         <source>REST API access key</source>
-        <target/>
+        <target>Clave de acceso á API REST</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="d3c822dedad3933b9090b1d2341ea8dc89adb5b1">
         <source>REST API key</source>
-        <target/>
+        <target>Clave API REST</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/indexSuccess.php</note>
       </trans-unit>
       <trans-unit id="9ada3810ef0ea05f78ef31f77cbb205579bc693a">
         <source>RT %1%</source>
-        <target/>
+        <target>RT %1%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/term/templates/_fields.php</note>
       </trans-unit>
       <trans-unit id="601dcc1c87c313fd30ce84fe78d832c726dc750e">
@@ -3656,22 +3656,22 @@
       </trans-unit>
       <trans-unit id="ec177c36f9020b04d5735612ec19d256e5929b12">
         <source>Record a citation to, and/or information about a publication that is about or based on the use, study, or analysis of the unit of description. Include references to published facsimiles or transcriptions. (ISAD 3.5.4)</source>
-        <target/>
+        <target>Gravar unha cita e/ou información sobre unha publicación que trata ou está baseada no uso, estudo ou análise da unidade de descrición. Inclúe referencias a facsímiles ou transcricións publicadas. (ISAD 3.5.4) </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/notesComponent.class.php</note>
       </trans-unit>
       <trans-unit id="5abafdf357f92215784bc8ce12a4ef41f2cf56cc">
         <source>Record a citation to, or information about, a publication that is about or is based on the use, study, or analysis of the materials being described. Provide sufficient information to indicate the relationship between the publication and the unit being described. This includes annotated editions. (DACS 6.4.4)</source>
-        <target/>
+        <target>Grava unha cita ou información sobre unha publicación que se trata ou está baseada no uso, estudo ou análise dos materiais que se describen. Proporcionar información suficiente para indicar a relación entre a publicación e a unidade que se describe. Isto inclúe as edicións comentadas. (DACS 6.4.4) </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/notesComponent.class.php</note>
       </trans-unit>
       <trans-unit id="b5ed865bd130aa9047b8cc4b5d512e2ca1ab7d23">
         <source>Record notes on sources consulted in preparing the description and who prepared it. (ISAD 3.7.1)</source>
-        <target/>
+        <target>Rexistrar notas sobre as fontes consultadas na preparación da descrición e quen a preparou. (ISAD 3.7.1)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/notesComponent.class.php</note>
       </trans-unit>
       <trans-unit id="53acccead279f0e87c4051db5cefa6dbe4ec049f">
         <source>Record specialized or other important information not accommodated by any of the defined elements of description. (ISAD 3.6.1)</source>
-        <target/>
+        <target>Rexistrar información especializada ou outra información importante que non conteña ningún dos elementos de descrición definidos. (ISAD 3.6.1)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/notesComponent.class.php</note>
       </trans-unit>
       <trans-unit id="63c296933a55bb7904726cbbac42dee2fb4b25c8">
@@ -3681,7 +3681,7 @@
       </trans-unit>
       <trans-unit id="fd1d852554e983966a26cf21804b036be93232ba">
         <source>Record, as needed, information not accommodated by any of the defined elements of description. (DACS 7.1.2)</source>
-        <target/>
+        <target>Rexistre, segundo sexa necesario, información que non se acomode a ningún dos elementos de descrición definidos. (DACS 7.1.2)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/notesComponent.class.php</note>
       </trans-unit>
       <trans-unit id="b2acd6af73c4ceb26f6c5c2b296adafd8ee013d6">
@@ -3716,17 +3716,17 @@
       </trans-unit>
       <trans-unit id="a50332e39aa94b109bc0ecb2fdf5cf1d2c8f42a6">
         <source>Related %1%</source>
-        <target/>
+        <target>%1% Relacionado</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/actor/templates/_advancedSearch.php</note>
       </trans-unit>
       <trans-unit id="8fe49f5a6d0145fda3d21a90631786eac6404217">
         <source>Related %1% (%2%)</source>
-        <target/>
+        <target>Relacionado %1% (%2%)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/term/templates/_navigateRelated.php</note>
       </trans-unit>
       <trans-unit id="d2206005ce805ddb6451ce6e0f03510990900437">
         <source>Related accessions</source>
-        <target/>
+        <target>Adhesións relacionadas</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/physicalobject/templates/indexSuccess.php</note>
       </trans-unit>
       <trans-unit id="dda7aef86122210d6495bec5a7c1af369d1ee879">
@@ -3741,7 +3741,7 @@
       </trans-unit>
       <trans-unit id="99a4ace352ec00f72a5af921bb8a957898a0ace8">
         <source>Related genres</source>
-        <target/>
+        <target>Xéneros relacionados</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_genreAccessPoints.php</note>
       </trans-unit>
       <trans-unit id="9da84032417a5a6421f13aa8249e79f3e86c3790">
@@ -3751,7 +3751,7 @@
       </trans-unit>
       <trans-unit id="261802c20356caa2d9d01a918c516f7cc62a6352">
         <source>Related materials area</source>
-        <target/>
+        <target>Área de materiais relacionados</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/visibleElementsSuccess.php</note>
       </trans-unit>
       <trans-unit id="eb2d383efa10e189289395d07a40bd3779103529">
@@ -3806,12 +3806,12 @@
       </trans-unit>
       <trans-unit id="e963907dac5cd5c017869b4c96c18021c9bd058b">
         <source>Remove</source>
-        <target/>
+        <target>Quitar</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/actions/clipboardButtonComponent.class.php</note>
       </trans-unit>
       <trans-unit id="c3523f56428b0c1101592f37b0e4fe6971aa6fe4">
         <source>Remove from clipboard</source>
-        <target/>
+        <target>Elimina do portapapeis</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/actions/clipboardButtonComponent.class.php</note>
       </trans-unit>
       <trans-unit id="d3f4cb898fbe0c7a7ac4f721438c4c26ad1a2513">
@@ -3821,12 +3821,12 @@
       </trans-unit>
       <trans-unit id="6acb16803398b7de29fa6648c822e2108ac3cbe5">
         <source>Replace existing clipboard results with saved clipboard</source>
-        <target/>
+        <target>Substitúe os resultados do portapapeis existentes por portapapeis gardados</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/clipboardLoadAction.class.php</note>
       </trans-unit>
       <trans-unit id="663a0e390f868efcff5a6d14f0ddeaa4c15a0d05">
         <source>Report generation has started, please check the &lt;a href="%1"&gt;reports&lt;/a&gt; page again soon.</source>
-        <target/>
+        <target>Comezou a xeración de informes. Comprobe os informes &lt;a href="%1"&gt;informes&lt;/a&gt; páxina de novo en breve.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/itemOrFileListAction.class.php</note>
       </trans-unit>
       <trans-unit id="88bc3fe3daddee139809d036f18b985fbe165957">
@@ -3841,12 +3841,12 @@
       </trans-unit>
       <trans-unit id="9e3bf8a65c8d74ebd89e045fc671289473cecba0">
         <source>Repository affiliation</source>
-        <target/>
+        <target>Afiliación ao repositorio</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/indexSuccess.php</note>
       </trans-unit>
       <trans-unit id="c18a4014c9074a532c87cb96494e272fd9c2448c">
         <source>Require API key authentication</source>
-        <target/>
+        <target>Require autenticación de chave API</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsOaiRepositoryForm.class.php</note>
       </trans-unit>
       <trans-unit id="a75dfe6efd6ee90b0cf31c7b23fb02f3c77ca7dd">
@@ -3856,7 +3856,7 @@
       </trans-unit>
       <trans-unit id="96d0b83c87240246f808996e2cdc5bdee63b4cd8">
         <source>Require SSL for all administrator functionality</source>
-        <target/>
+        <target>Require SSL para todas as funcionalidades de administrador</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/securityAction.class.php</note>
       </trans-unit>
       <trans-unit id="2f7513657ba7cafee5dfd8e46b81cd9002e5bcc0">
@@ -3901,7 +3901,7 @@
       </trans-unit>
       <trans-unit id="77926a042f966ece9c2736bb8bd5acc51eb68103">
         <source>Results &lt;span class="result-start"&gt;%1%&lt;/span&gt; to &lt;span class="result-end"&gt;%2%&lt;/span&gt; of %3%</source>
-        <target/>
+        <target>Resultados &lt;span class="result-start"&gt;%1%&lt;/span&gt;a&lt;span class="result-end"&gt;%2%&lt;/span&gt; de %3%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/default/templates/_sidebarPager.php</note>
       </trans-unit>
       <trans-unit id="e08b0f0cdec57fe8860ddaf468b9e5654b98cc9d">
@@ -3921,12 +3921,12 @@
       </trans-unit>
       <trans-unit id="5dc13a2e758dc5cfb509a823c41a7a8db9519f97">
         <source>Return to archival description &amp;raquo;</source>
-        <target/>
+        <target>Volver á descrición de arquivo &amp;raquo;</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/inventorySuccess.php</note>
       </trans-unit>
       <trans-unit id="0a419de40e98c320a4eefff8953fce4fdfb651f4">
         <source>Return to jobs management page</source>
-        <target/>
+        <target>Volver á páxina de xestión de traballos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/reportSuccess.php</note>
       </trans-unit>
       <trans-unit id="328d8069dc190f42a30ec62b9ee09e13d9d0c03f">
@@ -3936,7 +3936,7 @@
       </trans-unit>
       <trans-unit id="1037a93521b529431fc4829133e4d92635856d2c">
         <source>Review the current terms in the Levels of description taxonomy.</source>
-        <target/>
+        <target>Revise os termos actuais nos niveis de taxonomía de descrición.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/inventorySuccess.php</note>
       </trans-unit>
       <trans-unit id="3beb9ad4036d0f72f3aa2194db1e01cab6f18fd0">
@@ -3956,7 +3956,7 @@
       </trans-unit>
       <trans-unit id="1183d84c7915cf96f2fa8702b019f59f9e6289f1">
         <source>Rights management</source>
-        <target/>
+        <target>Xestión de dereitos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="3ff9ebc2344e1959d3d8767a5117dc8fbfb97b8c">
@@ -3981,7 +3981,7 @@
       </trans-unit>
       <trans-unit id="a088f0b589884b24ecdbe600d9ac79e5d6b5c73c">
         <source>SKOS import page</source>
-        <target/>
+        <target>Páxina de importación de SKOS</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/importSelectSuccess.php</note>
       </trans-unit>
       <trans-unit id="2ecaa52bb87a8e004506091905cebf058d76277b">
@@ -4001,7 +4001,7 @@
       </trans-unit>
       <trans-unit id="1a41058b2f5f7be2a263699df0fe0049b749d666">
         <source>Saved clipboard maximum age (in days)</source>
-        <target/>
+        <target>Idade máxima gardada do portapapeis (en días)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/clipboardSuccess.php</note>
       </trans-unit>
       <trans-unit id="ea2e6e20f4f7538609fcd6718e80dbb14019b0e1">
@@ -4046,22 +4046,22 @@
       </trans-unit>
       <trans-unit id="b3a881e3eac634a592888e231525adfe176ab7e8">
         <source>Search error encountered</source>
-        <target/>
+        <target>Produciuse un erro de busca</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/errorSuccess.php</note>
       </trans-unit>
       <trans-unit id="4b9d3f099ce6ddb8ea655f99a85cafe45e43e4b3">
         <source>Search for an existing term in the places taxonomy by typing the first few characters of the term name. Alternatively, type a new term to create and link to a new place term.</source>
-        <target/>
+        <target>Busque un termo existente na taxonomía dos lugares escribindo os primeiros caracteres do nome do termo. Como alternativa, escriba un novo termo para crear un enlace a un novo.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/eventComponent.class.php</note>
       </trans-unit>
       <trans-unit id="5feeb39917011514883c5f8372e96036f689e6db">
         <source>Search holdings</source>
-        <target/>
+        <target>Buscar fondos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/repository/templates/_holdings.php</note>
       </trans-unit>
       <trans-unit id="dfe7bd62ebcbe7311e61a9bfdd24a984def1777d">
         <source>Search physical objects</source>
-        <target/>
+        <target>Search physical object</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/physicalobject/templates/browseSuccess.php</note>
       </trans-unit>
       <trans-unit id="7b87cb8b29c2dabaa88ef042d4f0360d896a9644">
@@ -4086,12 +4086,12 @@
       </trans-unit>
       <trans-unit id="e93bdcaa01d85409eba42c94e2a462047f23264f">
         <source>Security settings</source>
-        <target/>
+        <target>Configuración de seguridade</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/securitySuccess.php</note>
       </trans-unit>
       <trans-unit id="d143531462d4d87047092f70571c3d3bbe146ccb">
         <source>Security settings saved.</source>
-        <target/>
+        <target>Security settings saved.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/securityAction.class.php</note>
       </trans-unit>
       <trans-unit id="b9760a5584370c8dfbf07e5131471909931fc475">
@@ -4101,7 +4101,7 @@
       </trans-unit>
       <trans-unit id="7da6e95c1b0869b6ebd19f3fe65e838aa569cc34">
         <source>Select a date range to overwrite:</source>
-        <target/>
+        <target>Seleccione un intervalo de datas para sobrescribir:</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/calculateDatesSuccess.php</note>
       </trans-unit>
       <trans-unit id="a10eccec7e2bcd5bec59cc8149af5287370144d2">
@@ -4111,17 +4111,17 @@
       </trans-unit>
       <trans-unit id="543aee23be079541c670321042aea1afd8550293">
         <source>Select a note type from the drop-down menu and enter note text in accordance with RAD 1.8B1 through 1.8B6.</source>
-        <target/>
+        <target>Seleccione un tipo de nota no menú despregable e introduza o texto da nota segundo RAD 1.8B1 a 1.8B6. </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/notesComponent.class.php</note>
       </trans-unit>
       <trans-unit id="c416ec642ffcacb2ed39e45e39ae8edc619907d5">
         <source>Select a note type from the drop-down menu and enter note text in accordance with the following sections in RAD: 1.5E (Accompanying material); 1.8 B11 (Alpha-numeric designations); 1.8B9b (Conservation); 1.8B7 (Edition); 1.8B9 (Physical Description); 1.8B16b (Rights).</source>
-        <target/>
+        <target>Seleccione un tipo de nota no menú despregable e introduza o texto da nota segundo as seguintes seccións en RAD: 1.5E (Material acompañante); 1,8 B11 (designacións alfanuméricas); 1.8B9b (Conservación); 1.8B7 (edición); 1.8B9 (Descrición física); 1.8B16b (Dereitos).</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/notesComponent.class.php</note>
       </trans-unit>
       <trans-unit id="b35a38de2b87b224870761a8edeab25404313043">
         <source>Select a note type from the drop-down menu and record, as needed, specialized information not accommodated by any of the defined elements of description, including Conservation (DACS 7.1.3), Citation (DACS 7.1.5), Alphanumeric designations (DACS 7.1.6), Variant title information (DACS 7.1.7), or Processing information (DACS 7.1.8).</source>
-        <target/>
+        <target>Seleccione un tipo de nota no menú despregable e rexistre, segundo sexa necesario, información especializada que non conte con ningún dos elementos de descrición definidos, incluída Conservación (DACS 7.1.3), Citación (DACS 7.1.5), Designacións alfanuméricas (DACS 7.1.6), Información de título variante (DACS 7.1.7) ou Información de tratamento (DACS 7.1.8).</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/notesComponent.class.php</note>
       </trans-unit>
       <trans-unit id="63f72dce85635b76fe31d3931ae500471aa30d71">
@@ -4131,47 +4131,47 @@
       </trans-unit>
       <trans-unit id="5bbd6f15ea72530160fed9d3ee41b54ea5451a72">
         <source>Select levels of descendant descriptions for inclusion</source>
-        <target/>
+        <target>Seleccione niveis de descricións descendentes para a súa inclusión </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/exportSuccess.php</note>
       </trans-unit>
       <trans-unit id="9eed8d3863d9140182f5b227064d72436a10edcd">
         <source>Select new report to generate:</source>
-        <target/>
+        <target>Selecciona un novo informe para xerar:</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/reportsSuccess.php</note>
       </trans-unit>
       <trans-unit id="1f6cc2c4709987f2ef8ca994f495bf38069e7f6c">
         <source>Select the levels of description to be included in the inventory list. If no levels are selected, the inventory list link will not be displayed. You can use the control (Mac &#x2318;) and/or shift keys to multi-select values from the Levels of description menu.</source>
-        <target/>
+        <target>Seleccione os niveis de descrición que se incluirán na lista de inventarios. Se non se seleccionan niveis, a ligazón da lista de inventario non se amosará. Podes usar as teclas de control (Mac &#x2318;) e/ou maiúsculas para seleccionar varios valores no menú Niveis de descrición.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/inventorySuccess.php</note>
       </trans-unit>
       <trans-unit id="c6328f0c08059e2984280e71ef824e40f5761f9e">
         <source>Select the new date type:</source>
-        <target/>
+        <target>Selecciona o novo tipo de data:</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/calculateDatesSuccess.php</note>
       </trans-unit>
       <trans-unit id="43d5b3ac517e810204b4c085b88d03fc3f41f82d">
         <source>Self-reciprocal</source>
-        <target/>
+        <target>Recíproco</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/term/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="d863e693b8096c6873088ffd3df60cc628f92720">
         <source>Self-relation ignored.</source>
-        <target/>
+        <target>Ignorouse a auto-relación</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/editAction.class.php</note>
       </trans-unit>
       <trans-unit id="9bc2575c3930437e80555f78757b783c842e8e66">
         <source>Send</source>
-        <target/>
+        <target>Enviar</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/clipboardSuccess.php</note>
       </trans-unit>
       <trans-unit id="ecf85a87c22d3907972a5810bbb87b82310dda97">
         <source>Send button text</source>
-        <target/>
+        <target>Enviar botón de texto</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/clipboardSuccess.php</note>
       </trans-unit>
       <trans-unit id="c338c191ab1e9319ba354d56467b938e0ba4e119">
         <source>Sending...</source>
-        <target/>
+        <target>Enviando ...</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/clipboardSendAction.class.php</note>
       </trans-unit>
       <trans-unit id="5ef94982e058992188a2c47a46f5efd610fb9e50">
@@ -4181,17 +4181,17 @@
       </trans-unit>
       <trans-unit id="198ecaaed937aae1065e42692cbb4a00938a050d">
         <source>Set if you want to combine the current set of rights with any existing rights, or remove the existing rights and apply these new rights</source>
-        <target/>
+        <target>Configure se desexa combinar o conxunto actual de dereitos con calquera dereito existente ou elimine os dereitos existentes e aplique estes novos dereitos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/manageSuccess.php</note>
       </trans-unit>
       <trans-unit id="9e7f0fff4642398e44450be436025cad2d260328">
         <source>Set the default view template when browsing archival descriptions</source>
-        <target/>
+        <target>Configure o modelo de vista predeterminado cando navegue por descricións de arquivo</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="72e5df6aa2e5bba6fe3df1d5c607ea1f65d7d338">
         <source>Set the default view template when browsing repositories</source>
-        <target/>
+        <target>Configure o modelo de vista predeterminado cando navegue por repositorios</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="307abbae0e929dbc03e352947c69881166ff60e6">
@@ -4211,22 +4211,22 @@
       </trans-unit>
       <trans-unit id="8a45f7d136057785b07fe927d8f9d99fcc10b390">
         <source>Show available drafts notification upon user login</source>
-        <target/>
+        <target>Mostrar a notificación de borradores dispoñibles ao iniciar sesión</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="52a870be7cc257f36e6778e4eb1b610bac4a6182">
         <source>Show browse hierarchy page</source>
-        <target/>
+        <target>Mostrar a páxina de xerarquía de exploración</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/treeviewSuccess.php</note>
       </trans-unit>
       <trans-unit id="d0370998c1078dfecd6c669e9bfd77272f55d691">
         <source>Show dates</source>
-        <target/>
+        <target>Mostrar datas</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/treeviewSuccess.php</note>
       </trans-unit>
       <trans-unit id="f34d14b839c2b0dddd05df5d65fd2e5a36d131b6">
         <source>Show identifier</source>
-        <target/>
+        <target>Mostrar identificador</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/treeviewSuccess.php</note>
       </trans-unit>
       <trans-unit id="2db77301d20d59162ed5c3601f4090bae928b879">
@@ -4236,7 +4236,7 @@
       </trans-unit>
       <trans-unit id="0f725a50bd81d60b648f8b84b193949a9b316f41">
         <source>Show level of description</source>
-        <target/>
+        <target>Mostrar o nivel de descrición</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/treeviewSuccess.php</note>
       </trans-unit>
       <trans-unit id="79df06abdf7ff8f0755c0f270179e0a86e80e6ba">
@@ -4256,12 +4256,12 @@
       </trans-unit>
       <trans-unit id="f5171c931c5c70d4dc3557fd20c356b636c92e04">
         <source>Sidebar</source>
-        <target/>
+        <target>Barra lateral</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/treeviewAction.class.php</note>
       </trans-unit>
       <trans-unit id="82f726ee8d6d55d82e66c253ac3fe8841fb23723">
         <source>Site base URL (used in MODS and EAD exports)</source>
-        <target/>
+        <target>URL da base do sitio (usado nas exportacións de MODS e EAD)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/siteInformationAction.class.php</note>
       </trans-unit>
       <trans-unit id="447a35f8fee9d8e3e7424d40a01aeb1a3932ff71">
@@ -4276,7 +4276,7 @@
       </trans-unit>
       <trans-unit id="46014c119268d008829a7f64391712bac884f8a6">
         <source>Site information saved.</source>
-        <target/>
+        <target>Información do sitio gardada</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/siteInformationAction.class.php</note>
       </trans-unit>
       <trans-unit id="1bf9fa392429c4d539d4808dd4dae99e4c60b0e3">
@@ -4291,12 +4291,12 @@
       </trans-unit>
       <trans-unit id="4d937c69822aa2a6ddc603fc2791effdaef72c15">
         <source>Skip matched records</source>
-        <target/>
+        <target>Saltar os rexistros coincidentes</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/importSelectSuccess.php</note>
       </trans-unit>
       <trans-unit id="513f6616664a74321951cef60a869d014487a51f">
         <source>Skip unmatched records</source>
-        <target/>
+        <target>Saltar rexistros sen igual</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/importSelectSuccess.php</note>
       </trans-unit>
       <trans-unit id="094da9b95fdcee3dafde31b838dc0798f0eaa523">
@@ -4306,12 +4306,12 @@
       </trans-unit>
       <trans-unit id="9f37e4c43e3b0e4971d7f920240f4696e13fa217">
         <source>Slug in use</source>
-        <target/>
+        <target>Slug no uso</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/renameSuccess.php</note>
       </trans-unit>
       <trans-unit id="63908f0596e5c41b4a5c7bb02ffedfea5dabbd40">
         <source>Slug was adjusted to remove special characters or because it has already been used for another description.</source>
-        <target/>
+        <target>Slug axustouse para eliminar caracteres especiais ou porque xa se usou para outra descrición.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/renameAction.class.php</note>
       </trans-unit>
       <trans-unit id="13fd9b8db5acb6ba73f8ef1386b8a231fafeaaa8">
@@ -4346,22 +4346,22 @@
       </trans-unit>
       <trans-unit id="d2de040e3bf0fb5fb4fc03c65749220d6a0ff309">
         <source>Sort (information object)</source>
-        <target/>
+        <target>Ordenar (obxecto de información)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/treeviewSuccess.php</note>
       </trans-unit>
       <trans-unit id="35d6a8ca42ced202ee367fb1302d317b0c0bfef3">
         <source>Sort ascending</source>
-        <target/>
+        <target>>Sort ascending</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/repository/templates/_browseTableView.php</note>
       </trans-unit>
       <trans-unit id="c6d5477804cd2d9adecc2f07c9b01b848a25f3f2">
         <source>Sort browser (anonymous)</source>
-        <target/>
+        <target>Ordenar navegador (anónimo)</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="25d35701391d030f7c29dfdcbdb9a972f9ba7eba">
         <source>Sort browser (users)</source>
-        <target/>
+        <target>Ordenar navegador (usuarios)</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="a2a5bdeca9391be1e0cdff1c19895bae7fadc2c2">
@@ -4371,7 +4371,7 @@
       </trans-unit>
       <trans-unit id="9ac0b366494fab8e8d06076bfe3da99bbf792052">
         <source>Sort descending</source>
-        <target/>
+        <target>Ordenar descendente</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/repository/templates/_browseTableView.php</note>
       </trans-unit>
       <trans-unit id="c951fe1153f7fc68326bcdd774a77c8ccddf8e7f">
@@ -4381,7 +4381,7 @@
       </trans-unit>
       <trans-unit id="475b6ce898d400fc7832fd04672f1a29f546069f">
         <source>Source name</source>
-        <target/>
+        <target>Nome da fonte</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_adminInfo.php</note>
       </trans-unit>
       <trans-unit id="03925a15fc546f9cbf6f41d15853d8c5492a52a9">
@@ -4396,7 +4396,7 @@
       </trans-unit>
       <trans-unit id="f4d79a3ada581696213a87e17750d829a059f297">
         <source>Specialized note(s)</source>
-        <target/>
+        <target>Nota (s) especializada (s)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/notesComponent.class.php</note>
       </trans-unit>
       <trans-unit id="27c1fec3c024ff05b1b6b31d6308e1b9afb9307f">
@@ -4421,7 +4421,7 @@
       </trans-unit>
       <trans-unit id="bb0db7a798eb107339cba850778c273db4bef592">
         <source>Status: %1</source>
-        <target/>
+        <target>Estado: %1</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_findingAid.php</note>
       </trans-unit>
       <trans-unit id="28793aac9aa29b80d5d2ea923a3383cc1e1b6b69">
@@ -4451,7 +4451,7 @@
       </trans-unit>
       <trans-unit id="71d179b8277eb4a2e95b78100e6449e1dd0d286b">
         <source>Strip file extensions from information object names</source>
-        <target/>
+        <target>Retire as extensións de ficheiros dos nomes dos obxectos de información</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/dipUploadSuccess.php</note>
       </trans-unit>
       <trans-unit id="99a0efc6cfd85d8ff2732a6718140f822cb90472">
@@ -4476,12 +4476,12 @@
       </trans-unit>
       <trans-unit id="2dacf65959849884a011f36f76a04eebea94c5ea">
         <source>Submit</source>
-        <target/>
+        <target>Enviar</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/contactinformation/templates/_edit.php</note>
       </trans-unit>
       <trans-unit id="090ec5f560fc50377fcd95e5cda128e91b276e98">
         <source>Tasks</source>
-        <target/>
+        <target>Tarefas</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_calculateDatesLink.php</note>
       </trans-unit>
       <trans-unit id="da33d8906282e9d4e451c9ca29955b8061e181e9">
@@ -4511,12 +4511,12 @@
       </trans-unit>
       <trans-unit id="a06d0089552f980c9def53dc3cd9f2cfd1471f74">
         <source>Text describing the license or agreement by which permission was granted or link to full-text hosted online. This can contain the actual text of the license or agreement or a paraphrase or summary.</source>
-        <target/>
+        <target>Texto que describe a licenza ou acordo polo que se concedeu o permiso ou ligazón a texto completo aloxado en liña. Pode conter o texto real da licenza ou acordo ou unha paráfrase ou resumo </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="b08c1677ae9fd48f17e1b6572608dfede449df0c">
         <source>Text or HTML to display when sending clipboard contents</source>
-        <target/>
+        <target>Texto ou HTML para amosar ao enviar contido do portapapeis</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/clipboardSuccess.php</note>
       </trans-unit>
       <trans-unit id="e796635101e6392ac36200527699af4cad9643cd">
@@ -4526,7 +4526,7 @@
       </trans-unit>
       <trans-unit id="1eb750eeacaac450c1e912b4e5ed5321c2cfae24">
         <source>The OAI-PMH API can be secured, optionally, by requiring API requests authenticate using API keys (granted to specific users).</source>
-        <target/>
+        <target>A API OAI-PMH pódese protexer, opcionalmente, requirindo autenticación de solicitudes API mediante claves API (concedidas a usuarios específicos)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/oaiSuccess.php</note>
       </trans-unit>
       <trans-unit id="ab4100fb6199b064be04facb9a6f34f16449266b">
@@ -4551,7 +4551,7 @@
       </trans-unit>
       <trans-unit id="9ee7eb27b511d633126d3c339d6e21bf6069e339">
         <source>The country or other political body that has enacted the statute.</source>
-        <target/>
+        <target>O país ou outro órgano político que promulgou o estatuto.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="6495ec343ae86e9aafddec69205a7b6feb1ba7d8">
@@ -4566,7 +4566,7 @@
       </trans-unit>
       <trans-unit id="d99ef0df234a20bb502fa4bbf7eac1b481ff2034">
         <source>The date the copyright status applies.</source>
-        <target/>
+        <target>Data na que se aplica o estado do copyright.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/right/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="520ed856091c873b9e1acdbf7256326e08a120b3">
@@ -4581,27 +4581,27 @@
       </trans-unit>
       <trans-unit id="6ea0bc329663e95978fef17039c5131cd07da44e">
         <source>The following file will be deleted from the file system:</source>
-        <target/>
+        <target>O seguinte ficheiro eliminarase do sistema de ficheiros:</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/deleteFindingAidSuccess.php</note>
       </trans-unit>
       <trans-unit id="f19ac75efc1ab54cf37d987d1f0c343148ae36bf">
         <source>The maximum disk space of %1% GB available for uploading digital objects has been reached. Please contact your AtoM system administrator to increase the available disk space.</source>
-        <target/>
+        <target>Alcanzouse o espazo máximo en disco de% 1% GB dispoñible para cargar obxectos dixitais. Póñase en contacto co administrador do sistema AtoM para aumentar o espazo dispoñible no disco.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/addDigitalObjectSuccess.php</note>
       </trans-unit>
       <trans-unit id="ca7f60bc12531ad3f9e59ab97c1431e7fb6cb815">
         <source>The maximum disk space of %1% GB available for uploading digital objects has been reached. Please contact your system administrator to increase the available disk space.</source>
-        <target/>
+        <target>Alcanzouse o espazo máximo en disco de %1% GB dispoñible para cargar obxectos dixitais. Póñase en contacto co administrador do sistema para aumentar o espazo dispoñible no disco.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/multiFileUploadSuccess.php</note>
       </trans-unit>
       <trans-unit id="1868000288b22c58b9cef7ca738317a8b8025970">
         <source>The maximum width for derived reference images.</source>
-        <target/>
+        <target>O ancho máximo para as imaxes de referencia derivadas.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/digitalObjectDerivativesSuccess.php</note>
       </trans-unit>
       <trans-unit id="abb070bd1017157ec14de810edd0afb6d7753ed9">
         <source>The number of days a saved clipboard should be retained before it is eligible for deletion</source>
-        <target/>
+        <target>O número de días que se debe conservar un portapapeis gardado antes de que poida ser eliminado</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/clipboardSuccess.php</note>
       </trans-unit>
       <trans-unit id="3ab07fd72084a41c6e00b34400c064ebb306d856">
@@ -4616,7 +4616,7 @@
       </trans-unit>
       <trans-unit id="15c449cdaaa7971534d5ce4ec9f2e0a1b17b6d4d">
         <source>The pdfinfo tool is required to use this functionality. Please contact your system administrator.</source>
-        <target/>
+        <target>Para utilizar esta funcionalidade é necesaria a ferramenta pdfinfo. Póñase en contacto co administrador do sistema.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/digitalObjectDerivativesSuccess.php</note>
       </trans-unit>
       <trans-unit id="ba4c2c69fd76c873fe920573ad314b3220313a35">
@@ -4636,12 +4636,12 @@
       </trans-unit>
       <trans-unit id="5e8ce4b3e3d2d02f7dc87be0f433fb3d64579821">
         <source>The upload limit of %1% GB for &lt;a href="%2%"&gt;%3%&lt;/a&gt; has been reached</source>
-        <target/>
+        <target>O límite de carga de %1% GB para &lt;ahref="%2%"&gt;%3%&lt;/a&gt; alcanzouse</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/addDigitalObjectSuccess.php</note>
       </trans-unit>
       <trans-unit id="517985e5d6fa7b5f1b4bedd841d96134cc649b65">
         <source>The uploads directory has not been created yet.</source>
-        <target/>
+        <target>O directorio de cargas aínda non se creou </target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/arWidgetFormUploadQuota.class.php</note>
       </trans-unit>
       <trans-unit id="f0cbd4e121ad7e1fad20acb8378d866774ada90d">
@@ -4666,22 +4666,22 @@
       </trans-unit>
       <trans-unit id="095bf75a5a1b0776f6d5602ee482c3cd02ad2661">
         <source>There are %1% items added:</source>
-        <target/>
+        <target>Engadiuse %1% elementos:</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/clipboardClearSuccess.php</note>
       </trans-unit>
       <trans-unit id="de6f1e890b1069703f0aa9cdd0d3ba3a4591e777">
         <source>There are no jobs to report on.</source>
-        <target/>
+        <target>Non hai traballos dos que informar.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/browseSuccess.php</note>
       </trans-unit>
       <trans-unit id="70cd5321f810073574025a4b68cf0ace688b7f17">
         <source>There are no relevant reports for this item</source>
-        <target/>
+        <target>Non hai informes relevantes para este elemento</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/reportsSuccess.php</note>
       </trans-unit>
       <trans-unit id="fb7109a09de526a8d8de04e0a5d68d913bf3df76">
         <source>There is one item added:</source>
-        <target/>
+        <target>Engadiuse un elemento: </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/clipboardClearSuccess.php</note>
       </trans-unit>
       <trans-unit id="810873bad76dd53ec09f81487ede0e3f47d5d7a5">
@@ -4691,7 +4691,7 @@
       </trans-unit>
       <trans-unit id="0191a6141d0f117ad83678a3456c44a9900e248e">
         <source>This feature will not work until a Google Maps API key is specified on the %1%global%2% settings page.</source>
-        <target/>
+        <target>Esta función non funcionará ata que se especifique unha chave API de Google Maps na páxina de configuración %1% global %2%.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/pageElementsSuccess.php</note>
       </trans-unit>
       <trans-unit id="dedbaded6d5a4ed17eefa2e4ee3eee026b7d1d11">
@@ -4716,12 +4716,12 @@
       </trans-unit>
       <trans-unit id="05049eb92964565de3eaa925306da525726199a6">
         <source>This is an auto-generated setting that produces an OAI compliant repository identifier, which includes the OAI repository code value if it is set</source>
-        <target/>
+        <target>Esta é unha configuración xerada automaticamente que produce un identificador de repositorio compatible con OAI, que inclúe o valor do código do repositorio OAI se está definido</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsOaiRepositoryForm.class.php</note>
       </trans-unit>
       <trans-unit id="15040c2127a65f3987da8ec91b6b7350962a9fa7">
         <source>This is an example of the auto-generated, OAI compliant identifier which is created for each item in this particular OAI repository</source>
-        <target/>
+        <target>Este é un exemplo do identificador xerado automaticamente que cumpre OAI que se crea para cada elemento deste repositorio OAI en particular</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsOaiRepositoryForm.class.php</note>
       </trans-unit>
       <trans-unit id="2b37cb2739e8dc25c25668fcfbaa12df488aaf43">
@@ -4731,12 +4731,12 @@
       </trans-unit>
       <trans-unit id="02e4ad7f88566779ac3cae243dcc57c91c088e9f">
         <source>This term is used in %1% records. The term will be deleted from these records.</source>
-        <target/>
+        <target>Este termo úsase en rexistros %1%. O termo eliminarase destes rexistros.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/term/templates/deleteSuccess.php</note>
       </trans-unit>
       <trans-unit id="e0b11377ac38712be06c421d2bf188df60a42562">
         <source>This user has %1% note(s) in the system. These notes will not be deleted, but their association with this user will be removed.</source>
-        <target/>
+        <target>Este usuario ten %1% nota(s) no sistema. Estas notas non se eliminarán, pero eliminarase a súa asociación con este usuario.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/templates/deleteSuccess.php</note>
       </trans-unit>
       <trans-unit id="3a70a8b43589e3fe6afc33db59d796bd3f6db4a9">
@@ -4821,17 +4821,17 @@
       </trans-unit>
       <trans-unit id="d78dca84fb22f51e97d39c20a021d39026e0b47d">
         <source>Treeview</source>
-        <target/>
+        <target>Treeview</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/menuComponent.class.php</note>
       </trans-unit>
       <trans-unit id="d90d5b007cad4352601f0b442ef7c72d2735f248">
         <source>Treeview settings</source>
-        <target/>
+        <target>Treeview settings</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/treeviewSuccess.php</note>
       </trans-unit>
       <trans-unit id="5e384d296d3baaf24af7d0d9f08d9f4f1900eaf8">
         <source>Treeview settings saved.</source>
-        <target/>
+        <target>Treeview settings saved.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/treeviewAction.class.php</note>
       </trans-unit>
       <trans-unit id="3deb7456519697ecf4eefc455516c969a3681bae">
@@ -4851,7 +4851,7 @@
       </trans-unit>
       <trans-unit id="643362fb29023a8944451d93d031c135d317e58c">
         <source>Unique records</source>
-        <target/>
+        <target>Rexistros únicos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/default/actions/browseAction.class.php</note>
       </trans-unit>
       <trans-unit id="bc7819b34ff87570745fbe461e36a16f80e562ce">
@@ -4861,12 +4861,12 @@
       </trans-unit>
       <trans-unit id="684a9593f9c537db8ccbbe941f713b7c0defaad6">
         <source>Unknown value detected.</source>
-        <target/>
+        <target>Unknown value detected.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/inventorySuccess.php</note>
       </trans-unit>
       <trans-unit id="b8bef37b7153b5665e94cf9b212c8708eb06db1f">
         <source>Unlimited</source>
-        <target/>
+        <target>Ilimitado</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/arWidgetFormUploadQuota.class.php</note>
       </trans-unit>
       <trans-unit id="621521f9a8788695ec292cbec54d2792cfdf0a7d">
@@ -4876,42 +4876,42 @@
       </trans-unit>
       <trans-unit id="fb91e24fa52d8d2b32937bf04d843f730319a902">
         <source>Update</source>
-        <target/>
+        <target>Update</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/updatePublicationStatusSuccess.php</note>
       </trans-unit>
       <trans-unit id="2a6b62e341e9619ada4d7b5545cde10e2d84aa07">
         <source>Update an existing date range</source>
-        <target/>
+        <target>Actualice un intervalo de datas existente</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/calculateDatesSuccess.php</note>
       </trans-unit>
       <trans-unit id="688894c16ddcbe7b63e5974119088b45287b0e20">
         <source>Update behaviours</source>
-        <target/>
+        <target>Actualizar comportamentos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/importSelectSuccess.php</note>
       </trans-unit>
       <trans-unit id="6e49e093e26813136b4e944aa89b3abab08f153d">
         <source>Update descendants</source>
-        <target/>
+        <target>Update descendants</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/updatePublicationStatusSuccess.php</note>
       </trans-unit>
       <trans-unit id="714c6a82ec13718f9013b085138a14d3a49d2e48">
         <source>Update filename</source>
-        <target/>
+        <target>Update filename</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/renameSuccess.php</note>
       </trans-unit>
       <trans-unit id="d4353ba596b70124bf97a031b726ad90ca9e263a">
         <source>Update matches ignoring blank fields in CSV</source>
-        <target/>
+        <target>Actualizar coincidencias ignorando campos en branco en CSV</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/importSelectSuccess.php</note>
       </trans-unit>
       <trans-unit id="55aa2de73b4e70802873c0e985d1296adc1dbb7e">
         <source>Update publication status</source>
-        <target/>
+        <target>Actualizar o estado da publicación</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/updatePublicationStatusSuccess.php</note>
       </trans-unit>
       <trans-unit id="eac2c8a422520349216ca1cb76504800f3dd6953">
         <source>Update slug</source>
-        <target/>
+        <target>Actualizar babosa</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/renameSuccess.php</note>
       </trans-unit>
       <trans-unit id="3da9452d9b34826ba242796b9b989489a20e4a38">
@@ -4921,7 +4921,7 @@
       </trans-unit>
       <trans-unit id="ed6e6bf9f06f53a98d6715a23ccea38f57f47934">
         <source>Update title</source>
-        <target/>
+        <target>Actualizar título</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/renameSuccess.php</note>
       </trans-unit>
       <trans-unit id="f2f8570ddd7b1e7b571311bbf9159efb02571e07">
@@ -4931,17 +4931,17 @@
       </trans-unit>
       <trans-unit id="809193e142e7b213b8853749f78aa4d47f200436">
         <source>Updating an existing date range will permanently overwrite the current dates.</source>
-        <target/>
+        <target>A actualización dun intervalo de datas existente sobrescribirá permanentemente as datas actuais.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/calculateDatesSuccess.php</note>
       </trans-unit>
       <trans-unit id="8bdf057f91e76ae328b2a21d35f682daa08a0ec0">
         <source>Upload</source>
-        <target/>
+        <target>Cargar</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_findingAid.php</note>
       </trans-unit>
       <trans-unit id="aa34b979821d48b9ac979a490fa9f1974d55e35a">
         <source>Upload a %1%</source>
-        <target/>
+        <target>Cargar u %1%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/addDigitalObjectSuccess.php</note>
       </trans-unit>
       <trans-unit id="54a34ef9dacbfee28ee07e3e8e49cddf4d903333">
@@ -4951,7 +4951,7 @@
       </trans-unit>
       <trans-unit id="15ec5b7b53bb5062f13ed531ae1cd10d7468cfcd">
         <source>Upload finding aid</source>
-        <target/>
+        <target>Cargar axuda para atopar</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/uploadFindingAidSuccess.php</note>
       </trans-unit>
       <trans-unit id="ce615eb0760939d32599df2e11cdb851b53a1e83">
@@ -4981,32 +4981,32 @@
       </trans-unit>
       <trans-unit id="e0f74e65d72f39a19b8de146125af8eecd897831">
         <source>Uploaded finding aid</source>
-        <target/>
+        <target>Cargou finding aid</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/findingAidLinkComponent.class.php</note>
       </trans-unit>
       <trans-unit id="da6a3de66f8bdcef072f2153417d99ff120e3b8c">
         <source>Uploaded finding aid could not be moved to the downloads directory.</source>
-        <target/>
+        <target>Non se puido mover a axuda de busca subida ao directorio de descargas.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/uploadFindingAidAction.class.php</note>
       </trans-unit>
       <trans-unit id="6e9df9878a863f9dbf774f790a04e528529afe17">
         <source>Uploading finding aid for: %1%</source>
-        <target/>
+        <target>Cargando axuda para atopar: %1%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/uploadFindingAidAction.class.php</note>
       </trans-unit>
       <trans-unit id="070e328ec8aa96ddfae89d2e4ba416e187dfb2a4">
         <source>Uploading...</source>
-        <target>Cargando...</target>
+        <target>Cargando ...</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/multiFileUploadSuccess.php</note>
       </trans-unit>
       <trans-unit id="ff7827bdef5e829d5542b2ad08736f166f3be29e">
         <source>Uploads for &lt;a href="%1%"&gt;%2%&lt;/a&gt; are disabled</source>
-        <target/>
+        <target>Cargas de &lt;ahref="%1%"&gt;%2%&lt;/a&gt; están desactivados</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/addDigitalObjectSuccess.php</note>
       </trans-unit>
       <trans-unit id="092d0ed59fe536042926fc15385011125304c187">
         <source>Use any valid URI path segment and uppercase character in slugs</source>
-        <target/>
+        <target>Use calquera segmento de ruta URI válido e carácter maiúsculo en slugs</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="5065b95ee85a13e6526f2ef80a03f69f8a1bcc3b">
@@ -5016,12 +5016,12 @@
       </trans-unit>
       <trans-unit id="2167c39cc5d3d8aafeb1fa1263b49f6b1e8b97ac">
         <source>Use for: </source>
-        <target/>
+        <target>Usar para: </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/taxonomy/templates/indexSuccess.php</note>
       </trans-unit>
       <trans-unit id="7f2c2029af462f4021d0d20994e9606eee38faf6">
         <source>Use the actor name field to link an authority record to this description. Search for an existing name in the authority records by typing the first few characters of the name. Alternatively, type a new name to create and link to a new authority record.</source>
-        <target/>
+        <target>Use o campo do nome do actor para ligar un rexistro de autoridade a esta descrición. Busque un nome existente nos rexistros de autoridade escribindo os primeiros caracteres do nome. Como alternativa, escriba un novo nome para crear e ligar a un novo rexistro de autoridade</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/eventComponent.class.php</note>
       </trans-unit>
       <trans-unit id="a982c978b55a9d92ebf50fc464c6fed71f638d9a">
@@ -5031,7 +5031,7 @@
       </trans-unit>
       <trans-unit id="6b647f96fc712dc598e4e9dea145df439f07fe84">
         <source>Use this interface to update the description title, slug (permalink), and/or %1% filename.</source>
-        <target/>
+        <target>Utilice esta interface para actualizar o título da descrición, slug (ligazón permanente) e / ou %1% nome de ficheiro.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/renameSuccess.php</note>
       </trans-unit>
       <trans-unit id="9f8a2389a20ca0752aa9e95093515517e90e194c">
@@ -5061,12 +5061,12 @@
       </trans-unit>
       <trans-unit id="772ce2ebcfb1be1bc7ed28190225d03692eb3c68">
         <source>User interface labels</source>
-        <target/>
+        <target>Etiquetas da interface de usuario</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/menuComponent.class.php</note>
       </trans-unit>
       <trans-unit id="52a82ca355e8a5b5074006f62145edb220d33e5f">
         <source>User interface labels saved.</source>
-        <target/>
+        <target>Gardáronse as etiquetas da interface de usuario.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/interfaceLabelAction.class.php</note>
       </trans-unit>
       <trans-unit id="542fc71480dec743e60c20434ec6dd5838fc4b52">
@@ -5091,7 +5091,7 @@
       </trans-unit>
       <trans-unit id="cd4fede4c0d84c6119ae1fffed9b2e169266cd1c">
         <source>View children as a compound %1%?</source>
-        <target/>
+        <target>Ver aos nenos como un composto %1%? </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/digitalobject/templates/editSuccess.php</note>
       </trans-unit>
       <trans-unit id="e901340a842b48f8ffa0364ef3c911f4c1a4c47e">
@@ -5101,7 +5101,7 @@
       </trans-unit>
       <trans-unit id="f3bae0fd036a59a47dfaabba269faa0cd93a285a">
         <source>View modification history</source>
-        <target/>
+        <target>Ver historial de modificacións</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_actions.php</note>
       </trans-unit>
       <trans-unit id="18fcc7d5b0dd71e2fd7486a4e2e21b6adb88e54b">
@@ -5111,7 +5111,7 @@
       </trans-unit>
       <trans-unit id="ac00df7b87af363a90d31727c3b7d2e745c883fd">
         <source>View the full list of descendants.</source>
-        <target/>
+        <target>Ver a lista completa de descendentes.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/deleteSuccess.php</note>
       </trans-unit>
       <trans-unit id="3718bc8d2d696fcb33015ebe60d7dae2a87ef419">
@@ -5126,7 +5126,7 @@
       </trans-unit>
       <trans-unit id="1c2e1d79cc5d89a3fd2cc01a0aabd57a0a294028">
         <source>Visible elements configuration saved.</source>
-        <target/>
+        <target>Gardouse a configuración dos elementos visibles.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/visibleElementsAction.class.php</note>
       </trans-unit>
       <trans-unit id="52212f0c524e310b9205e4da7793fad36f4363c5">
@@ -5146,17 +5146,17 @@
       </trans-unit>
       <trans-unit id="7a129995ed80dee2128ca4c8430a2702cab22186">
         <source>We've redirected you to the first page of results. To avoid using vast amounts of memory, AtoM limits pagination to 10,000 records. Please, narrow down your results.</source>
-        <target/>
+        <target>Redirixímosche á primeira páxina de resultados. Para evitar o uso de grandes cantidades de memoria, AtoM limita a paxinación a 10.000 rexistros. Por favor, restrinxa os resultados.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/default/actions/moveAction.class.php</note>
       </trans-unit>
       <trans-unit id="fdc6ec75108f737217101f9588c9ab55a4860aee">
         <source>We've redirected you to the first page of results. To avoid using vast amounts of memory, AtoM limits pagination to 10,000 records. To view the last records in the current result set, try changing the sort direction.</source>
-        <target/>
+        <target>Redirixímosche á primeira páxina de resultados. Para evitar o uso de grandes cantidades de memoria, AtoM limita a paxinación a 10.000 rexistros. Para ver os últimos rexistros do conxunto de resultados actual, intente cambiar a dirección de ordenación.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/taxonomy/actions/indexAction.class.php</note>
       </trans-unit>
       <trans-unit id="40d418bc31781a74944b309e740c43c749195d10">
         <source>When enabled the following text will appear whenever a user tries to download a %1% master with an associated rights statement where the Basis = copyright and the Restriction = conditional. You can style and customize the text as in a static page.</source>
-        <target/>
+        <target>Cando estea habilitado, o seguinte texto aparecerá sempre que un usuario intente descargar un% 1% master cunha declaración de dereitos asociada onde Basis = copyright e Restriction = condicional. Podes estilizar e personalizar o texto como nunha páxina estática</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/permissionsSuccess.php</note>
       </trans-unit>
       <trans-unit id="2adff028b76aada6fd284b4151748d7d5111c8e3">
@@ -5166,7 +5166,7 @@
       </trans-unit>
       <trans-unit id="e7670de2a94b451d420c1ebcfdf3c41045ee5d9b">
         <source>When set to &amp;quot;yes&amp;quot;, the reference code string will be built using the information object identifier plus the identifiers of all its ancestors</source>
-        <target/>
+        <target>Cando se define como &amp;quot;yes&amp;quot; a cadea de código de referencia construirase empregando o identificador do obxecto de información máis os identificadores de todos os seus antepasados</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="27f5b3961867d8deedb691b8ed7f9ec07878b706">
@@ -5176,17 +5176,17 @@
       </trans-unit>
       <trans-unit id="e811e53559284e4e7b09a20bc7e3c5631686a15d">
         <source>With finding aid</source>
-        <target/>
+        <target>Con atopar axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/browseAction.class.php</note>
       </trans-unit>
       <trans-unit id="5a8c5cf7cdade45fec31edd2767061e315a5669d">
         <source>With generated finding aid</source>
-        <target/>
+        <target>Con axuda xerada para atopar</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/browseAction.class.php</note>
       </trans-unit>
       <trans-unit id="2a4c41e961e58d623603c7f4cbf3502f1c59af63">
         <source>With uploaded finding aid</source>
-        <target/>
+        <target>Con axuda de busca subida</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/browseAction.class.php</note>
       </trans-unit>
       <trans-unit id="75c925982358d7eeccc4ca67007c9c61fbbbb0c3">
@@ -5196,7 +5196,7 @@
       </trans-unit>
       <trans-unit id="a0ec36a6f3a75643017a7cdfd00e70a8cdff171f">
         <source>Without finding aid</source>
-        <target/>
+        <target>Sen atopar axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/browseAction.class.php</note>
       </trans-unit>
       <trans-unit id="c0aa9ef764d832b80428d756a731a94251b0e3a1">
@@ -5206,7 +5206,7 @@
       </trans-unit>
       <trans-unit id="3934b03c6a52e3d0175890929a89091415e27f07">
         <source>XML export</source>
-        <target/>
+        <target>Exportación XML</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/actions/exportAction.class.php</note>
       </trans-unit>
       <trans-unit id="5397e0583f14f6c88de06b1ef28f460a1fb5b0ae">
@@ -5216,7 +5216,7 @@
       </trans-unit>
       <trans-unit id="eed3e4f531667474ddcdc4d60a3cd06255e86513">
         <source>You can check %1% page to determine the current status of the update job.</source>
-        <target/>
+        <target>Podes consultar a páxina %1% para determinar o estado actual do traballo de actualización.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/calculateDatesSuccess.php</note>
       </trans-unit>
       <trans-unit id="917e570a8a4bd0ac7d268c641cecf74082508bb1">
@@ -5226,7 +5226,7 @@
       </trans-unit>
       <trans-unit id="effcd964457987df5627f005cd37b12c967032c1">
         <source>You may only clear jobs belonging to you.</source>
-        <target/>
+        <target>Só pode limpar os traballos que lle pertencen.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/browseSuccess.php</note>
       </trans-unit>
       <trans-unit id="ae5883a623518731e3e0ce34b99c181ffbe9f069">
@@ -5241,7 +5241,7 @@
       </trans-unit>
       <trans-unit id="32a695f00e7eecfa1aefa9c0a9c090d03d1d4383">
         <source>You must enter your username</source>
-        <target/>
+        <target>Debe introducir o seu nome de usuario</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/loginAction.class.php</note>
       </trans-unit>
       <trans-unit id="5b8d7eb4c328e630fac3c1f8df87917cba800edd">
@@ -5251,7 +5251,7 @@
       </trans-unit>
       <trans-unit id="bc604c6d39202a42afa4845cb8b70a7077b49a98">
         <source>Your browser does not have Flash player installed. To import digital objects, please &lt;a href="https://get.adobe.com/flashplayer/"&gt;Download Adobe Flash Player&lt;/a&gt; (requires version 9.0.45 or higher)</source>
-        <target/>
+        <target>O seu navegador non ten instalado o reprodutor Flash. Para importar obxectos dixitais, por favor &lt;a href="https://get.adobe.com/flashplayer/"&gt;Descarga Adobe Flash Player&lt;/a&gt; (require a versión 9.0.45 ou superior)</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/multiFileUploadSuccess.php</note>
       </trans-unit>
       <trans-unit id="94e4bacf21221b860626117bf0b69a4f93ac2d21">
@@ -5261,12 +5261,12 @@
       </trans-unit>
       <trans-unit id="7c6ebbcaa294e78319d052103c0780f99d305c52">
         <source>Your description has been updated. Lower level descriptions are being updated now &#x2013; check the &lt;a href="%1"&gt;job scheduler page&lt;/a&gt; for status and details.</source>
-        <target/>
+        <target>A túa descrición actualizouse. Actualízanse descricións de nivel inferior agora &#x2013; comprobe a páxina de &lt;a href="%1"&gt;planificador de traballos&lt;/a&gt; para o estado e os detalles. </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/updatePublicationStatusAction.class.php</note>
       </trans-unit>
       <trans-unit id="3ce21b73e93a6e6184c5b82162d8d2b7a5d5b4a4">
         <source>Your edits to this description have been saved and the description has reverted to Draft status. Please ask a user with sufficient permissions to publish the description again to make it publicly visible.</source>
-        <target/>
+        <target>Gardáronse as modificacións desta descrición e a descrición volveu ao estado de Borrador. Pídelle a un usuario con permisos suficientes que publique de novo a descrición para facela pública</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/editAction.class.php</note>
       </trans-unit>
       <trans-unit id="5971e540d1db1ad60fe77b3f97b48070aea20c28">
@@ -5286,12 +5286,12 @@
       </trans-unit>
       <trans-unit id="d484ca1af029569ba4320ae1286878ab286bcde1">
         <source>Your term has been updated. Its related descriptions are being updated asynchronously &#x2013; check the &lt;a href="%1"&gt;job scheduler page&lt;/a&gt; for status and details.</source>
-        <target/>
+        <target>O teu termo actualizouse. As súas descricións relacionadas están a actualizarse de xeito asincrónico &#x2013; comprobe a páxina de&lt;a href="%1"&gt; planificador de traballos&lt;/a&gt; para o estado e os detalles.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/term/actions/editAction.class.php</note>
       </trans-unit>
       <trans-unit id="172415f02e562cd029620c3db12fb3cbb83c4208">
         <source>added</source>
-        <target/>
+        <target>engadido</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/clipboardLoadAction.class.php</note>
       </trans-unit>
       <trans-unit id="4b7f6892e0134e4041bca5153ccf325f8954bc08">
@@ -5311,12 +5311,12 @@
       </trans-unit>
       <trans-unit id="8823171ea7d51317dd9255b31048fff78a27ea96">
         <source>all matching places</source>
-        <target/>
+        <target>todos os lugares coincidentes</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/autocompleteSuccess.php</note>
       </trans-unit>
       <trans-unit id="d037bb8907cea5d1c434aa49bc780683f2d74a4e">
         <source>all matching subjects</source>
-        <target/>
+        <target>todos os temas coincidentes</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/autocompleteSuccess.php</note>
       </trans-unit>
       <trans-unit id="cffa50a32cb13a240d705317bcec65dd1f31b6ad">
@@ -5331,7 +5331,7 @@
       </trans-unit>
       <trans-unit id="47d577aed7c41621eb696f60ef92f41db33b9495">
         <source>date modified</source>
-        <target/>
+        <target>date modified</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="731dc4dc120c8926b60a9ee890a1c480f6095346">
@@ -5356,12 +5356,12 @@
       </trans-unit>
       <trans-unit id="b5ddde8aff62af6c9d3ce7696eeacd70c8e416ff">
         <source>job management</source>
-        <target/>
+        <target>Xestionar traballos</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/default/actions/moveAction.class.php</note>
       </trans-unit>
       <trans-unit id="7f3cd5fcb66799ef036d1d8109dff20db80c0447">
         <source>merged with current clipboard</source>
-        <target/>
+        <target>combinouse co portapapeis actual</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/user/actions/clipboardLoadAction.class.php</note>
       </trans-unit>
       <trans-unit id="557f255516719ea16f8f4a0aae1166054e2c9b43">
@@ -5376,12 +5376,12 @@
       </trans-unit>
       <trans-unit id="1627dc1d38a74d13aae0d602bc56d416d0e53133">
         <source>or, create a new date range</source>
-        <target/>
+        <target>ou crea un novo intervalo de datas</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/calculateDatesSuccess.php</note>
       </trans-unit>
       <trans-unit id="e25fbbf54795878e4a7d642626e5cb7f72ba7b6e">
         <source>reference code</source>
-        <target/>
+        <target>reference code</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="e9bb93c4ba8fd5847cdddd146e02b7dd36428def">
@@ -5411,7 +5411,7 @@
       </trans-unit>
       <trans-unit id="49ba520416570e6cc876ecfbb174e1d370ae7626">
         <source>title/name</source>
-        <target/>
+        <target>título/nome</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsGlobalForm.class.php</note>
       </trans-unit>
       <trans-unit id="8af56de68279cb6f5ed022f31af18b9fcdcc2e92">
