@@ -33,7 +33,7 @@ class SettingsOaiAction extends sfAction
   public function execute($request)
   {
     // Redirect to global settings form if the OAI plugin is not enabled
-    if (!in_array('arOaiPlugin', unserialize(sfConfig::get('app_plugins'))))
+    if (!in_array('arOaiPlugin', sfConfig::get('sf_enabled_modules')))
     {
       $this->redirect('settings/global');
     }

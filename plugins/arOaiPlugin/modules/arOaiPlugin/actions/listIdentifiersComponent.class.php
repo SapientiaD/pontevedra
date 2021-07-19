@@ -28,15 +28,14 @@ class arOaiPluginListIdentifiersComponent extends arOaiPluginComponent
 {
   public function execute($request)
   {
+    $request->setRequestFormat('xml');
+    $this->date = gmdate('Y-m-d\TH:i:s\Z');
+
     $this->setUpdateParametersFromRequest($request);
 
-    // Restrict to top-level descriptions for EAD given children get nested
-    if ($request->metadataPrefix == 'oai_ead')
-    {
-      $options['topLevel'] = true;
-    }
+    $this->getUpdates($request->set);
 
-    $this->getUpdates($options);
+    $this->path = $request->getUriPrefix() . $request->getPathInfo();
 
     $this->setRequestAttributes($request);
   }

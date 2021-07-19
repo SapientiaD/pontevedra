@@ -55,7 +55,7 @@ abstract class arOaiPluginComponent extends sfComponent
     }
     else
     {
-      $this->from = strtotime($request->from);
+      $this->from = $request->from;
     }
 
     if (!isset($request->until))
@@ -64,25 +64,7 @@ abstract class arOaiPluginComponent extends sfComponent
     }
     else
     {
-      $this->until = strtotime($request->until);
-    }
-
-    if (!isset($request->set))
-    {
-      $this->set = '';
-    }
-    else
-    {
-      $this->set = $request->set;
-    }
-
-    if (!isset($request->metadataPrefix))
-    {
-      $this->metadataPrefix = 'oai_dc';
-    }
-    else
-    {
-      $this->metadataPrefix = $request->metadataPrefix;
+      $this->until = $request->until;
     }
 
     // If cursor not supplied, define as 0
@@ -96,34 +78,109 @@ abstract class arOaiPluginComponent extends sfComponent
     }
   }
 
-  public function getUpdates($options = array())
+  public function getUpdates($set = '')
   {
-    $presetOptions = array(
-      'from'   => $this->from,
-      'until'  => $this->until,
-      'offset' => $this->cursor,
-      'limit' => QubitSetting::getByName('resumption_token_limit')->__toString());
+    $this->collectionsTable = QubitOai::getCollectionArray();
 
-    // Get set if one has been named
-    if ($this->set != '')
+    // If set is not supplied, define it as ''
+    if ($set == '')
     {
-      $presetOptions['set'] = QubitOai::getMatchingOaiSet($this->set);
+      $collection = '';
+    }
+    else
+    {
+      $collection = QubitOai::getCollectionInfo($set, $this->collectionsTable);
     }
 
-    $options = array_merge($presetOptions, $options);
+    // Get the records according to the limit dates and collection
+    $update = QubitInformationObject::getUpdatedRecords(
+      $this->from,
+      $this->until,
+      $this->cursor,
+      QubitSetting::getByName('resumption_token_limit')->__toString(),
+      $collection
+    );
+    $this->publishedRecords = $update['data'];
+    $this->remaining        = $update['remaining'];
+    $this->recordsCount     = count($this->publishedRecords);
+    $resumptionCursor       = $this->cursor + QubitSetting::getByName('resumption_token_limit')->__toString();
+    $this->resumptionToken  = 'set='.$set.'&from='. $this->from .'&until='. $this->until .'&cursor='. $resumptionCursor;
+  }
+
+  public function getUpdatesAndDeletes($set = '')
+  {
+    $this->collectionsTable = QubitOai::getCollectionArray();
+
+    // If set is not supplied, define it as ''
+    if ($set == '')
+    {
+      $collection = '';
+    }
+    else
+    {
+      $collection = QubitOai::getCollectionInfo($set, $this->collectionsTable);
+    }
+    $totalUpdates = QubitInformationObject::countUpdatedRecords($this->from, $this->until, $collection);
+    $limit = QubitSetting::getByName('resumption_token_limit')->__toString();
 
     // Get the records according to the limit dates and collection
-    $update = QubitInformationObject::getUpdatedRecords($options);
+    $update = QubitInformationObject::getUpdatedRecords(
+      $this->from,
+      $this->until,
+      $this->cursor,
+      $limit,
+      $collection
+    );
 
     $this->publishedRecords = $update['data'];
     $this->remaining        = $update['remaining'];
     $this->recordsCount     = count($this->publishedRecords);
-    $resumptionCursor       = $this->cursor + $options['limit'];
-    $this->resumptionToken  = base64_encode(json_encode(array('from' => $this->from,
-                                                              'until' => $this->until,
-                                                              'cursor' => $resumptionCursor,
-                                                              'metadataPrefix' => $this->metadataPrefix,
-                                                              'set' => $this->set)));
+
+    $this->deletedRecords = array();
+    $offsetDeletes = 0;
+    $limitDeletes  = 0;
+
+    if (($this->cursor == 0) && ($this->remaining >= 0))
+    {
+      $resumptionCursor       = $this->cursor + $limit;
+      $this->resumptionToken  = 'set='.$set.'&from='. $this->from .'&until='. $this->until .'&cursor='. $resumptionCursor;
+
+      return;
+    }
+    else if (($this->cursor == 0) && ($this->remaining < 0))
+    {
+      // No se ha llegado al limite de registros a mostrar, los remaining negativos son los que quedan para mostrar de borrados
+      $offsetDeletes = 0;
+      $limitDeletes = $limit + $this->remaining;
+    }
+    else if (($this->cursor > 0) && ($this->remaining >= 0))
+    {
+      // aún faltan updates por mostrar o se ha alcanzado el limite para este resumptionToken
+      $resumptionCursor       = $this->cursor + $limit;
+      $this->resumptionToken  = 'set='.$set.'&from='. $this->from .'&until='. $this->until .'&cursor='. $resumptionCursor;
+
+      return;
+    }
+    else if (($this->cursor > 0) && ($this->remaining < 0))
+    {
+      // Ya se han mostrado todos los updates, estamos en rango de deletes, y dentro del limite para esta página
+      $offsetDeletes = $this->cursor - $totalUpdates;
+      $limitDeletes  = (-1 * $this->remaining) > $limit ? $limit : $limit + $this->remaining;
+    }
+
+    $delete = QubitOaiDeleted::getDeletedRecords(
+      $this->from,
+      $this->until,
+      $offsetDeletes,
+      QubitSetting::getByName('resumption_token_limit')->__toString()
+    );
+
+    $this->deletedRecords   = $delete['data'];
+    $this->remainingDeletes = $delete['remaining'];
+    $this->deletesCount     = count($this->deletedRecords);
+
+    $resumptionCursor       = $this->cursor + $limit;
+    $this->resumptionToken  = 'set='.$set.'&from='. $this->from .'&until='. $this->until .'&cursor='. $resumptionCursor;
   }
 
   public function setRequestAttributes($request)
@@ -131,32 +188,10 @@ abstract class arOaiPluginComponent extends sfComponent
     $this->attributes = $request->getGetParameters();
     $this->attributesKeys = array_keys($this->attributes);
     $this->requestAttributes = '';
+
     foreach ($this->attributesKeys as $key)
     {
       $this->requestAttributes .= ' '.$key.'="'.$this->attributes[$key].'"';
     }
-  }
-
-  public static function parseXmlFormatFromMetadataPrefix($metadataPrefix)
-  {
-    return str_replace('oai_', '', $metadataPrefix);
-  }
-
-  public static function cachedMetadataExists($resource, $metadataPrefix)
-  {
-    $format = self::parseXmlFormatFromMetadataPrefix($metadataPrefix);
-    return file_exists(QubitInformationObjectXmlCache::resourceExportFilePath($resource, $format, true));
-  }
-
-  public static function checkDisplayCachedMetadata($resource, $metadataPrefix)
-  {
-    $xmlCachingEnabled = sfConfig::get('app_cache_xml_on_save', false);
-    return $xmlCachingEnabled && self::cachedMetadataExists($resource, $metadataPrefix);
-  }
-
-  public static function includeCachedMetadata($resource, $metadataPrefix)
-  {
-    $format = self::parseXmlFormatFromMetadataPrefix($metadataPrefix);
-    include(QubitInformationObjectXmlCache::resourceExportFilePath($resource, $format, true));
   }
 }

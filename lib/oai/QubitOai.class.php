@@ -24,14 +24,44 @@
  * @subpackage lib
  * @author     Mathieu Fortin Library and Archives Canada <mathieu.fortin@lac-bac.gc.ca>
  * @author     Peter Van Garderen <peter@artefactual.com>
- * @author     Damian Bauder <drbauder@ucalgary.ca>
  */
 
 class QubitOai
 {
-  // Any custom OAI set implementations that are available (in addition to the
-  // standard collection sets)
-  private static $additionalOaiSets = array();
+  /**
+   * Mail error report
+   *
+   * @param string $msg an error message
+   * @return bool true for message sent properly
+   */
+
+  public static function mailErrors($msg)
+  {
+    $to      = QubitOai::getAdminEmail();
+    $from    = $to;
+    $subject = 'Qubit OAI-PMH Harvest';
+    $message = $msg;
+    $headers = "From: {QubitOai::getAdminEmail()}\r\nX-Mailer: PHP/".phpversion();
+    $params = sprintf('-oi -f %s', $from);
+
+    return mail($to, $subject, $message, $headers, $params);
+  }
+
+  /**
+   * Admin email finder
+   *
+   * @return string the administrator email
+   */
+  public static function getAdminEmail()
+  {
+    $criteria = new Criteria;
+    $criteria->addJoin(QubitUser::ID, QubitAclUserGroup::USER_ID);
+    $criteria->add(QubitAclUserGroup::GROUP_ID, QubitAclGroup::ADMINISTRATOR_ID);
+    $user = QubitUser::getOne($criteria);
+    $criteria->addAscendingOrderByColumn(QubitUser::ID);
+
+    return trim($user->getEmail());
+  }
 
   /**
    * Check that all supplied keys are valid for the provided request
@@ -40,6 +70,7 @@ class QubitOai
    * @param array $requestValidKeys valid keys
    * @return bool are the attributes valid or not
    */
+
   public static function checkBadArgument($keys, $requestValidKeys, $mandatoryKeys)
   {
     // Check that only valid keys are present
@@ -50,7 +81,6 @@ class QubitOai
         return false;
       }
     }
-
     // Check that all mandatory keys are present
     foreach ($mandatoryKeys as $mandatoryKey)
     {
@@ -61,25 +91,6 @@ class QubitOai
     }
 
     return true;
-  }
-
-  /**
-   * Check that metadata format is valid
-   *
-   * @param string    metadata format
-   * @return bool  is the metadata format valid or not
-   */
-  public static function checkValidMetadataFormat($metadataFormat)
-  {
-    foreach (self::getMetadataFormats() as $formatData)
-    {
-      if ($formatData['prefix'] === $metadataFormat)
-      {
-        return true;
-      }
-    }
-
-    return false;
   }
 
   /**
@@ -117,7 +128,6 @@ class QubitOai
     {
       return false;
     }
-
     // If time is part of the date then validate
     if ($T_pos = strpos($parts[2], 'T'))
     {
@@ -154,19 +164,21 @@ class QubitOai
 
     return false;
   }
-  
-  protected static function parseUrlHost($URL)
+
+  /**
+   * Extracts the base URL form the _SERVER global
+   *
+   * @return string base URL
+   */
+  public static function getBaseUrl()
   {
-    $parsedURL = parse_url($URL);
-    
-    // If the scheme is missing from a URL, parse_url() mistakenly interprets the host as the path.
-    // Prepend a dummy scheme and re-parse, if this is the case.
-    if (!isset($parsedURL['scheme']))
+    $baseURL = 'http://'.$_SERVER['SERVER_NAME'];
+    if ($_SERVER['SERVER_PORT'] != '80')
     {
-      $parsedURL = parse_url('http://'.$URL);
+      $baseURL .= ':'.$_SERVER['SERVER_PORT'];
     }
-    
-    return $parsedURL['host'];
+
+    return $baseURL.$_SERVER['SCRIPT_NAME'];
   }
 
   /**
@@ -179,10 +191,10 @@ class QubitOai
   {
     if ($date == '')
     {
-      return gmdate('Y-m-d\TH:i:s\Z');
+      return date('Y-m-d\TH:i:s\Z');
     }
 
-    return gmdate('Y-m-d\TH:i:s\Z', strtotime($date));
+    return date('Y-m-d\TH:i:s\Z', strtotime($date));
   }
 
   /**
@@ -192,120 +204,94 @@ class QubitOai
    */
   public static function getMetadataFormats()
   {
-    $metadataFormats = array(
-      array('prefix' => 'oai_dc', 'namespace' => 'http://www.openarchives.org/OAI/2.0/oai_dc/', 'schema' => 'http://www.openarchives.org/OAI/2.0/oai_dc.xsd'),
-      array('prefix' => 'oai_ead', 'namespace' => 'urn:isbn:1-931666-22-9', 'schema' => 'http://www.loc.gov/ead/ead.xsd')
-    );
+    $metadataFormats = array(array('prefix'=>'oai_dc', 'namespace'=>'http://www.openarchives.org/OAI/2.0/oai_dc/', 'schema'=>'http://www.openarchives.org/OAI/2.0/oai_dc.xsd'));
 
     return $metadataFormats;
   }
 
   /**
-   * Load array of OAI sets
+   * Load array of collections
    *
-   * @return array of available OAI sets
+   * @return array associative array of collection information
    */
-  public static function getOaiSets($options = array())
+  public static function getCollectionArray()
   {
-    $result = QubitInformationObject::getCollections($options);
-    $collections = $result['data'];
-    $collectionCount = $result['count'];
-    $remaining = $result['remaining'];
-
-    $oaiSets = array();
+    $collections = QubitInformationObject::getCollections();
+    $collectionTable = array();
 
     foreach ($collections as $collection)
     {
-      $oaiSets[] = new QubitOaiCollectionSet($collection);
+      $collectionTable[] = array(
+        'setSpec'=>$collection->getOaiIdentifier(),
+        'lft' => $collection->getLft(),
+        'rgt' => $collection->getRgt(),
+        'repositoryId' => $collection->getRepositoryId());
     }
 
-    $useAdditionalOaiSets = QubitSetting::getByName('oai_additional_sets_enabled');
+    return $collectionTable;
+  }
 
-    // If all collections have been returned and additional sets are enabled, add them
-    if (!$remaining && $useAdditionalOaiSets && $useAdditionalOaiSets->value)
+  /**
+   * Returns collection identifier for the element with $left element
+   *
+   * @param int $left left side of information object
+   * @return string oai identifier of the element's collection
+   */
+  public static function getSetSpec($left, $collectionTable)
+  {
+    foreach ($collectionTable as $collection)
     {
-      $additionalSetsToSkip = $options['offset'] - $collectionCount; // Skip additional sets within offset
-
-      foreach (QubitOai::$additionalOaiSets as $index => $oaiSet)
+      if ($collection['lft'] <= $left AND $collection['rgt'] > $left)
       {
-        // If paging isn't active or the current "page" isn't full (and this set shouldn't be skipped), add set
-        if (!$options['limit'] || (count($oaiSets) < $options['limit'] && $index >= $additionalSetsToSkip))
-        {
-          $oaiSets[] = $oaiSet;
-        }
-        else if (count($oaiSets) >= $options['limit'])
-        {
-          // The "page" is full so add this set to the remaining count
-          $remaining++;
-        }
+        return $collection['setSpec'];
       }
     }
 
-    return array(
-      'data' => $oaiSets,
-      'remaining' => $remaining
-    );
+    return 'None';
   }
 
   /**
-   * Return array of additional OAI sets
+   * Returns collection info for the element with $setSpec
    *
-   * @return array of additional OAI sets
+   * @param int $setSpec left side of information object
+   * @return string oai identifier of the element's collection
    */
-  public static function getAdditionalOaiSets()
+  public static function getCollectionInfo($setSpec, $collectionsTable)
   {
-    return QubitOai::$additionalOaiSets;
-  }
-
-  /**
-   * Add a new OAI set to the available list
-   */
-  public static function addOaiSet($oaiSet)
-  {
-    QubitOai::$additionalOaiSets[] = $oaiSet;
-  }
-
-  /**
-   * Returns the OAI set matching $setSpec
-   *
-   * @param string $setSpec, the setSpec of an OAI set
-   * @return QubitOaiSet/boolean the OAI set matched (or false if none matched)
-   */
-  public static function getMatchingOaiSet($setSpec)
-  {
-    // Check additional sets, if enabled
-    if (sfConfig::get('app_oai_oai_additional_sets_enabled__source', false))
+    foreach ($collectionsTable as $collection)
     {
-      foreach (QubitOai::$additionalOaiSets as $oaiSet)
+      if ($collection['setSpec'] == $setSpec)
       {
-        if ($oaiSet->setSpec() == $setSpec)
-        {
-          return $oaiSet;
-        }
+        return $collection;
       }
-    }
-
-    // Return information object with local identifier
-    if (null !== $result = QubitInformationObject::getRecordByOaiID(QubitOai::getOaiIdNumber($setSpec)))
-    {
-      return new QubitOaiCollectionSet($result);
     }
 
     return false;
   }
-  
-  public static function getOaiNamespaceIdentifier()
+
+  /**
+   * Gets limits of the collection
+   *
+   * @param string $setSpec the collection id
+   * @return array associative array of collection with setSpec
+   */
+  public static function getCollectionLimits($setSpec)
   {
-    $siteBaseUrl = QubitSetting::getByName('siteBaseUrl')->getValue(array('cultureFallback' => true));
-    $oaiNamespaceIdentifier = QubitOai::parseUrlHost($siteBaseUrl);
-    
-    return $oaiNamespaceIdentifier; 
+    $collectionTable = Qubitoai::getCollectionArray();
+    foreach ($collectionTable as $collection)
+    {
+      if ($collection['setSpec'] == $setSpec)
+      {
+        return $collection;
+      }
+    }
+
+    return false;
   }
 
   public static function getRepositoryIdentifier()
   {
-    $repositoryIdentifier = QubitOai::getOaiNamespaceIdentifier();
-    
+    $repositoryIdentifier = sfContext::getInstance()->request->getHost();
     if ($repositoryCode = sfConfig::get('app_oai_oai_repository_code'))
     {
       $repositoryIdentifier .= ':'.$repositoryCode;
@@ -316,7 +302,12 @@ class QubitOai
 
   public static function getOaiSampleIdentifier()
   {
-    $sampleIdentifier = 'oai:'.QubitOai::getRepositoryIdentifier().'_100002';
+    $sampleIdentifier = sfContext::getInstance()->request->getHost().':';
+    if ($repositoryCode = sfConfig::get('app_oai_oai_repository_code'))
+    {
+      $sampleIdentifier .= $repositoryCode;
+    }
+    $sampleIdentifier .= '_100002';
 
     return $sampleIdentifier;
   }
@@ -331,7 +322,7 @@ class QubitOai
   {
     preg_match('/^.*_([0-9]+)$/', $identifier, $result);
 
-    return (count($result)) ? $result[1] : false;
+    return $result[1];
   }
 
   /**
@@ -344,9 +335,7 @@ class QubitOai
   {
     $dom = new DOMDocument;
     $dom->loadXML($xml);
-
     return true;
-
     if ($dom->schemaValidate($xml))
     {
       return true;
@@ -396,6 +385,8 @@ class QubitOai
     libxml_use_internal_errors(true);
 
     // FIXME: trap possible load validation errors (just suppress for now)
+    // $err_level = error_reporting(0);
+
     $doc = new DOMDocument('1.0', 'UTF-8');
 
     // Enforce all XML parsing rules and validation
@@ -420,6 +411,8 @@ class QubitOai
       return $doc;
     }
 
+    // Error_reporting($err_level);
+
     // Look through the entire document for namespaces
     $re = '/xmlns:([^=]+)="([^"]+)"/';
     preg_match_all($re, $XMLString, $mat, PREG_SET_ORDER);
@@ -435,7 +428,6 @@ class QubitOai
       {
         $pre = 'noname';
       }
-
       $doc->xpath->registerNamespace($pre, $uri);
     }
 

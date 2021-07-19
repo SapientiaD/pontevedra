@@ -28,25 +28,30 @@ class arOaiPluginIdentifyComponent extends arOaiPluginComponent
 {
   public function execute($request)
   {
+    $request->setRequestFormat('xml');
+    $this->date = gmdate('Y-m-d\TH:i:s\Z');
     $this->title = sfconfig::get('app_siteTitle');
     $this->description = sfconfig::get('app_siteDescription');
     $this->protocolVersion = '2.0';
 
     list ($this->earliestDatestamp) = Propel::getConnection()->query('SELECT MIN('.QubitObject::UPDATED_AT.') FROM '.QubitObject::TABLE_NAME)->fetch();
-    $this->earliestDatestamp = date_format(date_create($this->earliestDatestamp), 'Y-m-d\TH:i:s\Z');
 
-    $this->baseUrl = QubitSetting::getByName('siteBaseUrl')->getValue(array('sourceCulture' => true));
     $this->granularity = 'YYYY-MM-DDThh:mm:ssZ';
     $this->deletedRecord = 'no';
     $this->compression = 'gzip';
+    $this->path = url_for('oai/oaiAction');
 
     $this->setRequestAttributes($request);
 
-    $this->adminEmails = array();
-    if ((null !== $adminEmailsSetting = QubitSetting::getByName('oai_admin_emails'))
-        && $adminEmailsValue = $adminEmailsSetting->getValue(array('sourceCulture' => true)))
+    $criteria = new Criteria;
+    $criteria->add(QubitAclUserGroup::GROUP_ID, QubitAclGroup::ADMINISTRATOR_ID);
+    $criteria->addJoin(QubitAclUserGroup::USER_ID, QubitUser::ID);
+    $users = QubitUser::get($criteria);
+    $this->adminEmail = array();
+
+    foreach ($users as $user)
     {
-      $this->adminEmails = explode(',', $adminEmailsValue);
+      $this->adminEmail[] = $user->getEmail()."\n";
     }
   }
 }
