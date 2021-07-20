@@ -268,6 +268,7 @@
     </section>
 
     <?php echo get_partial('default/pager', array('pager' => $pager)) ?>
+    <?php $params = $sf_data->getRaw('sf_request')->getGetParameters() ?>
 
       <section id="action-icons">
         <ul>
