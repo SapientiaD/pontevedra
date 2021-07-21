@@ -1,0 +1,57 @@
+/*
+Styles related DIRECTLY with jQuery-simple-pagination
+*/
+#result-container {
+       text-align:center;
+}
+#result-container tr.even{
+    background-color:#ccc;
+}
+#result-container tr.odd{
+    background-color:#ddd;
+}
+
+#result-container td{
+    font-size: 12px;
+    text-align: left;
+}
+
+#result-container table{
+        width: 100%;
+        border-collapse:separate;
+}
+.my-navigation {
+    text-align: center;
+    background-color: gainsboro;
+}
+
+.simple-pagination-page-numbers a
+{
+	width: 2rem;
+	text-align: center;
+        padding-left: 5px;
+}
+a
+{
+	color: #216ed9;
+	text-decoration: none;
+}
+a h1
+{
+	padding: 2rem;
+	color: #216ed9;
+	text-align: center;
+}
+a:hover
+{
+	text-decoration: underline;
+}
+a[class^="simple-pagination-navigation-"] + a[class^="simple-pagination-navigation-"]
+{
+	margin-right: 0;
+}
+a[class*="simple-pagination-navigation-disabled"]
+{
+	color: black;
+	cursor: default;
+}

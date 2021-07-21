@@ -122,7 +122,7 @@ class YazMarc
 
     $results['query'] = $query;
 
-    $yazconn = yaz_connect("192.168.0.70:9999/authorities");
+    $yazconn = yaz_connect(sfConfig::get('sf_yaz_connect')); //"192.168.0.70:9999/authorities");
     yaz_syntax($yazconn, 'usmarc');
     yaz_range($yazconn, $offset, $length);
     yaz_search($yazconn, 'rpn', $query);

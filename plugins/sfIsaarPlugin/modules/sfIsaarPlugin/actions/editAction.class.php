@@ -100,6 +100,25 @@ class sfIsaarPluginEditAction extends ActorEditAction
 
         break;
 
+      case 'otherName':
+        $criteria = new Criteria;
+        $criteria = $this->resource->addOtherNamesCriteria($criteria);
+        $criteria->add(QubitOtherName::TYPE_ID, QubitTerm::OTHER_FORM_OF_NAME_ID);
+
+        $result = QubitOtherName::get($criteria);
+
+        if (1 == count($result))
+        {
+          $this->form->setWidget('otherNameId', new sfWidgetFormInputHidden(array('default' => $result[0]->id)));
+          $this->form->setWidget('otherName', new sfWidgetFormInput(array('default' => $result[0]->name), array('readonly' => 'readonly')));
+        }
+        else
+        {
+          $this->form->setWidget('otherName', new sfWidgetFormInput(array(), array('readonly' => 'readonly')));
+        }
+
+        break;
+
       default:
 
         return parent::addField($name);
@@ -112,6 +131,28 @@ class sfIsaarPluginEditAction extends ActorEditAction
     {
       case 'maintenanceNotes':
         $this->isaar->maintenanceNotes = $this->form->getValue('maintenanceNotes');
+
+        break;
+
+      case 'otherName':
+        $otherNameId    = $this->request->getPostParameter('otherNameId');
+        $otherNameValue = $this->request->getPostParameter('otherName');
+        if (!empty($otherNameValue))
+        {
+          if (!is_null($otherNameId))
+          {
+
+            $otherName       = QubitOtherName::getById($otherNameId);
+            $otherName->name = $otherNameValue;
+          }
+          else
+          {
+            $otherName         = new QubitOtherName;
+            $otherName->name   = $otherNameValue;
+            $otherName->typeId = QubitTerm::OTHER_FORM_OF_NAME_ID;
+          }
+          $this->resource->otherNames[] = $otherName;
+        }
 
         break;
 
