@@ -50,11 +50,11 @@
       </trans-unit>
       <trans-unit id="12">
         <source>Access to this record is restricted because it contains personal or confidential information. Please contact the Reference Archivist for more information on accessing this record.</source>
-        <target/>
+        <target>O acceso a este rexistro está restrinxido porque contén información persoal ou confidencial. Póñase en contacto co arquiveiro de referencia para obter máis información sobre como acceder a este rexistro.</target>
       </trans-unit>
       <trans-unit id="13">
         <source>This record has not yet been reviewed for personal or confidential information. Please contact the Reference Archivist to request access and initiate an access review.</source>
-        <target/>
+        <target>Este rexistro aínda non se revisou para obter información persoal ou confidencial. Póñase en contacto co arquiveiro de referencia para solicitar acceso e iniciar unha revisión de acceso.</target>
       </trans-unit>
     </body>
   </file>

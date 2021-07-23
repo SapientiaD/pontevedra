@@ -62,7 +62,7 @@
       </trans-unit>
       <trans-unit id="15">
         <source>"Record a general category into which the relationship being described falls." (ISDF 5.3.2) Select a category from the drop-down menu: hierarchical, temporal or associative.</source>
-        <target/>
+        <target>"Grava unha categoría xeral na que caia a relación que se describe."(ISDF 5.3.2) Seleccione unha categoría no menú despregable: xerárquica, temporal ou asociativa.</target>
       </trans-unit>
       <trans-unit id="16">
         <source>"Record a precise description of the nature of the relationship between the function being described and the related function." (ISDF 5.3.3) Note that the text entered in this field will also appear in the related function.</source>
@@ -262,11 +262,11 @@
       </trans-unit>
       <trans-unit id="67">
         <source>"Record a unique description identifier in accordance with local and/or national conventions. If the description is to be used internationally, record the code of the country in which the description was created in accordance with the latest version of ISO 3166 Codes for the representation of names of countries. Where the creator of the description is an international organisation, give the organisational identifier in place of the country code." (ISDF 5.4.1)</source>
-        <target/>
+        <target>"Grave un identificador de descrición único de acordo coas convencións locais e/ou nacionais. Se a descrición se utilizará internacionalmente, rexistre o código do país no que se creou a descrición de acordo coa última versión dos códigos ISO 3166 para a representación. dos nomes dos países. Se o creador da descrición é unha organización internacional, indique o identificador da organización no lugar do código do país." (ISDF 5.4.1)</target>
       </trans-unit>
       <trans-unit id="68">
         <source>"Record the full authorised form of name(s) of agency(ies) responsible for creating, modifying or disseminating the description or, alternatively, record a recognized code for the agency." (ISDF 5.4.2)</source>
-        <target/>
+        <target>"Rexistrar o formulario autorizado completo de nome(s) de axencia(s) responsable(s) de crear, modificar ou difundir a descrición ou, alternativamente, rexistrar un código recoñecido para a axencia." (ISDF 5.4.2)</target>
       </trans-unit>
       <trans-unit id="69">
         <source>"Purpose: To identify the national or international conventions or rules applied in creating the archival description. Rule: Record the names and where useful the editions or publication dates of the conventions or rules applied." (ISDF 5.4.3)</source>

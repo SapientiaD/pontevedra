@@ -86,7 +86,7 @@
       </trans-unit>
       <trans-unit id="25">
         <source>A term that specifies the characteristics and general type of content of the resource. Assign as many types as are applicable. The Type of resource options are limited to the values in the MODS typeOfResource top-level element.</source>
-        <target/>
+        <target>Un termo que especifica as características e o tipo xeral de contido do recurso. Asigne cantos tipos sexan aplicables. As opcións de Tipo de recurso están limitadas aos valores do elemento de nivel superior MODS typeOfResource.</target>
       </trans-unit>
       <trans-unit id="26">
         <source>Add new child levels (if describing a collection)</source>
@@ -102,7 +102,7 @@
       </trans-unit>
       <trans-unit id="29">
         <source>A term or phrase representing the primary topic(s) on which a work is focused. Search for an existing term in the Subjects taxonomy by typing the first few characters of the term name. Alternatively, type a new name to create and link to a new subject term.</source>
-        <target/>
+        <target>Un termo ou frase que representa o(s) tema(s) principal(s) no que se centra un traballo. Busque un termo existente na taxonomía Subjects escribindo os primeiros caracteres do nome do termo. Como alternativa, escriba un nome novo para crear e ligar a un novo termo de tema.</target>
       </trans-unit>
       <trans-unit id="30">
         <source>Information about restrictions imposed on access to a resource. See MODS accessCondition top-level element for more information on how to use this field.</source>
@@ -126,7 +126,7 @@
       </trans-unit>
       <trans-unit id="39">
         <source>Search for an existing term in the Places taxonomy by typing the first few characters of the term name. Alternatively, type a new term to create and link to a new place term.</source>
-        <target/>
+        <target>Busque un termo existente na taxonomía de Places escribindo os primeiros caracteres do nome do termo. Como alternativa, escriba un novo termo para crear un enlace a un novo.</target>
       </trans-unit>
       <trans-unit id="40">
         <source>Names</source>
@@ -134,7 +134,7 @@
       </trans-unit>
       <trans-unit id="41">
         <source>"Choose provenance, author and other non-subject access points from the archival description, as appropriate. All access points must be apparent from the archival description to which they relate." (RAD 21.0B) The values in this field are drawn from the Authorized form of name field in authority records. Search for an existing name by typing the first few characters of the name. Alternatively, type a new name to create and link to a new authority record.</source>
-        <target/>
+        <target>"Escolla procedencia, autor e outros puntos de acceso non suxeitos da descrición de arquivo, segundo corresponda. Todos os puntos de acceso deben ser evidentes da descrición de arquivo á que se relacionan." (RAD 21.0B) Os valores deste campo están extraídos do campo Forma de nome autorizado nos rexistros de autoridade. Busque un nome existente escribindo os primeiros caracteres do nome. Como alternativa, escriba un nome novo para crear e ligar a un novo rexistro de autoridade.</target>
       </trans-unit>
       <trans-unit id="42">
         <source>An abstract, table of contents or description of the resource's scope and contents.</source>

@@ -6,7 +6,7 @@
     <body>
       <trans-unit id="1">
         <source>Pagination limit reached. To avoid using vast amounts of memory, AtoM limits pagination to 10,000 records. Please, narrow down your results.</source>
-        <target/>
+        <target>Alcanzouse o límite de paxinación. Para evitar o uso de grandes cantidades de memoria, AtoM limita a paxinación a 10.000 rexistros. Por favor, restrinxa os resultados.</target>
       </trans-unit>
     </body>
   </file>

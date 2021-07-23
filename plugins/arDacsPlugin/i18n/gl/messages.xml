@@ -102,7 +102,7 @@
       </trans-unit>
       <trans-unit id="30">
         <source>Conditions of access and use elements</source>
-        <target/>
+        <target>Condicións de acceso e elementos de uso</target>
       </trans-unit>
       <trans-unit id="31">
         <source>Conditions governing access</source>
@@ -126,11 +126,11 @@
       </trans-unit>
       <trans-unit id="36">
         <source>Scripts of the material</source>
-        <target/>
+        <target>Escritura do material</target>
       </trans-unit>
       <trans-unit id="37">
         <source>Language and script notes</source>
-        <target/>
+        <target>Notas de escritura e linguaxe</target>
       </trans-unit>
       <trans-unit id="38">
         <source>Acquisition and appraisal elements</source>
@@ -166,7 +166,7 @@
       </trans-unit>
       <trans-unit id="46">
         <source>Notes element</source>
-        <target/>
+        <target>Elemento de notas</target>
       </trans-unit>
       <trans-unit id="47">
         <source>Description control element</source>
@@ -174,7 +174,7 @@
       </trans-unit>
       <trans-unit id="48">
         <source>Sources used</source>
-        <target/>
+        <target>Fontes empregadas</target>
       </trans-unit>
       <trans-unit id="49">
         <source>Rules or conventions</source>
@@ -218,11 +218,11 @@
       </trans-unit>
       <trans-unit id="59">
         <source>Edit context and structure elements</source>
-        <target/>
+        <target>Editar elementos de contexto e estrutura</target>
       </trans-unit>
       <trans-unit id="60">
         <source>Edit conditions of access and use elements</source>
-        <target/>
+        <target>Editar as condicións de acceso e uso de elementos</target>
       </trans-unit>
       <trans-unit id="61">
         <source>Conditions governing reproduction</source>
@@ -278,107 +278,107 @@
       </trans-unit>
       <trans-unit id="76">
         <source>Specialized notes</source>
-        <target/>
+        <target>Notas especializadas</target>
       </trans-unit>
       <trans-unit id="77">
         <source>At the highest level of a multilevel description or in a single level description, provide a unique identifier for the materials being described in accordance with the institution’s administrative control system. Optionally, devise unique identifiers at lower levels of a multilevel description. (DACS 2.1.3) The country and repository code will be automatically added from the linked repository record to form a full reference code.</source>
-        <target/>
+        <target>No nivel máis alto dunha descrición multinivel ou nunha descrición dun só nivel, proporcione un identificador único para os materiais que se describen de acordo co sistema de control administrativo da institución. Opcionalmente, deseña identificadores únicos en niveis inferiores dunha descrición multinivel. (DACS 2.1.3) O país e o código do repositorio engadiranse automaticamente desde o rexistro do repositorio ligado para formar un código de referencia completo.</target>
       </trans-unit>
       <trans-unit id="78">
         <source>Explicitly state the name of the repository, including any parent bodies (DACS 2.2.2). Search for an existing name in the archival institution records by typing the first few characters of the name. Alternatively, type a new name to create and link to a new archival institution record.</source>
-        <target/>
+        <target>Indique de xeito explícito o nome do repositorio, incluídos os corpos pais (DACS 2.2.2). Busque un nome existente nos rexistros da institución de arquivo escribindo os primeiros caracteres do nome. Como alternativa, escriba un nome novo para crear e ligar a un novo rexistro de institucións de arquivo.</target>
       </trans-unit>
       <trans-unit id="79">
         <source>Select a level of description from the drop-down menu. Follow any relevant local or institutional guidelines in selecting the proper level of description. See DACS (2013) Chapter 1 for further guidance.</source>
-        <target/>
+        <target>Seleccione un nivel de descrición no menú despregable. Siga as directrices locais ou institucionais relevantes para seleccionar o nivel de descrición adecuado. Vexa o capítulo 1 de DACS (2013) para obter máis orientacións.</target>
       </trans-unit>
       <trans-unit id="80">
         <source>In the absence of a meaningful formal title, compose a brief title that uniquely identifies the material, normally consisting of a name segment, a term indicating the nature of the unit being described, and optionally a topical segment. Do not enclose devised titles in square brackets. (DACS 2.3.3)</source>
-        <target/>
+        <target>En ausencia dun título formal significativo, compón un breve título que identifique de xeito único o material, normalmente composto por un segmento de nome, un termo que indica a natureza da unidade que se describe e, opcionalmente, un segmento tópico. Non encerra entre parénteses os títulos deseñados. (DACS 2.3.3)</target>
       </trans-unit>
       <trans-unit id="81">
         <source>Record dates of creation, record-keeping activity, publication, or broadcast as appropriate to the materials being described. (DACS 2.4.3) The Date display field can be used to enter free-text date information, including typographical marks to express approximation, uncertainty, or qualification. Use the start and end fields to make the dates searchable. Do not use any qualifiers or typographical symbols. Acceptable date formats: YYYYMMDD, YYYY-MM-DD, YYYY-MM, YYYY.</source>
-        <target/>
+        <target>Rexistrar as datas de creación, actividade de garda de rexistros, publicación ou emisión segundo corresponda aos materiais que se describen. (DACS 2.4.3) O campo de visualización de data pode usarse para introducir información de data de texto libre, incluíndo marcas tipográficas para expresar aproximación, incerteza ou cualificación. Use os campos de inicio e fin para que as datas sexan consultables. Non empregue ningún calificador nin símbolo tipográfico. Formatos de data aceptables: AAAAMMDD, AAAA-MM-DD, AAAA-MM, AAAA.</target>
       </trans-unit>
       <trans-unit id="82">
         <source>Record the quantity of the material in terms of its physical extent as linear or cubic feet, number of items, or number of containers or carriers. (DACS 2.5.4). Optionally, record the quantity in terms of material type(s) (DACS 2.5.5), and/or qualify the statement of physical extent to hightlight the existence of material types that re important (DACS 2.5.6).</source>
-        <target/>
+        <target>Rexistra a cantidade do material en función da súa extensión física como pés lineais ou cúbicos, número de elementos ou número de contedores ou transportistas. (DACS 2.5.4). Opcionalmente, rexistre a cantidade en termos de tipo(s) de material (DACS 2.5.5) e/ou cualifique a declaración de extensión física para resaltar a existencia de tipos de material que son importantes (DACS 2.5.6)</target>
       </trans-unit>
       <trans-unit id="83">
         <source>Record the name(s) of the creator(s) identified in the name element in the devised title of the materials using standardized vocabularies or with rules for formulating standardized names (DACS 2.6.4). Search for an existing name in the authority records by typing the first few characters of the name. Alternatively, type a new name to create and link to a new authority record.</source>
-        <target/>
+        <target>Rexistra os nomes dos creadores identificados no elemento nome no título deseñado dos materiais empregando vocabularios normalizados ou con regras para formular nomes normalizados(DACS 2.6.4). Busque un nome existente nos rexistros de autoridade escribindo os primeiros caracteres do nome. Como alternativa, escriba un nome novo para crear e ligar a un novo rexistro de autoridade.</target>
       </trans-unit>
       <trans-unit id="84">
         <source>&lt;strong&gt;Identifier&lt;/strong&gt;&lt;br /&gt;Provide a unique identifier for the materials being described in accordance with the institution’s administrative control system.&lt;br /&gt;&lt;strong&gt;Level of description&lt;/strong&gt;&lt;br /&gt;Record the level of this unit of description.&lt;br /&gt;&lt;strong&gt;Title&lt;/strong&gt;&lt;br /&gt;In the absence of a meaningful formal title, compose a brief title that uniquely identifies the material.&lt;br /&gt;&lt;strong&gt;Date&lt;/strong&gt;&lt;br /&gt;Record a date of creation.</source>
-        <target/>
+        <target>&lt;strong&gt;Identificador&lt;/strong&gt;&lt;br /&gt;Proporciona un identificador único para os materiais que se describen de acordo co sistema de control administrativo da institución.&lt;br /&gt;&lt;strong&gt;Nivel de descrición&lt;/strong&gt;&lt;br /&gt;Grave o nivel desta unidade de descrición.&lt;br /&gt;&lt;strong&gt;Título&lt;/strong&gt;&lt;br /&gt;A falta dun título formal significativo, compón un breve título que identifica de xeito único o material.&lt;br / &gt;&lt;strong&gt;Data&lt;/strong&gt;&lt;br/ &gt;Grava unha data de creación.</target>
       </trans-unit>
       <trans-unit id="85">
         <source>Record information about the nature of the materials and activities reflected in the unit being described to enable users to judge its potential relevance, including information about functions, activities, transations, and processes; documentary form(s) or intellectual characteristics; content dates; geographic areas and places; subject matter; completeness of the materials; or any other information that assists the user in evaluating the relevance of the materials. (DACS 3.1)</source>
-        <target/>
+        <target>Rexistrar información sobre a natureza dos materiais e actividades reflectidas na unidade que se describe para permitir aos usuarios xulgar a súa relevancia potencial, incluíndo información sobre funcións, actividades, transacións e procesos; formas documentais ou características intelectuais; datas de contido; áreas e lugares xeográficos; tema; integridade dos materiais; ou calquera outra información que axude ao usuario a avaliar a relevancia dos materiais. (DACS 3.1)</target>
       </trans-unit>
       <trans-unit id="86">
         <source>Describe the current arrangement of the material in terms of the various aggregations within it and their relationships. (DACS 3.2.3)</source>
-        <target/>
+        <target>Describe a disposición actual do material en función das distintas agregacións dentro del e das súas relacións. (DACS 3.2.3)</target>
       </trans-unit>
       <trans-unit id="87">
         <source>Give information about any restrictions on access to the unit being described (or parts thereof) as a result of the nature of the information therein or statutory/contractual requirements. As appropriate, specify the details of the restriction. If there are no restrictions, state that fact. (DACS 4.1.5)</source>
-        <target/>
+        <target>Ofrecer información sobre as restricións de acceso á unidade que se describe(ou partes dela) como resultado da natureza da información nela ou dos requisitos legais/contractuais. Segundo corresponda, especifique os detalles da restrición. Se non hai restricións, indíqueo. (DACS 4.1.5)</target>
       </trans-unit>
       <trans-unit id="88">
         <source>Provide information about the physical characteristics or condition of the unit being described that limit access to it or restrict its use. (DACS 4.2.5)</source>
-        <target/>
+        <target>Proporcionar información sobre as características físicas ou o estado da unidade que se describe que limitan o acceso a ela ou restrinxen o seu uso. (DACS 4.2.5)</target>
       </trans-unit>
       <trans-unit id="89">
         <source>Provide information about any special equipment required to view or access the unit being described, if it is not clear from the Extent element. (DACS 4.3.5)</source>
-        <target/>
+        <target>Proporcione información sobre calquera equipo especial necesario para ver ou acceder á unidade que se describe, se non está claro no elemento Extent. (DACS 4.3.5)</target>
       </trans-unit>
       <trans-unit id="90">
         <source>Give information about copyright status and any other conditions governing the reproduction, publication, and further use (e.g., display, public screening, broadcast, etc.) of the unit being described after access has been provided. (DACS 4.4.5)</source>
-        <target/>
+        <target>Ofrece información sobre o estado dos dereitos de autor e calquera outra condición que rexa a reprodución, publicación e uso posterior(por exemplo, exhibición, proxección pública, difusión, etc.) da unidade que se describe despois de que se facilitase o acceso. (DACS 4.4.5)</target>
       </trans-unit>
       <trans-unit id="91">
         <source>Record the language(s) of the materials being described. (DACS 4.5.2)</source>
-        <target/>
+        <target>Rexistra o idioma(s) dos materiais que se describen. (DACS 4.5.2)</target>
       </trans-unit>
       <trans-unit id="92">
         <source>Record the scripts(s) of the materials being described.</source>
-        <target/>
+        <target>Rexistra a(s) escritura(s) dos materiais que se describen.</target>
       </trans-unit>
       <trans-unit id="93">
         <source>Record information about any distinctive alphabets, scripts, symbol systems, or abbreviations employed (DACS 4.5.3). If there is no language content, record “no linguistic content.” (DACS 4.5.4)</source>
-        <target/>
+        <target>Rexistrar información sobre os alfabetos, guións, sistemas de símbolos ou abreviaturas empregados(DACS 4.5.3). Se non hai contido lingüístico, rexistre "sen contido lingüístico". (DACS 4.5.4)</target>
       </trans-unit>
       <trans-unit id="94">
         <source>Record information about any existing finding aids that provide information relating to the context and contents of the unit being described... including any relevant information about its location or availability, and any other information necessary to assist the user in evaluating its usefulness. Include finding aids prepared by the creator (e.g., registers, indexes, etc.) that are part of the unit being described. (DACS 4.6.2)</source>
-        <target/>
+        <target>Rexistrar información sobre as axudas de busca existentes que proporcionen información relacionada co contexto e contido da unidade que se describe ... incluída calquera información relevante sobre a súa situación ou dispoñibilidade, e calquera outra información necesaria para axudar ao usuario a avaliar a súa utilidade. Inclúe axudas para a busca preparadas polo creador(por exemplo, rexistros, índices, etc.) que forman parte da unidade que se describe. (DACS 4.6.2)</target>
       </trans-unit>
       <trans-unit id="95">
         <source>Record the successive transfers of ownership, responsibility, or custody or control of the unit being described from the time it left the possession of the creator until its acquisition by the repository, along with the dates thereof, insofar as this information can be ascertained and is significant to the user’s understanding of the authenticity. (DACS 5.1.3)</source>
-        <target/>
+        <target>Rexistrar as sucesivas transferencias de propiedade, responsabilidade ou custodia ou control da unidade que se describe dende que deixou a posesión do creador ata a súa adquisición polo repositorio, xunto coas datas da mesma, na medida en que se poida comprobar esta información e significativo para que o usuario entenda a autenticidade. (DACS 5.1.3)</target>
       </trans-unit>
       <trans-unit id="96">
         <source>Record the source(s) from which the materials being described were acquired, the date(s) of acquisition, and the method of acquisition, if this information is not confidential. (DACS 5.2.3)</source>
-        <target/>
+        <target>Rexistra as fontes das que se adquiriron os materiais que se describen, a data ou datas de adquisición e o método de adquisición, se esta información non é confidencial. (DACS 5.2.3)</target>
       </trans-unit>
       <trans-unit id="97">
         <source>Where the destruction or retention of archival materials has a bearing on the interpretation and use of the unit being described, provide information about the materials destroyed or retained and provide the reason(s) for the appraisal decision(s), where known. (DACS 5.3.4)</source>
-        <target/>
+        <target>Cando a destrución ou retención de materiais de arquivo teña influencia na interpretación e uso da unidade que se describe, proporcione información sobre os materiais destruídos ou retidos e indique os motivos da(s) decisión(s) de avaliación, cando se coñeza. (DACS 5.3.4)</target>
       </trans-unit>
       <trans-unit id="98">
         <source>If known, indicate whether or not further accruals are expected. When appropriate, indicate frequency and volume. (DACS 5.4.2)</source>
-        <target/>
+        <target>Se se sabe, indique se se esperan ou non máis acumulacións. Cando corresponda, indique a frecuencia e o volume. (DACS 5.4.2)</target>
       </trans-unit>
       <trans-unit id="99">
         <source>If the materials being described are reproductions and the originals are located elsewhere, give the location of the originals (DACS 6.1.4). Record any identifying numbers that may help in locating the originals in the cited location (DACS 6.1.6).</source>
-        <target/>
+        <target>Se os materiais que se describen son reproducións e os orixinais están noutros lugares, indique a localización dos orixinais (DACS 6.1.4). Rexistrar os números identificativos que poidan axudar a localizar os orixinais no lugar citado(DACS 6.1.6).</target>
       </trans-unit>
       <trans-unit id="100">
         <source>If a copy of all or part of the material being described is available, in addition to the originals, record information about the medium and location of the copy, any identifying numbers, and any conditions on the use or availability of the copy. If a copy of only a part of the unit being described is available, indicate which part. If the materials being described are available via remote access (electronically or otherwise), provide the relevant information needed to access them. (DACS 6.2.3)</source>
-        <target/>
+        <target>Se hai dispoñible unha copia de todo ou parte do material que se describe, ademais dos orixinais, rexistre información sobre o soporte e a localización da copia, os números de identificación e as condicións sobre o uso ou dispoñibilidade da copia. Se está dispoñible unha copia de só unha parte da unidade que se describe, indique cal é a parte. Se os materiais que se describen están dispoñibles mediante acceso remoto(electrónicamente ou doutro xeito), proporcione a información relevante necesaria para acceder a eles. (DACS 6.2.3)</target>
       </trans-unit>
       <trans-unit id="101">
         <source>If there are materials that have a direct and significant connection to those being described by reason of closely shared responsibility or sphere of activity, provide the title, location, and, optionally, the reference number(s) of the related materials and their relationship with the materials being described. (DACS 6.3.5)</source>
-        <target/>
+        <target>Se hai materiais que teñen unha conexión directa e significativa cos que se describen por mor dunha responsabilidade estreitamente compartida ou unha esfera de actividade, proporcione o título, a localización e, opcionalmente, o número(s) de referencia dos materiais relacionados e a súa relación con os materiais que se describen. (DACS 6.3.5)</target>
       </trans-unit>
       <trans-unit id="102">
         <source>Related descriptions</source>
@@ -386,19 +386,19 @@
       </trans-unit>
       <trans-unit id="103">
         <source>To create a relationship between this description and another description held in AtoM, begin typing the name of the related description and select it from the autocomplete drop-down menu when it appears below. Multiple relationships can be created.</source>
-        <target/>
+        <target>Para crear unha relación entre esta descrición e outra descrición que se atopa en AtoM, comece a escribir o nome da descrición relacionada e selecciónea no menú despregable de autocompletar cando apareza a continuación. Pódense crear múltiples relacións.</target>
       </trans-unit>
       <trans-unit id="104">
         <source>Record relevant information about sources consulted in establishing or revising the description. (DACS 8.1.3)</source>
-        <target/>
+        <target>Rexistrar información relevante sobre as fontes consultadas para establecer ou revisar a descrición. (DACS 8.1.3)</target>
       </trans-unit>
       <trans-unit id="105">
         <source>Record the international, national or local rules or conventions followed in preparing the description. (DACS 8.1.4)</source>
-        <target/>
+        <target>Rexistra as normas ou convenios internacionais, nacionais ou locais seguidos na preparación da descrición. (DACS 8.1.4)</target>
       </trans-unit>
       <trans-unit id="106">
         <source>Administrative / Biographical history</source>
-        <target/>
+        <target>Historia administrativa/biográfica</target>
       </trans-unit>
       <trans-unit id="107">
         <source>Administrative history</source>
@@ -410,7 +410,7 @@
       </trans-unit>
       <trans-unit id="109">
         <source>Genre access points</source>
-        <target/>
+        <target>Puntos de acceso de xénero</target>
       </trans-unit>
     </body>
   </file>

@@ -30,7 +30,7 @@
       </trans-unit>
       <trans-unit id="8">
         <source>SWORD plugin setting changed: the AtoM worker must be restarted for this change to take effect.</source>
-        <target/>
+        <target>Cambiouse a configuración do complemento SWORD: AtoM worker debe reiniciarse para que este cambio teña efecto.</target>
       </trans-unit>
     </body>
   </file>

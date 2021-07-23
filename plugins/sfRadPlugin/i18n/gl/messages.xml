@@ -22,7 +22,7 @@
       </trans-unit>
       <trans-unit id="5">
         <source>"Make notes on dates and any details pertaining to the dates of creation, publication, or distribution, of the unit being described that are not included in the Date(s) of creation, including publication, distribution, etc., area and that are considered to be important." (RAD 1.8B8) "Make notes on the date(s) of accumulation or collection of the unit being described." (RAD 1.8B8a)</source>
-        <target/>
+        <target>"Faga notas sobre as datas e calquera detalle relacionado coas datas de creación, publicación ou distribución da unidade que se describe que non estean incluídas nas datas de creación, incluída a publicación, distribución, etc., e que sexan considérase importante". (RAD 1.8B8) "Faga notas sobre a(s) data(s) de acumulación ou recollida da unidade que se describe." (RAD 1.8B8a)</target>
       </trans-unit>
       <trans-unit id="6">
         <source>Select the type of activity that established the relation between the authority record and the archival description (e.g. creation, accumulation, collection, publication, etc.)</source>
@@ -262,7 +262,7 @@
       </trans-unit>
       <trans-unit id="70">
         <source>Language and script note</source>
-        <target/>
+        <target>Notas da lingua/escritura(s) dos documentos</target>
       </trans-unit>
       <trans-unit id="71">
         <source>Location of originals</source>
@@ -374,7 +374,7 @@
       </trans-unit>
       <trans-unit id="102">
         <source>Select the General Material Designation at the highest level of description. If there are more than three, select "multiple media" (RAD 1.1C)</source>
-        <target/>
+        <target>Seleccione a designación xeral do material no nivel máis alto de descrición. Se hai máis de tres, seleccione "varios soportes" (RAD 1.1C) </target>
       </trans-unit>
       <trans-unit id="103">
         <source>"[W]hen applicable, transcribe parallel titles that appear in conjunction with the formal title proper..." (RAD 1.1D)</source>
@@ -402,7 +402,7 @@
       </trans-unit>
       <trans-unit id="112">
         <source>Select the repository that has custody and control of the archival material. The values in this field are drawn from the Authorized form of name field in archival institution records. Search for an existing name by typing the first few characters of the name. Alternatively, type a new name to create and link to a new archival institution.</source>
-        <target/>
+        <target>Seleccione o repositorio que ten a custodia e control do material de arquivo. Os valores deste campo son extraídos do campo Forma de nome autorizada nos rexistros de institucións de arquivo. Busque un nome existente escribindo os primeiros caracteres do nome. Como alternativa, escriba un novo nome para crear e ligar a unha nova institución de arquivo.</target>
       </trans-unit>
       <trans-unit id="113">
         <source>Enter an unambiguous code used to uniquely identify the description.</source>
@@ -434,7 +434,7 @@
       </trans-unit>
       <trans-unit id="121">
         <source>"Give the name of the jurisdiction (e.g., government) responsible for issuing the philatelic records." (RAD 12.3B1) "For all units possessing a denomination (e.g., postage stamps, revenue stamps, postal stationery items), give the denomination in a standardized format, recording the denomination number in arabic numerals followed by the name of the currency unit. Include a denomination statement even if the denomination is already recorded as part of the title proper or other title information." (RAD 12.3C1)</source>
-        <target/>
+        <target>"Indique o nome da xurisdición (por exemplo, goberno) responsable de emitir os rexistros filatélicos". (RAD 12.3B1) "Para todas as unidades que posúan unha denominación (por exemplo, selos postais, selos de ingresos, artigos de papelería postal), indique a denominación nun formato normalizado, rexistrando o número da denominación en cifras árabes seguido do nome da unidade monetaria. Inclúa unha declaración de denominación aínda que a denominación xa estea rexistrada como parte do título propio ou doutra información do título." (RAD 12.3C1)</target>
       </trans-unit>
       <trans-unit id="122">
         <source>Add new name and/or date(s)</source>
@@ -502,7 +502,7 @@
       </trans-unit>
       <trans-unit id="138">
         <source>"Make notes on the arrangement of the unit being described which contribute significantly to its understanding but cannot be put in the Scope and content (see 1.7D), e.g., about reorganisation(s) by the creator, arrangement by the archivist, changes in the classification scheme, or reconstitution of original order." (RAD 1.8B13)</source>
-        <target/>
+        <target>"Faga notas sobre a disposición da unidade que se describe que contribúen significativamente á súa comprensión pero non se poden incluír no alcance e contido (ver 1.7D), por exemplo, sobre a(s) reorganización(s) do creador, a disposición do arquiveiro, os cambios o esquema de clasificación ou reconstitución da orde orixinal. " (RAD 1.8B13)</target>
       </trans-unit>
       <trans-unit id="139">
         <source>"Record the language or languages of the unit being described, unless they are noted elsewhere or are apparent from other elements of the description." (RAD 1.8.B14). Select the language from the drop-down menu; enter the first few letters to narrow the choices.</source>
@@ -510,11 +510,11 @@
       </trans-unit>
       <trans-unit id="141">
         <source>Language and script notes</source>
-        <target/>
+        <target>Notas da lingua/escritura(s) dos documentos</target>
       </trans-unit>
       <trans-unit id="143">
         <source>"If the unit being described is a reproduction and the location of the original material is known, give that location. Give, in addition, any identifying numbers that may help in locating the original material in the cited location. If the originals are known to be no longer extant, give that information." (RAD 1.8B15a)</source>
-        <target/>
+        <target>"Se a unidade que se describe é unha reprodución e se coñece a localización do material orixinal, indíquea. Indique, ademais, os números identificativos que poidan axudar a localizar o material orixinal no lugar citado. Se os orixinais son coñecidos por deixe de existir, dea esa información." (RAD 1.8B15a)</target>
       </trans-unit>
       <trans-unit id="144">
         <source>"If all or part of the unit being described is available (either in the institution or elsewhere) in another format(s), e.g., if the text being described is also available on microfilm; or if a film is also available on videocassette, make a note indicating the other format(s) in which the unit being described is available and its location, if that information is known. If only a part of the unit being described is available in another format(s), indicate which parts." (RAD 1.8B15b)</source>
@@ -546,7 +546,7 @@
       </trans-unit>
       <trans-unit id="154">
         <source>Search for an existing term in the Subjects taxonomy by typing the first few characters of the term. Alternatively, type a new term to create and link to a new subject term.</source>
-        <target/>
+        <target>Busque un termo existente na taxonomía Subjects escribindo os primeiros caracteres do termo. Como alternativa, escriba un novo termo para crear e vincular un novo termo de tema.</target>
       </trans-unit>
       <trans-unit id="155">
         <source>Place access points</source>
@@ -554,7 +554,7 @@
       </trans-unit>
       <trans-unit id="156">
         <source>Search for an existing term in the Places taxonomy by typing the first few characters of the term name. Alternatively, type a new term to create and link to a new place term.</source>
-        <target/>
+        <target>Busque un termo existente na taxonomía de Places escribindo os primeiros caracteres do nome do termo. Como alternativa, escriba un novo termo para crear un enlace a un novo.</target>
       </trans-unit>
       <trans-unit id="157">
         <source>Name access points (subjects)</source>
@@ -562,11 +562,11 @@
       </trans-unit>
       <trans-unit id="158">
         <source>"Choose provenance, author and other non-subject access points from the archival description, as appropriate. All access points must be apparent from the archival description to which they relate." (RAD 21.0B) The values in this field are drawn from the Authorized form of name field in authority records. Search for an existing name by typing the first few characters of the name. Alternatively, type a new name to create and link to a new authority record.</source>
-        <target/>
+        <target>"Escolla procedencia, autor e outros puntos de acceso non suxeitos da descrición de arquivo, segundo corresponda. Todos os puntos de acceso deben ser evidentes da descrición de arquivo á que se relacionan." (RAD 21.0B) Os valores deste campo están extraídos do campo Forma de nome autorizado nos rexistros de autoridade. Busque un nome existente escribindo os primeiros caracteres do nome. Como alternativa, escriba un nome novo para crear e ligar a un novo rexistro de autoridade.</target>
       </trans-unit>
       <trans-unit id="159">
         <source>Record a unique description identifier in accordance with local and/or national conventions. If the description is to be used internationally, record the code of the country in which the description was created in accordance with the latest version of ISO 3166 - Codes for the representation of names of countries. Where the creator of the description is an international organisation, give the organisational identifier in place of the country code.</source>
-        <target/>
+        <target>Grava un identificador de descrición único de acordo coas convencións locais e/ou nacionais. Se a descrición se utilizará internacionalmente, rexistre o código do país no que se creou a descrición de acordo coa última versión da ISO 3166 - Códigos para a representación de nomes de países. Se o creador da descrición é unha organización internacional, indique o identificador da organización no lugar do código do país.</target>
       </trans-unit>
       <trans-unit id="160">
         <source>Description identifier</source>
@@ -574,7 +574,7 @@
       </trans-unit>
       <trans-unit id="161">
         <source>Record the full authorised form of name(s) of the agency(ies) responsible for creating, modifying or disseminating the description or, alternatively, record a code for the agency in accordance with the national or international agency code standard.</source>
-        <target/>
+        <target>Rexistrar o formulario autorizado completo de nome(s) da(s) axencia(s) responsable (s) de crear, modificar ou difundir a descrición ou, alternativamente, rexistrar un código para a axencia segundo a norma de código da axencia nacional ou internacional</target>
       </trans-unit>
       <trans-unit id="162">
         <source>Record the international, national and/or local rules or conventions followed in preparing the description.</source>
@@ -610,27 +610,27 @@
       </trans-unit>
       <trans-unit id="170">
         <source>Edition statement - This is a mandatory element for published items if there are multiple editions.</source>
-        <target/>
+        <target>Declaración de edición: este é un elemento obrigatorio para os elementos publicados se hai varias edicións.</target>
       </trans-unit>
       <trans-unit id="171">
         <source>"Use this area only in item level description to record statements relating to versions of items existing in two or more versions or states in single or multiple copies." (RAD 1.2A1) "Transcribe the edition statement relating to the item being described." (RAD 1.2B1) "If the item being described lacks an edition statement but is known to contain significant changes from other editions, supply a suitable brief statement in the language and script of the title proper and enclose it in square brackets." (RAD 1.2B3)</source>
-        <target/>
+        <target>"Utilice esta área só na descrición a nivel de elemento para rexistrar declaracións relacionadas con versións de elementos existentes en dúas ou máis versións ou estados en copias individuais ou múltiples." (RAD 1.2A1) "Transcriba a declaración de edición relativa ao elemento que se describe." (RAD 1.2B1) "Se o elemento que se describe carece dunha declaración de edición pero sábese que contén cambios significativos con respecto a outras edicións, proporcione unha declaración breve axeitada no idioma e o guión do título propiamente dito e colóqueo entre corchetes." (RAD 1.2B3)</target>
       </trans-unit>
       <trans-unit id="172">
         <source>"Note any distinctive alphabets or symbol systems employed." (RAD 1.8.B14) Select the script from the drop-down menu; enter the first few letters to narrow the choices.</source>
-        <target/>
+        <target>"Teña en conta os alfabetos ou sistemas de símbolos distintivos empregados." (RAD 1.8.B14) Seleccione o script no menú despregable; introduza as primeiras letras para restrinxir as opcións.</target>
       </trans-unit>
       <trans-unit id="178">
         <source>"Record the language or languages of the unit being described, unless they are noted elsewhere or are apparent from other elements of the description. Also note any distinctive alphabets or symbol systems employed." (RAD 1.8B14). Do not duplicate information added via the drop-down in the language or script fields.</source>
-        <target/>
+        <target>"Rexistrar o idioma ou idiomas da unidade que se describe, a non ser que se sinalen noutros lugares ou sexan evidentes doutros elementos da descrición. Tamén teña en conta os alfabetos distintivos ou os sistemas de símbolos empregados." (RAD 1.8B14). Non duplique a información engadida a través do menú despregable nos campos de idioma ou escritura.</target>
       </trans-unit>
       <trans-unit id="179">
         <source>For terms governing use and reproduction, "Give information on legal or donor restrictions that may affect use or reproduction of the material." (RAD 1.8B16c). For terms governing publication, "Give information on legal or donor restrictions that may affect publication of the material." (RAD 1.8B16d)</source>
-        <target/>
+        <target>Para os termos que rexen o uso e a reprodución, "Indique información sobre restricións legais ou do doador que poidan afectar o uso ou reprodución do material". (RAD 1.8B16c). Para os termos que regulan a publicación, "Indique información sobre restricións legais ou do doador que poden afectar a publicación do material". (RAD 1.8B16d)</target>
       </trans-unit>
       <trans-unit id="180">
         <source>Record citations for any external sources used in the archival description (such as the Scope and Content, Custodial History, or Notes fields).</source>
-        <target/>
+        <target>Rexistrar citas de fontes externas empregadas na descrición de arquivos (como o campo Alcance e contido, Historial custodial ou Notas).</target>
       </trans-unit>
       <trans-unit id="181">
         <source>Associated materials</source>
@@ -642,23 +642,23 @@
       </trans-unit>
       <trans-unit id="183">
         <source>To create a relationship between this description and another description held in AtoM, begin typing the name of the related description and select it from the autocomplete drop-down menu when it appears below. Multiple relationships can be created.</source>
-        <target/>
+        <target>Para crear unha relación entre esta descrición e outra descrición que se atopa en AtoM, comece a escribir o nome da descrición relacionada e selecciónea no menú despregable de autocompletar cando apareza a continuación. Pódense crear múltiples relacións.</target>
       </trans-unit>
       <trans-unit id="184">
         <source>Administrative history / Biographical sketch</source>
-        <target/>
+        <target>Historia administrativa / Bosquexo biográfico</target>
       </trans-unit>
       <trans-unit id="185">
         <source>Identifier: Enter an unambiguous code used to uniquely identify the description. Level: Select a level of description from the drop-down menu. See RAD 1.0A for rules and conventions on selecting levels of description. Title: Enter the title proper, either transcribed or supplied. (RAD 1.1B)</source>
-        <target/>
+        <target>Identificador: introduza un código inequívoco usado para identificar de xeito único a descrición. Nivel: selecciona un nivel de descrición no menú despregable. Vexa RAD 1.0A para regras e convencións sobre como seleccionar niveis de descrición. Título: escriba o título axeitado, transcribido ou fornecido. (RAD 1.1B)</target>
       </trans-unit>
       <trans-unit id="186">
         <source>Genre access points</source>
-        <target/>
+        <target>Puntos de acceso de xénero</target>
       </trans-unit>
       <trans-unit id="187">
         <source>Search for an existing term in the Genre taxonomy by typing the first few characters of the term name. Alternatively, type a new term to create and link to a new genre term.</source>
-        <target/>
+        <target>Busque un termo existente na taxonomía de xénero escribindo os primeiros caracteres do nome do termo. Como alternativa, escriba un novo termo para crear e vincular un novo termo de xénero.</target>
       </trans-unit>
       <trans-unit id="188">
         <source>General note</source>

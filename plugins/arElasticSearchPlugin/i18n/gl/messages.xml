@@ -6,7 +6,7 @@
     <body>
       <trans-unit id="1">
         <source>Your description has been updated. Its descendants are being updated asynchronously – check the &lt;a href="%1"&gt;job scheduler page&lt;/a&gt; for status and details.</source>
-        <target/>
+        <target>A túa descrición actualizouse. Os seus descendentes están a actualizarse de forma asíncrona. Comprobe a páxina do planificador de traballos de &lt;a href="%1"&gt;páxina do programador de traballos&lt;/a&gt; para o estado e os detalles.</target>
       </trans-unit>
     </body>
   </file>

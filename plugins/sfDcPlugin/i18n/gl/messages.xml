@@ -22,7 +22,7 @@
       </trans-unit>
       <trans-unit id="6">
         <source>%1%Relation%2% (%3%isLocatedAt%4%) - This is a mandatory element for this resource or one of its higher descriptive levels (if part of a collection hierarchy).</source>
-        <target/>
+        <target>%1%Relación%2% (%3% isLocatedAt%4%) - Este é un elemento obrigatorio para este recurso ou un dos seus niveis descritivos máis altos(se forma parte dunha xerarquía de coleccións).</target>
       </trans-unit>
       <trans-unit id="9">
         <source>Identifier</source>
@@ -110,7 +110,7 @@
       </trans-unit>
       <trans-unit id="32">
         <source>The topic of the resource. Search for an existing term in the Subject taxonomy by typing the first few characters of the term name. Alternatively, type a new name to create and link to a new subject term.</source>
-        <target/>
+        <target>O tema do recurso. Busque un termo existente na taxonomía do tema escribindo os primeiros caracteres do nome do termo. Como alternativa, escriba un nome novo para crear e vincular a un novo termo de tema.</target>
       </trans-unit>
       <trans-unit id="33">
         <source>An abstract, table of contents or description of the resource's scope and contents.</source>
@@ -118,7 +118,7 @@
       </trans-unit>
       <trans-unit id="34">
         <source>&lt;p&gt;The nature or genre of the resource.&lt;/p&gt;&lt;p&gt;Assign as many types as applicable. The &lt;em&gt;Type&lt;/em&gt; options are limited to the DCMI Type vocabulary.&lt;/p&gt;&lt;p&gt;Assign the &lt;em&gt;Collection&lt;/em&gt; value if this resource is the top-level for a set of lower-level (child) resources.&lt;/p&gt;&lt;p&gt;Please note: if this resource is linked to a digital object, the &lt;em&gt;image&lt;/em&gt;, &lt;em&gt;text&lt;/em&gt;, &lt;em&gt;sound&lt;/em&gt; or &lt;em&gt;moving image&lt;/em&gt; types are added automatically upon output, so do not duplicate those values here.&lt;/p&gt;</source>
-        <target/>
+        <target>&lt;p&gt;A natureza ou o xénero do recurso.&lt;/p&gt;&lt;p&gt;Asigne tantos tipos como corresponda. O&lt;em&gt;Tipo&lt;/em&gt;as opcións están limitadas ao vocabulario tipo DCMI.&lt;/p&gt;&lt;p&gt;Asignar a colección&lt;em&gt;Collection&lt;/em&gt;valor se este recurso é o nivel superior dun conxunto de recursos de nivel inferior(fillo).&lt;/p&gt;&lt;p&gt;Teña en conta: se este recurso está ligado a un obxecto dixital, a&lt;em&gt;imaxe&lt;/em&gt;,&lt;em&gt;text&lt;/em&gt;,&lt;em&gt;sound&lt;/em&gt;ou&lt;em&gt;imaxe en movemento&lt;/em&gt;os tipos engádense automaticamente á saída, así que non duplique eses valores aquí.&lt;/p&gt;</target>
       </trans-unit>
       <trans-unit id="35">
         <source>Child levels (if describing a collection)</source>
@@ -126,11 +126,11 @@
       </trans-unit>
       <trans-unit id="36">
         <source>&lt;p&gt;&lt;strong&gt;Child levels&lt;/strong&gt;&lt;br/&gt;Use these two fields to add lower levels to a collection level description. Click &lt;em&gt;Add new&lt;/em&gt; to create as many child levels as necessary.&lt;/p&gt;&lt;p&gt;These fields can also be used to add any number of intermediate levels of description (e.g. series, file, etc) between the top and bottom levels in a descriptive hierarchy. Use the hierarchy treeview to re-order hierarchy levels as necessary.&lt;/p&gt;&lt;p&gt;&lt;em&gt;Identifier&lt;/em&gt;: The unambiguous reference code used to uniquely identify the child-level resource.&lt;/p&gt;&lt;p&gt;&lt;em&gt;Title&lt;/em&gt;: The name given to the child-level resource.&lt;/p&gt;</source>
-        <target/>
+        <target>&lt;p&gt;&lt;strong&gt;Niveis infantís&lt;/strong&gt;&lt;br/&gt;Use estes dous campos para engadir niveis máis baixos a unha descrición do nivel de colección. Fai clic en&lt;em&gt;Engadir novo&lt;/em&gt;para crear tantos niveis fillos como sexa necesario.&lt;/p&gt;&lt;p&gt;Estes campos tamén se poden empregar para engadir calquera número de niveis intermedios de descrición(por exemplo, series, ficheiros, etc.) entre os niveis superior e inferior nunha descrición xerarquía. Use a vista de árbore de xerarquía para ordenar os niveis de xerarquía segundo sexa necesario.&lt;/p&gt;&lt;p&gt;&lt;em&gt;Identificador&lt;/em&gt;:O código de referencia inequívoco usado para identificar de xeito único o recurso a nivel infantil.;&lt;p&gt;&lt;em&gt;Título&lt;/em&gt;:O nome dado ao recurso a nivel infantil.&lt;/p&gt;</target>
       </trans-unit>
       <trans-unit id="37">
         <source>&lt;p&gt;The file format, physical medium, or dimensions of the resource.&lt;/p&gt;&lt;p&gt;Please note: if this resource is linked to a digital object, the Internet Media Types (MIME) will be added automatically upon output, so don't duplicate those values here.&lt;/p&gt;</source>
-        <target/>
+        <target>&lt;p&gt;O formato de ficheiro, o soporte físico ou as dimensións do recurso.&lt;/p&gt;&lt;p&gt;Teña en conta que se este recurso está ligado a un obxecto dixital, engadiranse automaticamente os tipos de medios de Internet(MIME) despois da saída, non duplique eses valores aquí.&lt;/p&gt;</target>
       </trans-unit>
       <trans-unit id="38">
         <source>Related material(s) from which this resource is derived.</source>
@@ -142,7 +142,7 @@
       </trans-unit>
       <trans-unit id="40">
         <source>This is a mandatory element for this resource or one of its higher descriptive levels (if part of a collection hierarchy).</source>
-        <target/>
+        <target>Este é un elemento obrigatorio para este recurso ou un dos seus niveis descritivos máis altos (se forma parte dunha xerarquía de colección).</target>
       </trans-unit>
       <trans-unit id="41">
         <source>&lt;p&gt;The name of the organization which has custody of the resource.&lt;/p&gt;&lt;p&gt;Search for an existing name in the organization records by typing the first few characters of the name. Alternatively, type a new name to create and link to a new organization record.&lt;/p&gt;</source>
@@ -150,7 +150,7 @@
       </trans-unit>
       <trans-unit id="42">
         <source>&lt;p&gt;The name of a place or geographic area which is a topic of the resource or relevant to its jurisdiction.&lt;/p&gt;&lt;p&gt;Search for an existing term in the Place taxonomy by typing the first few characters of the place name. Alternatively, type a new name to create and link to a new place.&lt;/p&gt;&lt;p&gt;Please note: if you entered a place of creation, publication or contribution that will be output automatically, so don’t repeat that place name here.&lt;/p&gt;</source>
-        <target/>
+        <target>&lt;p&gt;O nome dun lugar ou área xeográfica que é un tema do recurso ou relevante para a súa xurisdición.&lt;/p&gt;&lt;p&gt;Busque un termo existente na taxonomía do lugar escribindo os primeiros caracteres de o topónimo. Como alternativa, escriba un nome novo para crear e ligar a un novo lugar.&lt;/p&gt;&lt;p&gt;Ten en conta: se introduciches un lugar de creación, publicación ou contribución que se emitirá automaticamente, non repita iso topónimo aquí.&lt;/p&gt;</target>
       </trans-unit>
       <trans-unit id="43">
         <source>Information about rights held in and over the resource (e.g. copyright, access conditions, etc.).</source>
@@ -182,7 +182,7 @@
       </trans-unit>
       <trans-unit id="54">
         <source>Identify and record the date(s) of the unit of description. Identify the type of date given. Record as a single date or a range of dates as appropriate. The Date display field can be used to enter free-text date information, including typographical marks to express approximation, uncertainty, or qualification. Use the start and end fields to make the dates searchable. Do not use any qualifiers or typographical symbols to express uncertainty. Acceptable date formats: YYYYMMDD, YYYY-MM-DD, YYYY-MM, YYYY.</source>
-        <target/>
+        <target>Identificar e rexistrar a(s) data(s) da unidade de descrición. Identifique o tipo de data indicada. Grava como unha única data ou un intervalo de datas segundo corresponda. O campo de visualización de data pode usarse para introducir información de data de texto libre, incluídas marcas tipográficas para expresar aproximación, incerteza ou cualificación. Use os campos de inicio e fin para que as datas sexan consultables. Non use calificadores nin símbolos tipográficos para expresar incerteza. Formatos de data aceptables: AAAAMMDD, AAAA-MM-DD, AAAA-MM, AAAA.</target>
       </trans-unit>
       <trans-unit id="55">
         <source>Name(s)</source>

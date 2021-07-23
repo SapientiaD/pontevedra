@@ -266,11 +266,11 @@
       </trans-unit>
       <trans-unit id="69">
         <source>"Record information on the building(s) of the institution (general and architectural characteristics of the building, capacity of storage areas, etc). Where possible, provide information which can be used for generating statistics." (ISDIAH 5.3.6)</source>
-        <target/>
+        <target>>Rexistrar información relativa ao edificio/s da institución que custodia os fondos de arquivo (características xerais e peculiaridades arquitectónicas do edificio, capacidade da área de depósito, etc.). (ISDIAH 5.3.6)</target>
       </trans-unit>
       <trans-unit id="70">
         <source>"Record a short description of the holdings of the institution, describing how and when they were formed. Provide information on volume of holdings, media formats, thematic coverage, etc." (ISDIAH 5.3.7)</source>
-        <target/>
+        <target>Consignar de forma resumida os fondos e agrupacións documentais que a institución custodia, describindo como e cando se formaron. Facilitar información sobre o volume, os formatos dos soportes, temática, etc. (ISDIAH 5.3.7)</target>
       </trans-unit>
       <trans-unit id="71">
         <source>Archival and other holdings</source>
@@ -302,7 +302,7 @@
       </trans-unit>
       <trans-unit id="78">
         <source>"Record information about reproduction services available to the public (microfilms, photocopies, photographs, digitised copies). Specify general conditions and restrictions to the services, including applicable fees and publication rules." (ISDIAH 5.5.2)</source>
-        <target/>
+        <target>Consignar a información relativa aos servizos de reprodución ofrecidos ao público (microfilms, fotocopias, fotografías, copias dixitais). Especificar as condicións xerais e requisitos destes servizos incluíndo as tarifas aplicadas e as normas de publicación. (ISDIAH 5.5.2)</target>
       </trans-unit>
       <trans-unit id="79">
         <source>"Record information about spaces available for public use (permanent or temporary exhibitions, free or charged internet connection, cash machines, cafeterias, restaurants, shops, etc.)." (ISDIAH 5.5.3)</source>
@@ -310,15 +310,15 @@
       </trans-unit>
       <trans-unit id="80">
         <source>"Record a unique description identifier in accordance with local and/or national conventions. If the description is to be used internationally, record the code of the country in which the description was created in accordance with the latest version of ISO 3166 - Codes for the representation of names of countries. Where the creator of the description is an international organisation, give the organisational identifier in place of the country code." (ISIAH 5.6.1)</source>
-        <target/>
+        <target>Rexistrar un único identificador da descrición de acordo ás normas locais e/ou nacionais. Se a descrición vai ser obxecto de uso internacional, consignar o código do país no cal a descrición se elaborou segundo a última versión da ISO 3166 “Código para a representación de nome do países”. (ISDIAH 5.6.1)</target>
       </trans-unit>
       <trans-unit id="81">
         <source>"Record the full authorised form of name(s) of the agency(ies) responsible for creating, modifying or disseminating the description or, alternatively, record a code for the agency in accordance with the national or international agency code standard." (ISDIAH 5.6.2)</source>
-        <target/>
+        <target>Consignar de xeito completo, a forma autorizada do nome da entidade responsable da elaboración, modificación e difusión da descrición, ou ben, indicar o código de identificación da entidade de acordo ás regras nacionais ou internacionais de codificación de entidades. (ISDIAH 5.6.2)</target>
       </trans-unit>
       <trans-unit id="82">
         <source>"Record the names, and, where useful, the editions or publication dates of the conventions or rules applied. Specify, separately, which rules have been applied for creating the Authorised form(s) of name. Include reference to any system(s) of dating used to identify dates in this description (e.g. ISO 8601)." (ISDIAH 5.6.3)</source>
-        <target/>
+        <target>Rexistrar o nome e, cando sexa necesario, a edición ou datos de publicación das convencións ou regras aplicadas. Precisar claramente as normas que se aplicaron. (ISDIAH 5.6.3)</target>
       </trans-unit>
       <trans-unit id="83">
         <source>The purpose of this field is "[t]o indicate the drafting status of the description so that users can understand the current status of the description." (ISDIAH 5.6.4). Select Final, Revised or Draft from the drop-down menu.</source>
@@ -394,11 +394,11 @@
       </trans-unit>
       <trans-unit id="102">
         <source>Thematic area</source>
-        <target/>
+        <target>Área temática </target>
       </trans-unit>
       <trans-unit id="103">
         <source>Search for an existing term in the Thematic Areas taxonomy by typing the first few characters of the term name. This should be used to identify major collecting areas.</source>
-        <target/>
+        <target>Busque un termo existente na taxonomía das áreas temáticas escribindo os primeiros caracteres do nome do termo. Isto debería usarse para identificar as principais áreas de recollida.</target>
       </trans-unit>
       <trans-unit id="104">
         <source>Geographic subregion</source>
@@ -406,19 +406,19 @@
       </trans-unit>
       <trans-unit id="105">
         <source>Search for an existing term in the Geographic Subregion taxonomy by typing the first few characters of the term name.</source>
-        <target/>
+        <target>Busque un termo existente na taxonomía da subrexión xeográfica escribindo os primeiros caracteres do nome do termo.</target>
       </trans-unit>
       <trans-unit id="106">
         <source>Enter the digital latitude of the institution's physical location (rather than degrees, minutes and seconds), e.g. 49.459044</source>
-        <target/>
+        <target>Introduza a latitude dixital da situación física da institución (en lugar de graos, minutos e segundos), por exemplo. 49.459044</target>
       </trans-unit>
       <trans-unit id="107">
         <source>Enter the digital longitude of the institution's physical location (rather than degrees, minutes and seconds), e.g. -104.296984</source>
-        <target/>
+        <target>Introduza a lonxitude dixital da situación física da institución (en lugar de graos, minutos e segundos), por exemplo. -104.296984</target>
       </trans-unit>
       <trans-unit id="108">
         <source>Clipboard</source>
-        <target/>
+        <target>Portapapeis</target>
       </trans-unit>
       <trans-unit id="109">
         <source>Add description</source>

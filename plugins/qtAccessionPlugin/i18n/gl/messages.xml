@@ -14,7 +14,7 @@
       </trans-unit>
       <trans-unit id="3">
         <source>Edit %1%</source>
-        <target>Editar</target>
+        <target>Editar %1%</target>
       </trans-unit>
       <trans-unit id="4">
         <source>Identifier - This is a mandatory element.</source>
@@ -102,11 +102,11 @@
       </trans-unit>
       <trans-unit id="27">
         <source>The number of units as a whole number and the measurement of the records to be deaccessioned.</source>
-        <target/>
+        <target>O número de unidades como un número enteiro e a medición dos rexistros que se desautorizarán.</target>
       </trans-unit>
       <trans-unit id="28">
         <source>Provide a reason why the records are being deaccessioned.</source>
-        <target/>
+        <target>Proporcione un motivo polo que se están a dar de baixa os rexistros.</target>
       </trans-unit>
       <trans-unit id="29">
         <source>Save</source>
@@ -198,7 +198,7 @@
       </trans-unit>
       <trans-unit id="55">
         <source>It has %1% accruals. They will not be deleted.</source>
-        <target/>
+        <target>Ten %1% devengos. Non se eliminarán.</target>
       </trans-unit>
       <trans-unit id="56">
         <source>View accession record</source>
@@ -322,7 +322,7 @@
       </trans-unit>
       <trans-unit id="88">
         <source>You are creating an accrual to accession %1%</source>
-        <target/>
+        <target>Está a crear un devengo para a adhesión %1%</target>
       </trans-unit>
       <trans-unit id="89">
         <source>Accession number should be a combination of values recorded in the field and should be a unique accession number for the repository</source>
@@ -334,15 +334,15 @@
       </trans-unit>
       <trans-unit id="91">
         <source>Identify immediate source of acquisition or transfer, and date and method of acquisition IF the information is NOT confidential.</source>
-        <target/>
+        <target>Identifique a fonte inmediata de adquisición ou transferencia, e a data e o método de adquisición SE a información NON é confidencial.</target>
       </trans-unit>
       <trans-unit id="92">
         <source>A description of the physical location in the repository where the accession can be found.</source>
-        <target>Descrición da ubicación física do repositorio onde se pode atopar o ingreso.</target>
+        <target>Descrición da localización física do repositorio onde se pode atopar o ingreso.</target>
       </trans-unit>
       <trans-unit id="93">
         <source>Term describing the type of accession transaction and referring to the way in which the accession was acquired.</source>
-        <target/>
+        <target>Termo que describe o tipo de transacción de ingreso e fai referencia á forma en que se adquiriu ese ingreso.</target>
       </trans-unit>
       <trans-unit id="94">
         <source>Select the type of resource represented in the accession, either public or private.</source>
@@ -350,7 +350,7 @@
       </trans-unit>
       <trans-unit id="95">
         <source>The title of the accession, usually the creator name and term describing the format of the accession materials.</source>
-        <target/>
+        <target>O título de ingreso, normalmente o nome do creador e termo  que describe o formato dos materiais de ingreso.</target>
       </trans-unit>
       <trans-unit id="96">
         <source>The name of the creator of the accession or the name of the department that created the accession.</source>
@@ -358,7 +358,7 @@
       </trans-unit>
       <trans-unit id="97">
         <source>Information on the history of the accession. When the accession is acquired directly from the creator, do not record an archival history but record the information as the Immediate Source of Acquisition.</source>
-        <target/>
+        <target>Información sobre a historia do ingreso. Cando o ingreso se adquire directamente do creador, non rexistrar un historial de arquivo senón rexistrar a información como a fonte de adquisición inmediata.</target>
       </trans-unit>
       <trans-unit id="98">
         <source>A description of the intellectual content and document types represented in the accession.</source>
@@ -366,7 +366,7 @@
       </trans-unit>
       <trans-unit id="99">
         <source>Record appraisal, destruction and scheduling actions taken on or planned for the unit of description, especially if they may affect the interpretation of the material.</source>
-        <target/>
+        <target>Rexistre as accións de avaliación, destrución e programación realizadas ou planificadas para a unidade de descrición, especialmente se poden afectar á interpretación do material.</target>
       </trans-unit>
       <trans-unit id="100">
         <source>A description of the physical condition of the accession and if any preservation or special handling is required.</source>
@@ -374,7 +374,7 @@
       </trans-unit>
       <trans-unit id="101">
         <source>The number of units as a whole number and the measurement of the received volume of records in the accession.</source>
-        <target/>
+        <target>O número de unidades coma número enteiro e a medida do volume de rexistros recibidos na acceso.</target>
       </trans-unit>
       <trans-unit id="102">
         <source>An indicator of the accessioning process.</source>
@@ -386,7 +386,7 @@
       </trans-unit>
       <trans-unit id="104">
         <source>Notes about the processing plan, describing what needs to be done for the accession to be processed completely.</source>
-        <target/>
+        <target>Notas sobre o plan de procesamento, que describen o que hai que facer para procesar o acceso por completo.</target>
       </trans-unit>
       <trans-unit id="106">
         <source>Related donors</source>
@@ -398,7 +398,7 @@
       </trans-unit>
       <trans-unit id="108">
         <source>This is the legal entity field and provides the contact information for the person(s) or the institution that donated or transferred the materials. It has the option of multiple instances and provides the option of creating more than one contact record using the same form.</source>
-        <target/>
+        <target>Este é o campo da entidade xurídica e proporciona a información de contacto da persoa(s) ou da institución que doou ou transferiu os materiais. Ten a opción de varias instancias e ofrece a opción de crear máis dun rexistro de contacto mediante o mesmo formulario.</target>
       </trans-unit>
       <trans-unit id="109">
         <source>Primary contact information</source>
@@ -422,7 +422,7 @@
       </trans-unit>
       <trans-unit id="117">
         <source>%1% area</source>
-        <target/>
+        <target>%1% área</target>
       </trans-unit>
       <trans-unit id="118">
         <source>Basic info</source>
@@ -454,7 +454,7 @@
       </trans-unit>
       <trans-unit id="126">
         <source>"Identify and record the date(s) of the unit of description. Identify the type of date given. Record as a single date or a range of dates as appropriate.” (ISAD 3.1.3). The Date display field can be used to enter free-text date information, including typographical marks to express approximation, uncertainty, or qualification. Use the start and end fields to make the dates searchable. Do not use any qualifiers or typographical symbols to express uncertainty. Acceptable date formats: YYYYMMDD, YYYY-MM-DD, YYYY-MM, YYYY.</source>
-        <target/>
+        <target>"Identifique e rexistre as datas da unidade de descrición. Identifique o tipo de data indicada. Grave como unha única data ou un intervalo de datas segundo corresponda." (ISAD 3.1.3). O campo de visualización de data pode usarse para introducir información de data de texto libre, incluídas marcas tipográficas para expresar aproximación, incerteza ou cualificación. Utilice os campos de inicio e finalización para que as datas se poidan buscar. Non use ningunha cualificativos ou símbolos tipográficos para expresar a incerteza Formatos de data aceptables: AAAAMMDD, AAAA-MM-DD, AAAA-MM, AAAA.</target>
       </trans-unit>
       <trans-unit id="127">
         <source>Name of creator</source>
@@ -482,11 +482,11 @@
       </trans-unit>
       <trans-unit id="133">
         <source>Identifier available.</source>
-        <target/>
+        <target>Identifier available.</target>
       </trans-unit>
       <trans-unit id="134">
         <source>Identifier unavailable.</source>
-        <target/>
+        <target>Identificador non dispoñible.</target>
       </trans-unit>
       <trans-unit id="135">
         <source>Loading...</source>
@@ -494,19 +494,19 @@
       </trans-unit>
       <trans-unit id="136">
         <source>Server error while checking identifer availability.</source>
-        <target/>
+        <target>Erro do servidor ao comprobar a dispoñibilidade do identificador.</target>
       </trans-unit>
       <trans-unit id="137">
         <source>This identifer is already in use.</source>
-        <target/>
+        <target>Este identificador xa está en uso.</target>
       </trans-unit>
       <trans-unit id="138">
         <source>Date modified</source>
-        <target/>
+        <target>Data de modificación</target>
       </trans-unit>
       <trans-unit id="139">
         <source>We've redirected you to the first page of results. To avoid using vast amounts of memory, AtoM limits pagination to 10,000 records. To view the last records in the current result set, try changing the sort direction.</source>
-        <target/>
+        <target>Redirixímosche á primeira páxina de resultados. Para evitar o uso de grandes cantidades de memoria, AtoM limita a paxinación a 10.000 rexistros. Para ver os últimos rexistros do conxunto de resultados actual, intente cambiar a dirección de ordenación.</target>
       </trans-unit>
       <trans-unit id="140">
         <source>Notes</source>
@@ -526,7 +526,7 @@
       </trans-unit>
       <trans-unit id="144">
         <source>&lt;strong&gt;Type:&lt;/strong&gt; Enter a name for the alternative identifier field that indicates its purpose and usage.&lt;br/&gt;&lt;strong&gt;Identifier:&lt;/strong&gt; Enter a legacy reference code, alternative identifier, or any other alpha-numeric string associated with the record.</source>
-        <target/>
+        <target>&lt;strong&gt;Tipo:&lt;/strong&gt; Introduza un nome para o campo de identificación alternativo que indique o seu propósito e uso.&lt;br/&gt;&lt;strong&gt;Identificador:&lt;/strong&gt; Insira un código de referencia herdado, un identificador alternativo ou calquera outra cadea alfanumérica asociada ao rexistro.</target>
       </trans-unit>
     </body>
   </file>

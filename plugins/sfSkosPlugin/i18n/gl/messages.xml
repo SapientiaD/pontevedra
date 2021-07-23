@@ -18,19 +18,19 @@
       </trans-unit>
       <trans-unit id="11">
         <source>The current term does not belong to the taxonomy chosen.</source>
-        <target/>
+        <target>O termo actual non pertence á taxonomía escollida</target>
       </trans-unit>
       <trans-unit id="12">
         <source>You must select a source to continue.</source>
-        <target/>
+        <target>ebe seleccionar unha fonte para continuar.</target>
       </trans-unit>
       <trans-unit id="13">
         <source>Something wrong happened! Please check out the logs. Error: %1%</source>
-        <target/>
+        <target>Ocorreu algo malo. Consulte os rexistros. Erro: %1%</target>
       </trans-unit>
       <trans-unit id="14">
         <source>Import file initiated. Check %1%job %2%%3% to view the status of the import.</source>
-        <target/>
+        <target>Iniciouse a importación do ficheiro. Marque %1% job %2%%3% para ver o estado da importación.</target>
       </trans-unit>
       <trans-unit id="15">
         <source>Import options</source>
@@ -38,27 +38,27 @@
       </trans-unit>
       <trans-unit id="16">
         <source>Select source</source>
-        <target/>
+        <target>Selecciona a fonte</target>
       </trans-unit>
       <trans-unit id="17">
         <source>Or a remote resource</source>
-        <target/>
+        <target>Ou un recurso remoto</target>
       </trans-unit>
       <trans-unit id="18">
         <source>Taxonomy with ID %1% could not be found</source>
-        <target/>
+        <target>Non se puido atopar a taxonomía co ID %1%</target>
       </trans-unit>
       <trans-unit id="19">
         <source>Term with ID %1% could not be found</source>
-        <target/>
+        <target>Non se puido atopar o termo con ID %1%</target>
       </trans-unit>
       <trans-unit id="20">
         <source>Malformed URI.</source>
-        <target/>
+        <target>URI con formato incorrecto.</target>
       </trans-unit>
       <trans-unit id="21">
         <source>Type of scheme: %1%</source>
-        <target/>
+        <target>Tipo de réxime: %1%</target>
       </trans-unit>
       <trans-unit id="22">
         <source>Taxonomy: %1%</source>
@@ -66,31 +66,31 @@
       </trans-unit>
       <trans-unit id="23">
         <source>Term ID: %1%</source>
-        <target/>
+        <target>ID do termo: %1%</target>
       </trans-unit>
       <trans-unit id="24">
         <source>Unsupported scheme!</source>
-        <target/>
+        <target>Esquema non soportado.</target>
       </trans-unit>
       <trans-unit id="25">
         <source>The graph is empty.</source>
-        <target/>
+        <target>O gráfico está baleiro.</target>
       </trans-unit>
       <trans-unit id="26">
         <source>The graph contains %1% concepts.</source>
-        <target/>
+        <target>O gráfico contén %1% conceptos.</target>
       </trans-unit>
       <trans-unit id="27">
         <source>Unexpected concept, type received: %1%.</source>
-        <target/>
+        <target>Concepto inesperado, tipo recibido: %1%.</target>
       </trans-unit>
       <trans-unit id="28">
         <source>The following languages are used in the dataset imported but not supported by AtoM: %1%</source>
-        <target/>
+        <target>Os seguintes idiomas úsanse no conxunto de datos importado pero non son compatibles con AtoM: %1%</target>
       </trans-unit>
       <trans-unit id="29">
         <source>A total of %1% concepts have been processed so far.</source>
-        <target/>
+        <target>Procesáronse ata o momento un% 1% de conceptos.</target>
       </trans-unit>
     </body>
   </file>
