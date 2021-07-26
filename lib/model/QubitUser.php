@@ -125,6 +125,91 @@ class QubitUser extends BaseUser
     return $groups;
   }
 
+  /**
+   *
+   * @param string $username
+   * @param string $password
+   * @param string $error
+   * @return QubitUser
+   */
+  public static function checkCredentialsLDAP($userLDAP, $password, &$error)
+  {
+    $validCreds = false;
+    $error = null;
+
+    // anonymous is not a real user
+    if ($userLDAP == 'anonymous')
+    {
+      $error = 'invalid username';
+
+      return null;
+    }
+
+    $criteria = new Criteria;
+    $criteria->add(QubitUser::USERNAME, $userLDAP);
+    $user = QubitUser::getOne($criteria);
+
+    if (!is_object($user))
+    {
+      $error = "invalid username";
+      return null;
+    }
+
+    $username = $user->getUsername();
+
+    // user account exists?
+    if ($user !== null)
+    {
+      // Stop if user is not active
+      if (!$user->active)
+      {
+        $error = 'inactive user';
+
+        return null;
+      }
+
+      // password is OK? check LDAP
+      $servidorLDAP = sfConfig::get('sf_ldap_host');
+      $base = sfConfig::get('sf_ldap_base');
+      $domain = sfConfig::get("sf_ldap_domain");
+
+      $ldapconn = ldap_connect($servidorLDAP);
+      if ($ldapconn)
+      {
+        ldap_set_option($ldapconn, LDAP_OPT_PROTOCOL_VERSION, 3);
+        ldap_set_option($ldapconn, LDAP_OPT_REFERRALS, 0);
+
+        $ldaprdn = $username."@".$domain;
+        $ldapbind = ldap_bind($ldapconn, $ldaprdn, $password);
+
+        if ($ldapbind)
+        {
+          $sr = ldap_search($ldapconn, $base, "(&(objectClass=person)(sAMAccountName=$username))");
+          $info = ldap_get_entries($ldapconn,$sr);
+
+          if ($info["count"] == 1)
+          {
+            $validCreds = true;
+          }
+          else
+          {
+            $error = "invalid password";
+          }
+        }
+      }
+      else
+      {
+        $error = 'Server error. Impossible check credentials.';
+      }
+    }
+    else
+    {
+      $error = 'invalid username';
+    }
+
+    return ($validCreds) ? $user : null;
+  }
+
   public function getUserCredentials()
   {
     return $this->getAclGroups();

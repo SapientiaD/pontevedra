@@ -148,6 +148,26 @@ class myUser extends sfBasicSecurityUser implements Zend_Acl_Role_Interface
     return $authenticated;
   }
 
+  public function authenticateLdap($username, $password)
+  {
+    $authenticated = false;
+    // anonymous is not a real user
+    if ($username == 'anonymous')
+    {
+      return false;
+    }
+
+    $user = QubitUser::checkCredentialsLDAP($username, $password, $error);
+
+    // user account exists?
+    if ($user !== null) {
+      $authenticated = true;
+      $this->signIn($user);
+    }
+
+    return $authenticated;
+  }
+
   public function getQubitUser()
   {
     return $this->user;

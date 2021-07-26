@@ -18,11 +18,11 @@
 
       <div class="top-dropdown-body">
 
-        <?php echo $form->renderFormTag(url_for(array('module' => 'user', 'action' => 'login'))) ?>
+        <?php echo $form->renderFormTag(url_for(array('module' => 'user', 'action' => 'loginLdap'))) ?>
 
           <?php echo $form->renderHiddenFields() ?>
 
-          <?php echo $form->email->renderRow() ?>
+          <?php echo $form->user->renderRow() ?>
 
           <?php echo $form->password->renderRow(array('autocomplete' => 'off')) ?>
 

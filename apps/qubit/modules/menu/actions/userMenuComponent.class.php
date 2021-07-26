@@ -32,10 +32,10 @@ class MenuUserMenuComponent extends sfComponent
     $this->form->setWidget('next', new sfWidgetFormInputHidden);
     $this->form->setDefault('next', $request->getUri());
 
-    $this->form->setValidator('email', new sfValidatorEmail(array('required' => true), array(
-      'required' => $this->context->i18n->__('You must enter your email address'),
-      'invalid' => $this->context->i18n->__('This isn\'t a valid email address'))));
-    $this->form->setWidget('email', new sfWidgetFormInput);
+    $this->form->setValidator('user', new sfValidatorEmail(array('required' => true), array(
+      'required' => $this->context->i18n->__('You must enter your username'),
+      'invalid' => $this->context->i18n->__('This isn\'t a valid username'))));
+    $this->form->setWidget('user', new sfWidgetFormInput);
 
     $this->form->setValidator('password', new sfValidatorString(array('required' => true), array(
       'required' => $this->context->i18n->__('You must enter your password'))));
