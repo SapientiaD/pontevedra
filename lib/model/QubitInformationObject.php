@@ -3314,6 +3314,21 @@ class QubitInformationObject extends BaseInformationObject
     }
   }
 
+  /**
+   *
+   * @param string $institutionIdentifier
+   * @param type $options
+   * @return QubitInformationObject
+   */
+  public static function getByInstitutionResponsibleIdentifier($institutionIdentifier, $options = array())
+  {
+    $criteria = new Criteria;
+    $criteria->addJoin(QubitInformationObject::ID, QubitInformationObjectI18n::ID);
+    $criteria->add(QubitInformationObjectI18n::INSTITUTION_RESPONSIBLE_IDENTIFIER, $institutionIdentifier);
+
+    return QubitInformationObject::get($criteria, $options)->current();
+  }
+
   /*****************************************************
    Publication Status
   *****************************************************/

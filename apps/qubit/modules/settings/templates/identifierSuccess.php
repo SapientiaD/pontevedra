@@ -52,6 +52,30 @@
           ->label(__('Identifier counter'))
           ->renderRow() ?>
 
+        <?php echo $form->institution_identifier_mask
+          ->label(__('Institution identifier mask'))
+          ->renderRow() ?>
+
+        <?php echo $form->institution_identifier_counter
+          ->label(__('Institution identifier counter'))
+          ->renderRow() ?>
+
+        <?php echo $form->loan_mask
+          ->label(__('Loan mask'))
+          ->renderRow() ?>
+
+        <?php echo $form->loan_counter
+          ->label(__('Loan counter'))
+          ->renderRow() ?>
+
+        <?php echo $form->borrower_identifier_mask
+          ->label(__('Borrower identifier mask'))
+          ->renderRow() ?>
+
+        <?php echo $form->borrower_identifier_counter
+          ->label(__('Borrowe identifier counter'))
+          ->renderRow() ?>
+
         <?php echo $form->separator_character
           ->label(__('Reference code separator'))
           ->renderRow() ?>

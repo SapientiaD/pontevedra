@@ -6202,6 +6202,30 @@
         <source>Add child</source>
         <target>Engadir neno</target>
       </trans-unit>
+      <trans-unit id="institution_identifier_mask">
+        <source>Institution identifier mask</source>
+        <target>Máscara identificadora da institución</target>
+      </trans-unit>
+      <trans-unit id="institution_identifier_counter">
+        <source>Institution identifier counter</source>
+        <target>Contador de identificadores da institución</target>
+      </trans-unit>
+      <trans-unit id="loan_mask">
+        <source>Loan mask</source>
+        <target>Máscara de préstamo</target>
+      </trans-unit>
+      <trans-unit id="loan_counter">
+        <source>Loan counter</source>
+        <target>Contador de préstamos</target>
+      </trans-unit>
+      <trans-unit id="borrower_identifier_mask">
+        <source>Institution identifier mask</source>
+        <target>Máscara identificativa do solicitante</target>
+      </trans-unit>
+      <trans-unit id="borrower_identifier_counter">
+        <source>Borrower identifier mask</source>
+        <target>Contador do identificador do solicitante</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
