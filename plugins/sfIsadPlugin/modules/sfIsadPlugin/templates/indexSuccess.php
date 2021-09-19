@@ -68,13 +68,12 @@
   <div class="field">
     <h3><?php echo __('Date(s)') ?></h3>
     <div class="creationDates">
-      <ul>
         <?php foreach ($resource->getDates() as $item): ?>
-          <li>
+          <li class="li-dates">
             <?php echo render_value_inline(Qubit::renderDateStartEnd($item->getDate(array('cultureFallback' => true)), $item->startDate, $item->endDate)) ?> (<?php echo $item->getType(array('cultureFallback' => true)) ?>)
           </li>
         <?php endforeach; ?>
-      </ul>
+
     </div>
   </div>
 
