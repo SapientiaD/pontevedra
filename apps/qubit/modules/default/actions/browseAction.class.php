@@ -197,18 +197,41 @@ class DefaultBrowseAction extends sfAction
       $request->sortDir = $sortDir;
     }
 
-    $this->limit = sfConfig::get('app_hits_per_page');
-    if (isset($request->limit) && ctype_digit($request->limit))
-    {
-      $this->limit = $request->limit;
-    }
+    $class = get_class($this);
 
-    $requestParameters = $request->getGetParameters();
-    $requestLimit = $requestParameters['limit'];
-
-    if (isset($requestLimit) && ($requestLimit == 10 || $requestLimit == 25 || $requestLimit == 50 || $requestLimit == 100 || $requestLimit == 500))
+    switch ($class)
     {
-      $this->limit = $request->limit = $requestLimit;
+      case 'RepositoryBrowseAction':
+        $this->limit = 9;
+
+        $requestParameters = $request->getGetParameters();
+        $requestLimit = $requestParameters['limit'];
+
+        if (isset($requestLimit) && ($requestLimit == 9 || $requestLimit == 27 || $requestLimit == 60 || $requestLimit == 99 || $requestLimit == 300))
+        {
+          $this->limit = $request->limit = $requestLimit;
+        }
+
+        break;
+
+      default:
+        $this->limit = sfConfig::get('app_hits_per_page');
+
+        if (isset($request->limit) && ctype_digit($request->limit))
+        {
+          $this->limit = $request->limit;
+
+          $requestParameters = $request->getGetParameters();
+          $requestLimit = $requestParameters['limit'];
+
+          if (isset($requestLimit) && ($requestLimit == 10 || $requestLimit == 25 || $requestLimit == 50 || $requestLimit == 100 || $requestLimit == 500))
+          {
+            $this->limit = $request->limit = $requestLimit;
+          }
+
+        }
+
+        break;
     }
 
     $skip = 0;

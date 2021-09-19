@@ -22,7 +22,7 @@
         <?php endif; ?>
       </a>
       <div class="bottom">
-        <?php echo get_component('object', 'clipboardButton', array('slug' => $doc['slug'], 'wide' => false, 'repositoryOrDigitalObjBrowse' => true)) ?><?php echo render_title($authorizedFormOfName) ?>
+        <?php echo get_component('object', 'clipboardButton', array('slug' => $doc['slug'], 'wide' => false, 'repositoryOrDigitalObjBrowse' => true)) ?><p><?php echo render_title($authorizedFormOfName) ?></p>
       </div>
     </div>
   <?php endforeach; ?>
