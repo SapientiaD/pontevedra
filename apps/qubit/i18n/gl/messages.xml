@@ -561,7 +561,7 @@
       </trans-unit>
       <trans-unit id="43336f4179e74b181e42a3075d44ecb4c1a4e999">
         <source>Any field except finding aid text</source>
-        <target>Calquera campo excepto atopar texto de axuda</target>
+        <target>Calquera campo excepto busca texto de axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/_advancedSearch.php</note>
       </trans-unit>
       <trans-unit id="ea25fb97b8a139d560e774dd21b304d01e297bdf">
@@ -646,7 +646,7 @@
       </trans-unit>
       <trans-unit id="871f7c9ccdc06c349daaa27cbddb8f4c05a0e6e4">
         <source>Are you sure you want to delete the finding aid of %1%?</source>
-        <target>Está seguro de que quere eliminar a axuda para atopar% 1%?</target>
+        <target>Seguro que quere eliminar a axuda de busca de %1%?</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/deleteFindingAidSuccess.php</note>
       </trans-unit>
       <trans-unit id="4ffa72ac302c094f8d275fc9d11ab00287903f05">
@@ -796,7 +796,7 @@
       </trans-unit>
       <trans-unit id="0d83fd488d449ec8ef6ad5f4da7801e1aa505153">
         <source>Browse %1% holdings</source>
-        <target>Navegar %1% participacións</target>
+        <target>Navegar %1% fondos ou coleccións</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/repository/templates/_holdingsList.php</note>
       </trans-unit>
       <trans-unit id="38a9abceed22da7f809faa0426ed59841a3d8cc2">
@@ -1146,7 +1146,7 @@
       </trans-unit>
       <trans-unit id="817b79b0af2db11da9523bd5738397ebf823132b">
         <source>Creator</source>
-        <target>Creador</target>
+        <target>Produtor</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/jobs/templates/reportSuccess.php</note>
       </trans-unit>
       <trans-unit id="3f40e5d6ec8e0329634b6e2a48afc2e7255a7e62">
@@ -1336,7 +1336,7 @@
       </trans-unit>
       <trans-unit id="1e36fe6f05b619743082720c3d552432a26a5255">
         <source>Deleting finding aid for: %1%</source>
-        <target>Eliminando axuda para atopar: %1% </target>
+        <target>Eliminando axuda de busca para: %1%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/deleteFindingAidAction.class.php</note>
       </trans-unit>
       <trans-unit id="53577bb5df0ee9b6376e87f4896b6957a25d7a43">
@@ -1911,42 +1911,42 @@
       </trans-unit>
       <trans-unit id="32c2ee9329cbee93fce22aa4ce947887c5b85f48">
         <source>Finding Aid</source>
-        <target>Finding Aid</target>
+        <target>Buscar axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/menuComponent.class.php</note>
       </trans-unit>
       <trans-unit id="e7cf8e65d4821eb42d002d38224bced8e163c219">
         <source>Finding Aid format</source>
-        <target>Finding Aid format</target>
+        <target>Formato de busca de axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsFindingAidForm.class.php</note>
       </trans-unit>
       <trans-unit id="bf45bfb57f516c5e1a3ecc2449328f8f21676a45">
         <source>Finding Aid model</source>
-        <target>Finding Aid model</target>
+        <target>Modelo de busca de axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsFindingAidForm.class.php</note>
       </trans-unit>
       <trans-unit id="22c83452f90bfb5f037c8b98464bfe107976c024">
         <source>Finding Aid model: 'Inventory summary' will include only key details for lower-level descriptions (file, item, part) in a table. 'Full details' includes full lower-level descriptions in the same format used throughout the finding aid.</source>
-        <target>Finding Aid model:: o "Resumo do inventario" incluirá só os detalles clave das descricións de nivel inferior (ficheiro, elemento, parte) nunha táboa. "Detalles completos" inclúe descricións completas de nivel inferior no mesmo formato empregado durante toda a axuda de busca </target>
+        <target>Modelo de axuda para a busca: o "Resumo do inventario" incluirá só os detalles clave das descricións de nivel inferior (ficheiro, elemento, parte) nunha táboa. "Detalles completos" inclúe descricións completas de nivel inferior no mesmo formato empregado durante toda a axuda de busca.</target>
         <note>https://github.com/artefactual/atom/blob/master/lib/form/SettingsFindingAidForm.class.php</note>
       </trans-unit>
       <trans-unit id="6d87ebf5d3625a415e8a8252bf3ca39d566ef765">
         <source>Finding Aid settings</source>
-        <target>Finding Aid axustes</target>
+        <target>Axustes de busca de axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/templates/findingAidSuccess.php</note>
       </trans-unit>
       <trans-unit id="92063e2c3fb1b5332c8546a21f7b263fc6a58472">
         <source>Finding aid</source>
-        <target>Finding aid</target>
+        <target>Buscar axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/_advancedSearch.php</note>
       </trans-unit>
       <trans-unit id="2d48b2766a8bf798e0fbe5cc6ab3a34a3924dbf2">
         <source>Finding aid settings saved.</source>
-        <target>Finding aid acustes gardados.</target>
+        <target>Axustes gardados de buscar axuda.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/settings/actions/findingAidAction.class.php</note>
       </trans-unit>
       <trans-unit id="2c6e6fed8ab01635afb31ca592297498170c5e7d">
         <source>Finding aid text</source>
-        <target>Finding aid texto</target>
+        <target>Texto de buscar axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/_advancedSearch.php</note>
       </trans-unit>
       <trans-unit id="041a5dec481d6bf0724caeaa84bc135d7d9062d4">
@@ -2036,12 +2036,12 @@
       </trans-unit>
       <trans-unit id="1f09f78ad7893772931faa8689239a2b43b931a7">
         <source>Generated finding aid</source>
-        <target>Finding aid xerado</target>
+        <target>Xerado para buscar axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/findingAidLinkComponent.class.php</note>
       </trans-unit>
       <trans-unit id="1b420871831f4203fa147f2bb70506e805280f4e">
         <source>Generating finding aid for: %1%</source>
-        <target>Xerando finding aid para: %1%</target>
+        <target>Xerando axuda para busca:% 1%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/generateFindingAidAction.class.php</note>
       </trans-unit>
       <trans-unit id="1765a374202a857a4411d997f018750fb651d2de">
@@ -2276,7 +2276,7 @@
       </trans-unit>
       <trans-unit id="f18616d6858c5afed733fffed6e2c7c70c695d02">
         <source>If the finding aid is an uploaded PDF, the transcript will be deleted too.</source>
-        <target>Se a finding aid é un PDF cargado, a transcrición tamén se eliminará.</target>
+        <target>Se a axuda para busca é un PDF cargado, a transcrición tamén se eliminará.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/deleteFindingAidSuccess.php</note>
       </trans-unit>
       <trans-unit id="caeb0f968c54a0f7b51ffd2cb07f0d5ba29da724">
@@ -3341,12 +3341,12 @@
       </trans-unit>
       <trans-unit id="2c1a0f953401b2dc6b0c8b56e8741431281fa9a1">
         <source>Part of</source>
-        <target>Parte de</target>
+        <target>Fondo/Colección</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/physicalobject/templates/boxListSuccess.php</note>
       </trans-unit>
       <trans-unit id="3ca168a91e24b1ce371e01343df11195c77e2a13">
         <source>Part of </source>
-        <target>Parte de </target>
+        <target>Fondo/Colección </target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/search/templates/_searchResult.php</note>
       </trans-unit>
       <trans-unit id="8be3c943b1609fffbfc51aad666d0a04adf83c9d">
@@ -3836,7 +3836,7 @@
       </trans-unit>
       <trans-unit id="312386841084261c610413fa4de8b7505f469407">
         <source>Repository</source>
-        <target>Instituci&#xF3;n arquiv&#xED;stica</target>
+        <target>Instituci&#xF3;n</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/object/templates/importSelectSuccess.php</note>
       </trans-unit>
       <trans-unit id="9e3bf8a65c8d74ebd89e045fc671289473cecba0">
@@ -4951,7 +4951,7 @@
       </trans-unit>
       <trans-unit id="15ec5b7b53bb5062f13ed531ae1cd10d7468cfcd">
         <source>Upload finding aid</source>
-        <target>Cargar axuda para atopar</target>
+        <target>Subir axuda para busca</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/uploadFindingAidSuccess.php</note>
       </trans-unit>
       <trans-unit id="ce615eb0760939d32599df2e11cdb851b53a1e83">
@@ -4981,7 +4981,7 @@
       </trans-unit>
       <trans-unit id="e0f74e65d72f39a19b8de146125af8eecd897831">
         <source>Uploaded finding aid</source>
-        <target>Cargou finding aid</target>
+        <target>Cargou axuda de busca</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/findingAidLinkComponent.class.php</note>
       </trans-unit>
       <trans-unit id="da6a3de66f8bdcef072f2153417d99ff120e3b8c">
@@ -4991,7 +4991,7 @@
       </trans-unit>
       <trans-unit id="6e9df9878a863f9dbf774f790a04e528529afe17">
         <source>Uploading finding aid for: %1%</source>
-        <target>Cargando axuda para atopar: %1%</target>
+        <target>Cargando axuda para a busca: %1%</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/uploadFindingAidAction.class.php</note>
       </trans-unit>
       <trans-unit id="070e328ec8aa96ddfae89d2e4ba416e187dfb2a4">
@@ -5176,12 +5176,12 @@
       </trans-unit>
       <trans-unit id="e811e53559284e4e7b09a20bc7e3c5631686a15d">
         <source>With finding aid</source>
-        <target>Con atopar axuda</target>
+        <target>Con busca axuda</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/browseAction.class.php</note>
       </trans-unit>
       <trans-unit id="5a8c5cf7cdade45fec31edd2767061e315a5669d">
         <source>With generated finding aid</source>
-        <target>Con axuda xerada para atopar</target>
+        <target>Coa axuda xerada para busca</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/actions/browseAction.class.php</note>
       </trans-unit>
       <trans-unit id="2a4c41e961e58d623603c7f4cbf3502f1c59af63">

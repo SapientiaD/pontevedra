@@ -41,15 +41,15 @@ class UserClipboardSaveAction extends sfAction
         $this->saveClipboard($allSlugs, $password);
 
         // Inform user of progress
-        $messageText = 'Clipboard saved. Clipoard ID is <b>%1%</b>. Please write this number down. ';
-        $messageText .= 'When you want to reload this clipboard in the future, open the Clipboard menu, ';
-        $messageText .= 'select <a href="%2%">Load clipboard</a>, and enter this number in the Clipboard ID field.';
+        $messageText = $this->context->i18n->__('Clipboard saved. Clipoard ID is <b>%1%</b>. Please write this number down. ');
+        $messageText .= $this->context->i18n->__('When you want to reload this clipboard in the future, open the Clipboard menu, ');
+        $messageText .= $this->context->i18n->__('select <a href="%2%">Load clipboard</a>, and enter this number in the Clipboard ID field.');
 
         $loadUrl = $this->context->routing->generate(null, array('module' => 'user', 'action' => 'clipboardLoad'));
         $message = $this->context->i18n->__($messageText, array('%1%' => $password, '%2%' => $loadUrl));
         $this->context->user->setFlash('notice', $message);
       }
-    } 
+    }
 
     $this->redirect(array('module' => 'user', 'action' => 'clipboard'));
   }
