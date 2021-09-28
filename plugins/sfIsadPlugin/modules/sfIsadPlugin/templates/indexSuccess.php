@@ -345,6 +345,14 @@
 
 </section> <!-- /section#accessionArea -->
 
+<section id="loanArea">
+
+  <h2><?php echo __('Loan area') ?></h2>
+
+  <?php echo get_component('informationobject', 'loans', array('resource' => $resource)) ?>
+
+</section> <!-- /section#loanArea -->
+
 <?php slot('after-content') ?>
   <?php echo get_partial('informationobject/actions', array('resource' => $resource)) ?>
 <?php end_slot() ?>

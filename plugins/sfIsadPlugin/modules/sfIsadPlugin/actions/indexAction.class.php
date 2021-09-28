@@ -40,6 +40,13 @@ class sfIsadPluginIndexAction extends InformationObjectIndexAction
 
     $this->response->setTitle("$title - {$this->response->getTitle()}");
 
+    $loans = QubitLoan::getAscendantLoans($this->resource, array(QubitTerm::LOAN_STATUS_LOANED, QubitTerm::LOAN_STATUS_REQUESTED));
+
+    foreach ($loans as $items)
+    {
+      $this->loanStatus =  $items->getLoanStatus();
+    }
+
     // Function relations
     $criteria = new Criteria;
     $criteria->add(QubitRelation::OBJECT_ID, $this->resource->id);

@@ -1171,8 +1171,13 @@ section .vcard:last-child > .field:last-child > div {
   .title {
     font-size: @baseFontSize * 1.25; // Cancel #content p
     margin-bottom: 0 !important;
-    margin-right: 25px !important;
+    margin-right: 0px !important;
     .text-overflow();
+  }
+
+  .title-loan-result-details {
+    font-size: @baseFontSize * 1.25;
+    margin-bottom: 0px !important;
   }
 
   // Cancel last pharagraph margin
@@ -1196,6 +1201,10 @@ section .vcard:last-child > .field:last-child > div {
     padding: 0;
     color: @grayLight;
     font-size: 90%;
+
+    .borrower {
+      display: inline;
+    }
 
     li {
 

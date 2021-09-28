@@ -931,7 +931,7 @@
       </trans-unit>
       <trans-unit id="b7b743f536d97b8573750e05b4ac448792b8f3bf">
         <source>Click 'Calculate dates' to recalculate the start and end dates of a parent-level description. A job runs in the background, accounting for the earliest and most recent dates across all the child descriptions. The results display in the Start and End fields of the edit page.</source>
-        <target>Fai clic en "Calcular datas" para volver calcular as datas de inicio e fin dunha descrición a nivel de pai. Existe un traballo en segundo plano, que representa as datas máis recentes e máis recentes en todas as descricións infantís. Os resultados móstranse nos campos Inicio e Final da páxina de edición.</target>
+        <target>Fai clic en 'Calcular datas' para volver calcular as datas de inicio e fin dunha descrición a nivel de pai. Existe un traballo en segundo plano, que representa as datas máis recentes e máis recentes en todas as descricións infantís. Os resultados móstranse nos campos Inicio e Final da páxina de edición.</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/informationobject/templates/_calculateDatesLink.php</note>
       </trans-unit>
       <trans-unit id="8018bc225b776673ea47049f6cd786103ef99324">
