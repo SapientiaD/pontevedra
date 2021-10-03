@@ -315,6 +315,8 @@
 
     <h2><?php echo __('Rights area') ?> </h2>
 
+    <?php echo link_to_if(QubitAcl::check($resource, 'update'), '<h2>'.__('Rights area').'</h2>', array($resource, 'module' => 'informationobject', 'action' => 'edit'), array('anchor' => 'rightsArea', 'title' => __('Edit rights area'))) ?>
+
     <div class="relatedRights">
       <?php echo get_component('right', 'relatedRights', array('resource' => $resource)) ?>
     </div>

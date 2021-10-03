@@ -1,8 +1,10 @@
 <div class="field">
   <h3><?php echo __('Related right') ?></h3>
   <?php if (QubitAcl::check($relatedObject, 'update')): ?>
-    <a href="<?php echo url_for(array('module' => 'right', 'action' => 'edit', 'slug' => $resource->slug)) ?>">&nbsp;Edit</a> |
-    <a href="<?php echo url_for(array('module' => 'right', 'action' => 'delete', 'slug' => $resource->slug)) ?>">Delete</a>
+    <?php if ($sf_request->getParameterHolder()->get('action') !== 'index'): ?>
+      <a href="<?php echo url_for(array('module' => 'right', 'action' => 'edit', 'slug' => $resource->slug)) ?>">&nbsp; <?php echo __('Edit') ?></a> |
+      <a href="<?php echo url_for(array('module' => 'right', 'action' => 'delete', 'slug' => $resource->slug)) ?>"><?php echo __('Delete') ?></a>
+    <?php endif; ?>
   <?php endif; ?>
 
   <div>
@@ -64,7 +66,7 @@
       <?php foreach ($resource->grantedRights as $grantedRight): ?>
         <hr />
         <?php echo render_show(__('Act'), render_value_inline($grantedRight->act)) ?>
-        <?php echo render_show(__('Restriction'), render_value_inline(QubitGrantedRight::getRestrictionString($grantedRight->restriction))) ?>
+        <?php echo render_show(__('Restriction'), render_value_inline(__(QubitGrantedRight::getRestrictionString($grantedRight->restriction)))) ?>
         <?php echo render_show(__('Start date'), render_value_inline(Qubit::renderDate($grantedRight->startDate))) ?>
         <?php echo render_show(__('End date'), render_value_inline(Qubit::renderDate($grantedRight->endDate))) ?>
         <?php echo render_show(__('Notes'), render_value_inline($grantedRight->notes)) ?>

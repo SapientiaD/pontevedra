@@ -294,6 +294,14 @@
 
       </fieldset> <!-- /#descriptionControlArea -->
 
+      <fieldset class="collapsible collapsed" id="rightsArea">
+
+        <legend><?php echo __('Rights area') ?></legend>
+
+        <?php echo get_component('right', 'relatedRights', array('resource' => $resource)) ?>
+
+      </fieldset>
+
       <?php echo get_partial('informationobject/adminInfo', array('form' => $form, 'resource' => $resource)) ?>
 
     </div>
