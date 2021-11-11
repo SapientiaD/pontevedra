@@ -165,10 +165,33 @@ class arElasticSearchPluginQuery
       $this->queryBool->addMust($criteria);
     }
 
-    // Default to show only top level descriptions
-    if ($archivalStandard != 'isaar' && (!isset($params['topLod']) || filter_var($params['topLod'], FILTER_VALIDATE_BOOLEAN)))
+    if ((null !== $criteria = $this->getDateRangeLoanExitQuery($params)) && ($archivalStandard == 'loan'))
     {
-      $this->queryBool->addMust(new \Elastica\Query\Term(array('parentId' => QubitInformationObject::ROOT_ID)));
+      $this->queryBool->addMust($criteria);
+    }
+
+    if ((null !== $criteria = $this->getDateRangeLoanReturnQuery($params)) && ($archivalStandard == 'loan'))
+    {
+      $this->queryBool->addMust($criteria);
+    }
+
+    if ((null !== $criteria = $this->getDateRangeLoanExpirationQuery($params)) && ($archivalStandard == 'loan'))
+    {
+      $this->queryBool->addMust($criteria);
+    }
+
+    if ((null !== $criteria = $this->getDateRangeLoanRequestQuery($params)) && ($archivalStandard == 'loan'))
+    {
+      $this->queryBool->addMust($criteria);
+    }
+
+    // Default to show only top level descriptions
+    if ($archivalStandard != 'loan')
+    {
+      if ($archivalStandard != 'isaar' && (!isset($params['topLod']) || filter_var($params['topLod'], FILTER_VALIDATE_BOOLEAN)))
+      {
+        $this->queryBool->addMust(new \Elastica\Query\Term(array('parentId' => QubitInformationObject::ROOT_ID)));
+      }
     }
 
     // Show descriptions related to an actor by an event type,
@@ -283,11 +306,25 @@ class arElasticSearchPluginQuery
       case 'scopeAndContent':
       case 'extentAndMedium':
       case 'authorizedFormOfName':
+        if ($archivalStandard == 'loan')
+        {
+          $fields = array('borrower.i18n.%s.authorizedFormOfName' => 1);
+        }
+
+        break;
+
       case 'datesOfExistence':
       case 'history':
       case 'legalStatus':
       case 'generalContext':
       case 'institutionResponsibleIdentifier':
+        if ($archivalStandard == 'loan')
+        {
+          $fields = array('borrower.i18n.%s.institutionResponsibleIdentifier' => 1);
+        }
+
+        break;
+
       case 'sources':
       case 'places':
         $fields = array('i18n.%s.'.$field => 1);
@@ -373,9 +410,20 @@ class arElasticSearchPluginQuery
 
         break;
 
-      case '_all':
+      case 'description':
+        $fields = array('i18n.%s.description' => 1);
+
+        break;
+
+      case 'informationObjects':
       default:
         $documentType = ($archivalStandard == 'isaar') ? 'actor' : 'informationObject';
+
+        if ($archivalStandard == 'loan')
+        {
+          $documentType = 'loan';
+        }
+
         $fields = arElasticSearchPluginUtil::getAllFields($documentType);
 
         break;
@@ -584,6 +632,174 @@ class arElasticSearchPluginQuery
     $queryNested->setQuery($query);
 
     return $queryNested;
+  }
+
+  protected function getDateRangeLoanExitQuery($params)
+  {
+    if (empty($params['exitStart']) && empty($params['exitEnd']))
+    {
+      return;
+    }
+
+    $exitStartDateQuery = null;
+    if (!empty($params['exitStart']))
+    {
+      $exitStartDateQuery = new \Elastica\Query\Range('exitDate', ['gte' => $params['exitStart']]);
+    }
+
+    $exitEndDateQuery = null;
+    if (!empty($params['exitEnd']))
+    {
+      $exitEndDateQuery = new \Elastica\Query\Range('exitDate', ['lte' => $params['exitEnd']]);
+    }
+
+    if (empty($exitStartDateQuery) || empty($exitEndDateQuery))
+    {
+      if (!empty($exitStartDateQuery))
+      {
+        $this->queryBool->addMust($exitStartDateQuery);
+      }
+      else if (!empty($exitEndDateQuery))
+      {
+        $this->queryBool->addMust($exitEndDateQuery);
+      }
+
+      return;
+    }
+
+    $exitDateQuery = new \Elastica\Query\BoolQuery();
+
+    $exitDateQuery->addMust($exitStartDateQuery);
+    $exitDateQuery->addMust($exitEndDateQuery);
+    $this->queryBool->addMust($exitDateQuery);
+
+    return;
+  }
+
+  protected function getDateRangeLoanReturnQuery($params)
+  {
+    if (empty($params['returnStart']) && empty($params['returnEnd']))
+    {
+      return;
+    }
+
+    $returnStartDateQuery = null;
+    if (!empty($params['returnStart']))
+    {
+      $returnStartDateQuery = new \Elastica\Query\Range('exitDate', ['gte' => $params['returnStart']]);
+    }
+
+    $returnEndDateQuery = null;
+    if (!empty($params['returnEnd']))
+    {
+      $returnEndDateQuery = new \Elastica\Query\Range('exitDate', ['lte' => $params['returnEnd']]);
+    }
+
+    if (empty($returnStartDateQuery) || empty($returnEndDateQuery))
+    {
+      if (!empty($returnStartDateQuery))
+      {
+        $this->queryBool->addMust($returnStartDateQuery);
+      }
+      else if (!empty($returnEndDateQuery))
+      {
+        $this->queryBool->addMust($returnEndDateQuery);
+      }
+
+      return;
+    }
+
+    $returnDateQuery = new \Elastica\Query\BoolQuery();
+
+    $returnDateQuery->addMust($returnStartDateQuery);
+    $returnDateQuery->addMust($returnEndDateQuery);
+    $this->queryBool->addMust($returnDateQuery);
+
+    return;
+  }
+
+  protected function getDateRangeLoanExpirationQuery($params)
+  {
+    if (empty($params['expirationStart']) && empty($params['expirationEnd']))
+    {
+      return;
+    }
+
+    $expirationStartDateQuery = null;
+    if (!empty($params['expirationStart']))
+    {
+      $expirationStartDateQuery = new \Elastica\Query\Range('exitDate', ['gte' => $params['expirationStart']]);
+    }
+
+    $expirationEndDateQuery = null;
+    if (!empty($params['expirationEnd']))
+    {
+      $expirationEndDateQuery = new \Elastica\Query\Range('exitDate', ['lte' => $params['expirationEnd']]);
+    }
+
+    if (empty($expirationStartDateQuery) || empty($expirationEndDateQuery))
+    {
+      if (!empty($expirationStartDateQuery))
+      {
+        $this->queryBool->addMust($expirationStartDateQuery);
+      }
+      else if (!empty($expirationEndDateQuery))
+      {
+        $this->queryBool->addMust($expirationEndDateQuery);
+      }
+
+      return;
+    }
+
+    $expirationDateQuery = new \Elastica\Query\BoolQuery();
+
+    $expirationDateQuery->addMust($expirationStartDateQuery);
+    $expirationDateQuery->addMust($expirationEndDateQuery);
+    $this->queryBool->addMust($expirationDateQuery);
+
+    return;
+  }
+
+    protected function getDateRangeLoanRequestQuery($params)
+  {
+    if (empty($params['requestStart']) && empty($params['requestEnd']))
+    {
+      return;
+    }
+
+    $requestStartDateQuery = null;
+    if (!empty($params['requestStart']))
+    {
+      $requestStartDateQuery = new \Elastica\Query\Range('exitDate', ['gte' => $params['requestStart']]);
+    }
+
+    $requestEndDateQuery = null;
+    if (!empty($params['requestEnd']))
+    {
+      $requestEndDateQuery = new \Elastica\Query\Range('exitDate', ['lte' => $params['requestEnd']]);
+    }
+
+    if (empty($requestStartDateQuery) || empty($requestEndDateQuery))
+    {
+      if (!empty($requestStartDateQuery))
+      {
+        $this->queryBool->addMust($requestStartDateQuery);
+      }
+      else if (!empty($requestEndDateQuery))
+      {
+        $this->queryBool->addMust($requestEndDateQuery);
+      }
+
+      return;
+    }
+
+    $requestDateQuery = new \Elastica\Query\BoolQuery();
+
+    $requestDateQuery->addMust($requestStartDateQuery);
+    $requestDateQuery->addMust($requestEndDateQuery);
+    $this->queryBool->addMust($requestDateQuery);
+
+    return;
   }
 
   /**

@@ -644,7 +644,7 @@
 
       // Don't change user input value when enter is pressed with datepicker
       // It must be added before the datepicker is initialized
-      $('#startDate, #endDate').bind('keydown', function (event) {
+      $('#startDate, #endDate, #exitStart, #exitEnd, #returnStart, #returnEnd, #expirationStart, #expirationEnd, #requestStart, #requestEnd ').bind('keydown', function (event) {
         if (event.which == 13) {
           var e = jQuery.Event('keydown');
           e.which = 9;
@@ -704,6 +704,54 @@
         sd.val(sd.val() + '-01-01');
       }
       var ed = this.$form.find('#endDate');
+      if (/^\d{4}$/.test(ed.val()))
+      {
+        ed.val(ed.val() + '-12-31');
+      }
+
+      // Fix only year dates on form submit
+      var sd = this.$form.find('#exitStart');
+      if (/^\d{4}$/.test(sd.val()))
+      {
+        sd.val(sd.val() + '-01-01');
+      }
+      var ed = this.$form.find('#exitEnd');
+      if (/^\d{4}$/.test(ed.val()))
+      {
+        ed.val(ed.val() + '-12-31');
+      }
+
+      // Fix only year dates on form submit
+      var sd = this.$form.find('#returnStart');
+      if (/^\d{4}$/.test(sd.val()))
+      {
+        sd.val(sd.val() + '-01-01');
+      }
+      var ed = this.$form.find('#returnEnd');
+      if (/^\d{4}$/.test(ed.val()))
+      {
+        ed.val(ed.val() + '-12-31');
+      }
+
+      // Fix only year dates on form submit
+      var sd = this.$form.find('#expirationStart');
+      if (/^\d{4}$/.test(sd.val()))
+      {
+        sd.val(sd.val() + '-01-01');
+      }
+      var ed = this.$form.find('#expirationEnd');
+      if (/^\d{4}$/.test(ed.val()))
+      {
+        ed.val(ed.val() + '-12-31');
+      }
+
+      // Fix only year dates on form submit
+      var sd = this.$form.find('#requestStart');
+      if (/^\d{4}$/.test(sd.val()))
+      {
+        sd.val(sd.val() + '-01-01');
+      }
+      var ed = this.$form.find('#requestEnd');
       if (/^\d{4}$/.test(ed.val()))
       {
         ed.val(ed.val() + '-12-31');
@@ -809,7 +857,7 @@
   $(function ()
     {
       // Find search for if on an appropriate page
-      var $advancedSearch = $('body.informationobject.browse,body.actor.browse,body.search.descriptionUpdates');
+      var $advancedSearch = $('body.informationobject.browse,body.actor.browse,body.search.descriptionUpdates,body.loan.browse');
       if (0 < $advancedSearch.length)
       {
         new AdvancedSearch($advancedSearch.get(0));

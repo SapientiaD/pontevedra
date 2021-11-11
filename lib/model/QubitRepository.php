@@ -553,4 +553,67 @@ class QubitRepository extends BaseRepository
   {
     return is_file($this->getBannerPath(true));
   }
+
+  /**
+   * Get an array with all repositories in pair (id)=>title
+   *
+   * @return array
+   */
+  public static function getAllReposId()
+  {
+    $repos = array();
+
+    foreach (QubitRepository::getAll() as $repo)
+    {
+      $repos[$repo->id] = $repo->__toString();
+    }
+    unset($repos[6]);
+
+    return $repos;
+  }
+
+  /**
+   * Get the repositories that the actual user has permissions for "action"
+   *
+   * @return array of repository id
+   */
+  public static function getAllowedRepos($action)
+  {
+    $repositoryRulesForAction = QubitAcl::getRepositoryAccess($action);
+    $allRepos = QubitRepository::getAllReposId();
+    $allowedRepos = array();
+
+    if (($repositoryRulesForAction[0]['id'] == '*') && (QubitAcl::DENY == $repositoryRulesForAction[0]['access']))
+    {
+      // All repositories are denied
+      return array();
+    }
+    else if (($repositoryRulesForAction[0]['id'] == '*') && (QubitAcl::GRANT == $repositoryRulesForAction[0]['access']))
+    {
+      // All are allowed
+      return $allRepos;
+    }
+    else
+    {
+      $globalRule = array_pop($repositoryRulesForAction);
+
+      if ($globalRule['access'] == QubitAcl::DENY)
+      {
+        foreach ($repositoryRulesForAction as $rule) {
+          $allowedRepos[$rule['id']] = $allRepos[$rule['id']];
+        }
+      }
+      else
+      {
+        $allowedRepos = $allRepos;
+
+        foreach ($repositoryRulesForAction as $rule)
+        {
+          unset($allowedRepos[$rule['id']]);
+        }
+      }
+
+      return $allowedRepos;
+    }
+  }
 }
