@@ -74,7 +74,7 @@ class QubitTaxonomy extends BaseTaxonomy
     // Metadata templates
     AIP_TYPE_ID = 71,
 
-    THEMATIC_AREA_ID = 13053023,
+    THEMATIC_AREA_ID = 13192639,
     GEOGRAPHIC_SUBREGION_ID = 73,
 
     // DACS notes
@@ -112,7 +112,9 @@ class QubitTaxonomy extends BaseTaxonomy
       self::PUBLICATION_STATUS_ID,
       self::ACTOR_NAME_TYPE_ID,
       self::INFORMATION_OBJECT_TEMPLATE_ID,
-      self::JOB_STATUS_ID);
+      self::JOB_STATUS_ID,
+      self::LOAN_STATUS_ID,
+      self::LOAN_TYPE_ID);
 
   public function __construct($id = null)
   {

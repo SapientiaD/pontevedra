@@ -175,15 +175,15 @@ class QubitTerm extends BaseTerm
     // Accession alternative identifier taxonomy
     ACCESSION_ALTERNATIVE_IDENTIFIER_DEFAULT_TYPE_ID = 192,
 
-    PUBLICATION_STATUS_PRIVATE_ID = 13053105,
+    PUBLICATION_STATUS_PRIVATE_ID = 13192722,
     // Loan plugin terms
     LOAN_ID = 183,
     BORROWER_ID = 184,
     LOAN_STATUS_REQUESTED = 185, // Requested no active / Solicitado, no activado
-    LOAN_STATUS_LOANED = 13053100,    // Loaned, active / En préstamo, activo
-    LOAN_STATUS_ANNULLED = 13053101,  // Loan requested / En préstamo, activo, fecha de devolución superada
-    LOAN_STATUS_REJECTED = 13053102,
-    LOAN_STATUS_RETURNED = 13053103,     // Returned, inactive. / Devuelto, inactivo, préstamo finalizado
+    LOAN_STATUS_LOANED = 13192717,    // Loaned, active / En préstamo, activo
+    LOAN_STATUS_ANNULLED = 13192718,  // Loan requested / En préstamo, activo, fecha de devolución superada
+    LOAN_STATUS_REJECTED = 13192719,
+    LOAN_STATUS_RETURNED = 13192720,     // Returned, inactive. / Devuelto, inactivo, préstamo finalizado
     LOAN_PRIVATE_NOTE_ID = 5075190,     // Used in notes taxonomy
     LOAN_TYPE_ROOM_CONSULTATION = 5075405,
     LOAN_TYPE_LOAN = 5075406,
