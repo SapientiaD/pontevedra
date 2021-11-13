@@ -58,6 +58,16 @@
             return [min.join('-'), max.join('-')];
           }
 
+          function isValidDate(date)
+          {
+            if (Object.prototype.toString.call(date) !== "[object Date]")
+              {
+                  return false;
+              }
+
+              return !isNaN(date.getTime());
+          }
+
           $('.date', context).each(bindParse);
 
           // Use $(document).on('loadFunctions') to add function in new rows created with multiRow.js
