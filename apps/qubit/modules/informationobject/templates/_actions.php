@@ -37,7 +37,7 @@
               <li class="divider"></li>
 
               <li><?php echo link_to(__('Link physical storage'), array($resource, 'module' => 'object', 'action' => 'editPhysicalObjects')) ?></li>
-
+              <!--
               <li class="divider"></li>
 
               <?php if (0 < count($resource->digitalObjectsRelatedByobjectId) && QubitDigitalObject::isUploadAllowed()): ?>
@@ -49,7 +49,7 @@
               <?php if ((null === $resource->repository || 0 != $resource->repository->uploadLimit) && QubitDigitalObject::isUploadAllowed()): ?>
                 <li><?php echo link_to(__('Import digital objects'), array($resource, 'module' => 'informationobject', 'action' => 'multiFileUpload')) ?></li>
               <?php endif; // upload quota is non-zero ?>
-
+              -->
               <li class="divider"></li>
 
               <li><?php echo link_to(__('Create new rights'), array($resource,  'sf_route' => 'slug/default', 'module' => 'right', 'action' => 'edit')) ?></li>
