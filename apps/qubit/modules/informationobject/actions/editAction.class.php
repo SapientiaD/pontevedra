@@ -253,7 +253,7 @@ class InformationObjectEditAction extends DefaultEditAction
       case 'title':
         $this->form->setDefault($name, $this->resource[$name]);
         $this->form->setValidator($name, new sfValidatorString);
-        $this->form->setWidget($name, new sfWidgetFormInput);
+        $this->form->setWidget($name, new sfWidgetFormTextarea);
 
         break;
 
