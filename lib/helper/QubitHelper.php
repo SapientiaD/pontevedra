@@ -287,9 +287,21 @@ function render_treeview_node($item, array $classes = array(), array $options = 
 
       // Title
       $title = '';
-      if ($item->identifier)
+      if (strlen($item->identifier))
       {
-        $title = $item->identifier . "&nbsp;-&nbsp;";
+        if (($item->levelOfDescriptionId == QubitTerm::LEVEL_FONDO) ||
+          ($item->levelOfDescriptionId == QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA) ||
+          ($item->levelOfDescriptionId == QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE)
+        )
+        {
+          $title = $item->identifier . "&nbsp;";
+        }
+        else
+        {
+          // Pintamos el código de referencia heredado sin la parte del fondo
+          $rf    = $item->getReferenceCode();
+          $title = substr($rf, stripos($rf, '-') + 1) . "&nbsp;";
+        }
       }
       $title .= render_title($item);
 
