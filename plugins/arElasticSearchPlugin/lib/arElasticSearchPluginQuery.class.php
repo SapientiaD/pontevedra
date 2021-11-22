@@ -309,9 +309,9 @@ class arElasticSearchPluginQuery
         if ($archivalStandard == 'loan')
         {
           $fields = array('borrower.i18n.%s.authorizedFormOfName' => 1);
-        }
 
-        break;
+          break;
+        }
 
       case 'datesOfExistence':
       case 'history':
@@ -321,9 +321,9 @@ class arElasticSearchPluginQuery
         if ($archivalStandard == 'loan')
         {
           $fields = array('borrower.i18n.%s.institutionResponsibleIdentifier' => 1);
-        }
 
-        break;
+          break;
+        }
 
       case 'sources':
       case 'places':
@@ -416,6 +416,11 @@ class arElasticSearchPluginQuery
         break;
 
       case 'informationObjects':
+        $fields = array('informationObjects' => 1);
+
+        break;
+
+      case '_all':
       default:
         $documentType = ($archivalStandard == 'isaar') ? 'actor' : 'informationObject';
 
