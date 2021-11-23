@@ -107,6 +107,23 @@ contents;
   return $result;
 }
 
+function render_print($label, $value)
+{
+  if ($value == "")
+  {
+    return;
+  }
+  return <<<return
+<div class="field_print">
+  <h3>$label</h3>
+  <div>
+    $value
+  </div>
+</div>
+
+return;
+}
+
 function render_show_repository($label, $resource)
 {
   if (isset($resource->repository))

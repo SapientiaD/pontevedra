@@ -17,6 +17,13 @@
     </li>
 
     <li>
+      <a href="<?php echo url_for(array($resource, 'module' => 'informationobject', 'action' => 'print')) ?>" target="_blank">
+        <i class="fa fa-print"></i>
+        <?php echo __('Print') ?>
+      </a>
+    </li>
+
+    <li>
       <?php if (isset($resource) && sfConfig::get('app_enable_institutional_scoping') && $sf_user->hasAttribute('search-realm') ): ?>
         <a href="<?php echo url_for(array(
           'module' => 'informationobject',
