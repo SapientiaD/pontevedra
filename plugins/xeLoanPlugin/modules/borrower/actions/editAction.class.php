@@ -130,7 +130,6 @@ class BorrowerEditAction extends DefaultEditAction
           $this->form->setDefault('institutionResponsibleIdentifier', QubitBorrower::generateInstitutionIdentifier());
         }
 
-        $this->form->setValidator('institutionResponsibleIdentifier', new sfValidatorString);
         $this->form->setWidget('institutionResponsibleIdentifier', new sfWidgetFormInput(array(), array('disabled' => 'disabled')));
 
         break;
@@ -159,9 +158,20 @@ class BorrowerEditAction extends DefaultEditAction
       case 'streetAddress':
       case 'website':
       case 'department':
+      case 'institutionResponsibleIdentifier':
+        $this->form->setDefault('institutionResponsibleIdentifier', ($this->resource->institutionResponsibleIdentifier));
+
+        if (!isset($this->resource->id))
+        {
+          $this->form->setDefault('institutionResponsibleIdentifier', QubitBorrower::generateInstitutionIdentifier());
+        }
+
+        break;
+
       case 'institution':
         $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
         break;
+
       default:
         return parent::processField($field);
     }
