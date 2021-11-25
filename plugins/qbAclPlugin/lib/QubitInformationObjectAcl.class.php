@@ -36,6 +36,7 @@ class QubitInformationObjectAcl extends QubitAcl
     'viewDraft' => 'View draft',
     'publish' => 'Publish',
     'readMaster' => 'Access master',
+    'loan' => 'Loan',
     'readReference' => 'Access reference',
     'readThumbnail' => 'Access thumbnail'
   );

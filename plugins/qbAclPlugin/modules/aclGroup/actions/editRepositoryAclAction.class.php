@@ -48,6 +48,7 @@ class AclGroupEditRepositoryAclAction extends AclGroupEditDefaultAclAction
     // List of actions without translate
     $this->basicActions = QubitAcl::$ACTIONS;
     unset($this->basicActions['translate']);
+    $this->basicActions['loan'] = 'Loan';
 
     if ($request->isMethod('post'))
     {

@@ -37,6 +37,8 @@
               <li class="divider"></li>
 
               <li><?php echo link_to(__('Link physical storage'), array($resource, 'module' => 'object', 'action' => 'editPhysicalObjects')) ?></li>
+
+              <li><?php echo link_to(__('Loan'), array('module' => 'loan', 'action' => 'add', 'io' => url_for(array($resource, 'module' => 'informationobject')))) ?></li>
               <!--
               <li class="divider"></li>
 

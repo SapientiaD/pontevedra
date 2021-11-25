@@ -26,7 +26,7 @@ class LoanEditAction extends DefaultEditAction
   {
     if (!$this->relatedBorrowerComponent->validResources)
     {
-      throw new sfValidatorError($validator, $this->context->i18n->__('At least one borrower is required'));
+      //throw new sfValidatorError($validator, $this->context->i18n->__('At least one borrower is required'));
     }
 
     return $values;
