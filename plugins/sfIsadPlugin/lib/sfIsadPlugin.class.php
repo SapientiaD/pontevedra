@@ -54,6 +54,19 @@ class sfIsadPlugin implements ArrayAccess
       $string .= "({$publicationStatus->status->__toString()})";
     }
 
+    // Add loaned
+    $loans = QubitLoan::getAscendantLoans($this->resource, array(QubitTerm::LOAN_STATUS_LOANED, QubitTerm::LOAN_STATUS_REQUESTED));
+
+    foreach ($loans as $items)
+    {
+      $loanStatus =  $items->getLoanStatus();
+    }
+
+    if (isset($loanStatus))
+    {
+      $string .= ". <b style='color: #9b0f3e';>$loanStatus</b>";
+    }
+
     return $string;
   }
 
