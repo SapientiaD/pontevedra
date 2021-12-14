@@ -254,7 +254,7 @@ function render_treeview_node($item, array $classes = array(), array $options = 
       $dataTitle[] = render_title($item->levelOfDescription);
     }
 
-    if ((null !== $status = $item->getPublicationStatus()) && QubitTerm::PUBLICATION_STATUS_DRAFT_ID == $status->statusId)
+    if ((null !== $status = $item->getPublicationStatus()) && (QubitTerm::PUBLICATION_STATUS_DRAFT_ID == $status->statusId || QubitTerm::PUBLICATION_STATUS_PRIVATE_ID == $status->statusId))
     {
       $dataTitle[] = render_title($item->getPublicationStatus());
     }

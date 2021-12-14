@@ -82,6 +82,7 @@ class SearchDescriptionUpdatesAction extends sfAction
         $choices = array(
           QubitTerm::PUBLICATION_STATUS_PUBLISHED_ID => QubitTerm::getById(QubitTerm::PUBLICATION_STATUS_PUBLISHED_ID)->name,
           QubitTerm::PUBLICATION_STATUS_DRAFT_ID => QubitTerm::getById(QubitTerm::PUBLICATION_STATUS_DRAFT_ID)->name,
+          QubitTerm::PUBLICATION_STATUS_PRIVATE_ID => QubitTerm::getById(QubitTerm::PUBLICATION_STATUS_PRIVATE_ID)->name,
           'all' => $this->context->i18n->__('All')
         );
 
