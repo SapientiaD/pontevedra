@@ -46,7 +46,7 @@ class sfRadPlugin implements ArrayAccess
     }
 
     $publicationStatus = $this->resource->getPublicationStatus();
-    if (isset($publicationStatus) && QubitTerm::PUBLICATION_STATUS_DRAFT_ID == $publicationStatus->statusId)
+    if (isset($publicationStatus) && (QubitTerm::PUBLICATION_STATUS_PRIVATE_ID == $publicationStatus->statusId || QubitTerm::PUBLICATION_STATUS_DRAFT_ID == $publicationStatus->statusId))
     {
       $string .= (!empty($string)) ? ' ' : '';
       $string .= "({$publicationStatus->status->__toString()})";

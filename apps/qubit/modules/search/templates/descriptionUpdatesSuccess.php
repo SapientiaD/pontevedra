@@ -111,7 +111,7 @@
 
                 <?php echo link_to(render_title(get_search_i18n($doc, 'title', array('allowEmpty' => false))), array('slug' => $doc['slug'], 'module' => 'informationobject')) ?>
                 <?php $status = (isset($doc['publicationStatusId'])) ? QubitTerm::getById($doc['publicationStatusId']) : null ?>
-                <?php if (isset($status) && (($status->statusId == QubitTerm::PUBLICATION_STATUS_DRAFT_ID) || ($status->statusId == QubitTerm::PUBLICATION_STATUS_PRIVATE_ID))): ?><span class="note2"><?php echo ' ('.render_value_inline($status).')' ?></span><?php endif; ?>
+                <?php if (isset($status) && (($status->id == QubitTerm::PUBLICATION_STATUS_DRAFT_ID) || ($status->id == QubitTerm::PUBLICATION_STATUS_PRIVATE_ID))): ?><span class="note2"><?php echo ' ('.render_value_inline($status).')' ?></span><?php endif; ?>
 
               <?php elseif ('QubitActor' == $className): ?>
 
