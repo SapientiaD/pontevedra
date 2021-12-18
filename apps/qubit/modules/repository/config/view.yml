@@ -18,7 +18,41 @@ editThemeSuccess:
     blank:
     description:
 
+loanListSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+
+loanListCriteria:
+  javascripts:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/jquery.once.js:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/collapse:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/form:
+    /vendor/yui/calendar/calendar-min:
+    description:
+    date:
+
+boxListCriteria:
+  stylesheets:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/ui/ui.all.css:
+  javascripts:
+    /js/advancedSearch.js:
+    /plugins/sfDrupalPlugin/vendor/drupal/misc/ui/ui.datepicker.js:
+
+boxListSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+    print-depo: { media: all }
+
+itemStatsSuccess:
+  styleSheets:
+    print-preview: {media: all, position: last }
+
 all:
   components:
     css:
       [repository, stylesheet]
+
+printSuccess:
+  stylesheets:
+    print-preview: { media: all, position: last }
+    print-depo: { media: all }

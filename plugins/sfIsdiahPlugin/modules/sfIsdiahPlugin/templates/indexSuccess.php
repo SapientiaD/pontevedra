@@ -55,6 +55,23 @@
   </ul>
   <?php echo get_component('object', 'clipboardButton', array('slug' => $resource->slug, 'wide' => true)) ?>
 
+  <section id="action-icons">
+    <ul>
+      <li>
+        <a href="<?php echo url_for(array($resource, 'module' => 'repository', 'action' => 'reports')) ?>">
+          <i class="fa fa-print"></i>
+            <?php echo __('Reports') ?>
+        </a>
+      </li>
+      <li>
+        <a href="<?php echo url_for(array($resource, 'module' => 'repository', 'action' => 'print')) ?>" target="_blank">
+          <i class="fa fa-print"></i>
+            <?php echo __('Print') ?>
+          </a>
+        </li>
+    </ul>
+  </section>
+
   <?php if (isset($primaryContact)): ?>
     <section id="primary-contact">
       <h4><?php echo __('Primary contact') ?></h4>

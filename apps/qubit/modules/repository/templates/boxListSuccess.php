@@ -1,0 +1,42 @@
+<?php decorate_with('layout_print') ?>
+<div id="wrapper">
+<div id="header">
+<div id="logo">
+    <?php if ($repository->existsLogo()): ?>
+        <?php echo image_tag($repository->getLogoPath()) ?>
+    <?php else: ?>
+        <h2><?php echo render_title($repository) ?></h2>
+    <?php endif; ?>
+</div>      
+
+<div id="rte">
+    <span class="titleRepo">    <?php echo render_title($repository) ?><br/></span>
+    <?php echo render_value($repoAddress->street_address) . " - " 
+             . render_value($repoAddress->postal_code) . " "
+             . render_value($repoAddress->city)?><br/>
+    <?php echo "Tfno: ".render_value($repoAddress->telephone) ?><br/>
+    <?php echo render_value($repoAddress->email) ?><br/>
+    <?php echo render_value($repoAddress->website) ?>
+</div>
+</div>
+<br>
+<br>
+<div class="titleBoxList"><?php echo __('List of boxes from') . " " . render_title($resource) ?></div>
+
+<div class="total"><?php echo __('Total boxes') . " : ". $totalBoxes . " // ". __('Total expedients') . " : " . $totalItems; ?> </div>
+<?php foreach ($listOfBoxes as $key => $value): ?>
+  <?php if ($value['type'] === 'box'): ?>
+    <div class="box level_1"><?php echo __('Box') . " " . $value['value'] ?></div>
+  <?php elseif ($value['type'] === 'exp'): ?>
+    <div class="box level_2">Exp: <?php echo $value['value']; ?> </div>
+  <?php elseif ($value['type'] === 'item'): ?>
+    <div class="exp level_3">
+        Exp: <?php echo $value['identifier'] . " - " . 
+                link_to($value['depo'], array('module' => 'search', 'query' => '"'.$value['depo'].'"'), array('target' => 'blank')) ?>
+        <?php echo " | " . $value['title'] ?>
+    </div>
+  <?php endif; ?>
+
+<?php endforeach; ?>
+
+</div>
