@@ -133,6 +133,8 @@ class xeMassiveChangesJob extends arBaseJob
    */
   protected function changeAndExportResults($parameters, $path = false, $job = false)
   {
+
+      var_dump($parameters);
     $itemsExported = 0;
     // If no path supplied, just a count of what would be exported is desired so don't actually set up an export
     $field = $parameters['params']['field'];
@@ -220,14 +222,14 @@ class xeMassiveChangesJob extends arBaseJob
                   }
                   else
                   {
-                    $this->object->field= $parameters['params']['replace'];
+                    $this->object->$field= $parameters['params']['replace'];
                   }
                 }
               }
 
               if ($parameters['params']['option'] === 'partial')
               {
-                $oldValue = $this->object->$parameters['params']['field'];
+                $oldValue = $this->object->$field;
 
                 if ($parameters['params']['caseSensitive'] === true)
                 {
