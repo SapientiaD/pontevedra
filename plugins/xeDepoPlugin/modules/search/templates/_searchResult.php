@@ -60,7 +60,7 @@
           <?php endif; ?>
         <?php endif; ?>
 
-        <?php if (isset($doc['publicationStatusId']) && QubitTerm::PUBLICATION_STATUS_DRAFT_ID == $doc['publicationStatusId']) : ?>
+        <?php if (isset($doc['publicationStatusId']) && (QubitTerm::PUBLICATION_STATUS_DRAFT_ID == $doc['publicationStatusId'] || QubitTerm::PUBLICATION_STATUS_PRIVATE_ID == $doc['publicationStatusId'])): ?>
           <li class="publication-status"><?php echo render_value_inline(QubitCache::getLabel($doc['publicationStatusId'], 'QubitTerm')) ?></li>
         <?php endif; ?>
         <?php if (isset($doc['partOf'])) : ?>
