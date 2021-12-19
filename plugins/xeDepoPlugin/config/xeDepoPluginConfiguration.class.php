@@ -34,7 +34,8 @@ class xeDepoPluginConfiguration extends sfPluginConfiguration
     }
     else
     {
-      $context->response->addStylesheet('/plugins/xeDepoPlugin/css/main.css', 'last', array('media' => 'all'));
+      $context->response->addStylesheet('/plugins/xeDepoPlugin/css/main.css', 'last', array('media' => 'screen'));
+      $context->response->addStylesheet('/plugins/xeDepoPlugin/css/print.min.css', 'last', array('media' => 'print'));
     }
   }
 

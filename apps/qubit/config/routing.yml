@@ -67,7 +67,7 @@ informationobject/action:
   class: QubitResourceRoute
   param:
     module: informationobject
-    action: { pattern: 'fileList|multiFileUpload|rename|reports|slugPreview|modifications|calculateDates|reports' }
+    action: { pattern: 'fileList|multiFileUpload|rename|reports|slugPreview|modifications|calculateDates' }
 
 term/action:
   url: /:slug/:action
@@ -81,6 +81,11 @@ oai:
   param:
     module: arOaiPlugin
     action: index
+
+soap:
+  url: /;soap/:action
+  param:
+    module: xeSoapPlugin
 
 # ------------------------------------------------------------------------------
 
