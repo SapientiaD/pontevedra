@@ -122,10 +122,13 @@ class RepositoryBrowseAction extends DefaultBrowseAction
     }
     else
     {
+      $fields = array(
+        'i18n.%s.authorizedFormOfName' => 1,
+        'identifier' => 1);
+
       $this->search->queryBool->addMust(
         arElasticSearchPluginUtil::generateBoolQueryString(
-          $request->subquery, arElasticSearchPluginUtil::getAllFields('repository')
-        )
+          $request->subquery, $fields)
       );
     }
 
