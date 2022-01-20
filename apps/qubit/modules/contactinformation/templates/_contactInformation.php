@@ -83,14 +83,14 @@
   <div class="field">
     <h3><?php echo __('Email') ?></h3>
     <div class="email">
-      <?php echo render_value_inline($contactInformation->email) ?>
+      <?php echo auto_link_text(render_value_inline($contactInformation->email)) ?>
     </div>
   </div>
 
   <div class="field">
     <h3><?php echo __('URL') ?></h3>
     <div class="url">
-      <?php echo render_value_inline($contactInformation->website) ?>
+      <?php echo auto_link_text(render_value($contactInformation->website)) ?>
     </div>
   </div>
 
