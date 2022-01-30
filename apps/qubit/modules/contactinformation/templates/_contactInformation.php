@@ -80,19 +80,23 @@
     </div>
   </div>
 
-  <div class="field">
-    <h3><?php echo __('Email') ?></h3>
-    <div class="email">
-      <?php echo auto_link_text(render_value_inline($contactInformation->email)) ?>
+  <?php if($contactInformation->email): ?>
+    <div class="field">
+      <h3><?php echo __('Email') ?></h3>
+      <div class="email">
+        <?php echo auto_link_text(render_value($contactInformation->email)) ?>
+      </div>
     </div>
-  </div>
+  <?php endif; ?>
 
-  <div class="field">
-    <h3><?php echo __('URL') ?></h3>
-    <div class="url">
-      <?php echo auto_link_text(render_value($contactInformation->website)) ?>
+  <?php if($contactInformation->website): ?>
+    <div class="field">
+      <h3><?php echo __('URL') ?></h3>
+      <div class="url">
+        <?php echo auto_link_text(render_value($contactInformation->website)) ?>
+      </div>
     </div>
-  </div>
+  <?php endif; ?>
 
   <div class="field">
     <h3><?php echo __('Note') ?></h3>
