@@ -10,11 +10,11 @@
       </trans-unit>
       <trans-unit id="8">
         <source>Search %1%</source>
-        <target>Buscar %1%</target>
+        <target>Pesquisar %1%</target>
       </trans-unit>
       <trans-unit id="9">
         <source>Search</source>
-        <target>Búsqueda</target>
+        <target>Pesquisa</target>
       </trans-unit>
       <trans-unit id="10">
         <source>Advanced search</source>
@@ -22,11 +22,11 @@
       </trans-unit>
       <trans-unit id="11">
         <source>Global search</source>
-        <target>Busca global</target>
+        <target>Pesquisa global</target>
       </trans-unit>
       <trans-unit id="12">
         <source>Search &lt;span&gt;%1%&lt;/span&gt;</source>
-        <target>Buscar &lt;span&gt;%1%&lt;/span&gt;</target>
+        <target>Pesquisar &lt;span&gt;%1%&lt;/span&gt;</target>
       </trans-unit>
       <trans-unit id="13">
         <source>Virtual exhibits</source>

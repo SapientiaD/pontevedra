@@ -89,7 +89,7 @@
             ->help(__('Notes for this Rights Basis.'))
             ->label(__('Rights note(s)'))->renderRow() ?>
 
-          <h3>Documentation Identifier</h3>
+          <h3><?php echo __('Documentation Identifier') ?></h3>
           <div class="well">
             <?php echo $form->identifierType
               ->help(__('Can be text value or URI (e.g. to Creative Commons, GNU or other online licenses). Used to identify the granting agreement uniquely within the repository system.'))

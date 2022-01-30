@@ -18,15 +18,15 @@
       </trans-unit>
       <trans-unit id="4">
         <source>Identifier - This is a mandatory element.</source>
-        <target>Identificador - Este é un elemento obrigatorio.</target>
+        <target>Identificador - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="5">
         <source>Name and location of repository - This is a mandatory element.</source>
-        <target>Nome e ubicación do repositorio - Este é un elemento obrigatorio</target>
+        <target>Nome e ubicación do repositorio - Elemento obrigatorio</target>
       </trans-unit>
       <trans-unit id="6">
         <source>Title - This is a mandatory element.</source>
-        <target>Título - Este é un elemento obrigatorio.</target>
+        <target>Título - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="7">
         <source>Date(s) - are not consistent with higher levels.</source>
@@ -34,11 +34,11 @@
       </trans-unit>
       <trans-unit id="8">
         <source>Date(s) - This is a mandatory element.</source>
-        <target>Data(s) - Este é un elemento obrigatorio</target>
+        <target>Data(s) - Elemento obrigatorio</target>
       </trans-unit>
       <trans-unit id="9">
         <source>Extent - This is a mandatory element.</source>
-        <target>Extensión - Este é un elemento obrigatorio</target>
+        <target>Extensión - Elemento obrigatorio</target>
       </trans-unit>
       <trans-unit id="10">
         <source>This archival description, or one of its higher levels, requires at least one creator.</source>
@@ -46,7 +46,7 @@
       </trans-unit>
       <trans-unit id="11">
         <source>Scope and content - This is a mandatory element.</source>
-        <target>Alcance e contido - Este elemento é obrigatorio.</target>
+        <target>Alcance e contido - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="12">
         <source>This is a duplicate of record %1%</source>
@@ -106,7 +106,7 @@
       </trans-unit>
       <trans-unit id="31">
         <source>Conditions governing access</source>
-        <target>Condicións que rixen o acceso</target>
+        <target>Condicións de acceso</target>
       </trans-unit>
       <trans-unit id="32">
         <source>Physical access</source>
@@ -178,7 +178,7 @@
       </trans-unit>
       <trans-unit id="49">
         <source>Rules or conventions</source>
-        <target>Regras ou convencións</target>
+        <target>Regras ou normas</target>
       </trans-unit>
       <trans-unit id="50">
         <source>Access points</source>
@@ -186,7 +186,7 @@
       </trans-unit>
       <trans-unit id="51">
         <source>Subject access points</source>
-        <target>Puntos de acceso á área temática</target>
+        <target>Puntos de acceso de materias</target>
       </trans-unit>
       <trans-unit id="52">
         <source>Place access points</source>
@@ -194,7 +194,7 @@
       </trans-unit>
       <trans-unit id="53">
         <source>Name access points (subjects)</source>
-        <target>Puntos de acceso de nome (temas)</target>
+        <target>Puntos de acceso de rexistros de autoridade (ISAAR)</target>
       </trans-unit>
       <trans-unit id="54">
         <source>Rights area</source>

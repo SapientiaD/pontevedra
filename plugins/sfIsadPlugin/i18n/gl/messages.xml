@@ -22,19 +22,19 @@
       </trans-unit>
       <trans-unit id="5">
         <source>%1%Date(s)%2% - are not consistent with %3%higher levels%2%.</source>
-        <target>%1%Data(s)%2% - non é consistente cos %3%niveis superiores%4%.</target>
+        <target>%1%Data(s)%2% - non é consistente cos %3%niveis superiores%2%.</target>
       </trans-unit>
       <trans-unit id="6">
         <source>%1%Date(s)%2% - This is a %3%mandatory%4% element.</source>
-        <target>%1%Data(s)%2% - Este éche un elemento %3%obrigatorio%4%.</target>
+        <target>%1%Data(s)%2% - Elemento %3%obrigatorio%4%.</target>
       </trans-unit>
       <trans-unit id="7">
         <source>%1%Extent and medium%2% - This is a %3%mandatory%4% element.</source>
-        <target>%1%Volume e soporte%2% - Este éche un elemento %3%obrigatorio%4%.</target>
+        <target>%1%Volume e soporte%2% - Elemento %3%obrigatorio%4%.</target>
       </trans-unit>
       <trans-unit id="8">
         <source>%1%Identifier%2% - This is a %3%mandatory%4% element.</source>
-        <target>%1%Identificador%2% - Este éche un elemento %3%obrigatorio%4%.</target>
+        <target>%1%Identificador%2% - Elemento %3%obrigatorio%4%.</target>
       </trans-unit>
       <trans-unit id="9">
         <source>%1%Level of description%2% - Value "%value%" is not consistent with higher levels.</source>
@@ -42,11 +42,11 @@
       </trans-unit>
       <trans-unit id="10">
         <source>%1%Level of description%2% - This is a %3%mandatory%4% element.</source>
-        <target>%1%Nivel de descrición%2% - Este éche un elemento %3%obrigatorio%4%.</target>
+        <target>%1%Nivel de descrición%2% - Elemento %3%obrigatorio%4%.</target>
       </trans-unit>
       <trans-unit id="11">
         <source>%1%Title%2% - This is a %3%mandatory%4% element.</source>
-        <target>%1%Título%2% - Este éche un elemento %3%obrigatorio%4%.</target>
+        <target>%1%Título%2% - Elemento %3%obrigatorio%4%.</target>
       </trans-unit>
       <trans-unit id="12">
         <source>Date(s)</source>
@@ -74,7 +74,7 @@
       </trans-unit>
       <trans-unit id="22">
         <source>1. Identity area</source>
-        <target>1. Área de identidade</target>
+        <target>1. Área de identificación</target>
       </trans-unit>
       <trans-unit id="23">
         <source>Edit identity area</source>
@@ -114,7 +114,7 @@
       </trans-unit>
       <trans-unit id="32">
         <source>Archival history</source>
-        <target>Historia do arquivo</target>
+        <target>Historia arquivística</target>
       </trans-unit>
       <trans-unit id="33">
         <source>Immediate source of acquisition or transfer</source>
@@ -122,11 +122,11 @@
       </trans-unit>
       <trans-unit id="34">
         <source>3. Content and structure area</source>
-        <target>3. Área de contido e estructura</target>
+        <target>3. Área de contido e estrutura</target>
       </trans-unit>
       <trans-unit id="35">
         <source>Edit content and structure area</source>
-        <target>Editar área de contido e estructura</target>
+        <target>Editar área de contido e estrutura</target>
       </trans-unit>
       <trans-unit id="36">
         <source>Scope and content</source>
@@ -146,7 +146,7 @@
       </trans-unit>
       <trans-unit id="40">
         <source>4. Conditions of access and use area</source>
-        <target>4. Área de condicións de acceso e uso</target>
+        <target>4. Área de condicións de acceso e utilización</target>
       </trans-unit>
       <trans-unit id="41">
         <source>Edit conditions of access and use area</source>
@@ -158,7 +158,7 @@
       </trans-unit>
       <trans-unit id="43">
         <source>Conditions governing reproduction</source>
-        <target>Condicións de reproducción</target>
+        <target>Condicións de reprodución</target>
       </trans-unit>
       <trans-unit id="44">
         <source>Language of material</source>
@@ -190,7 +190,7 @@
       </trans-unit>
       <trans-unit id="51">
         <source>Existence and location of originals</source>
-        <target>Existencia e ubicación de orixinais</target>
+        <target>Existencia e localización de orixinais</target>
       </trans-unit>
       <trans-unit id="52">
         <source>Existence and location of copies</source>
@@ -422,11 +422,11 @@
       </trans-unit>
       <trans-unit id="115">
         <source>Record the current status of the description, indicating whether it is a draft, finalized and/or revised or deleted.</source>
-        <target>Rexistro o estado actual da descrición, indicando se é un borrador, se está finalizado e/ou revisado ou borrado.</target>
+        <target>Rexistrar o estado actual da descrición, indicando se é un borrador, se está finalizado e/ou revisado ou borrado.</target>
       </trans-unit>
       <trans-unit id="116">
         <source>Record whether the description consists of a minimal, partial or full level of detail in accordance with relevant international and/or national guidelines and/or rules.</source>
-        <target>Rexistrar se a descrición consiste nun nivel de detalle mínimo, parcial ou completo dacordo aos liñamentos e/ou regras internacionais e/ou nacionais relevantes.</target>
+        <target>Rexistrar se a descrición consiste nun nivel de detalle mínimo, parcial ou completo de acordo aos liñamentos e/ou regras internacionais e/ou nacionais relevantes.</target>
       </trans-unit>
       <trans-unit id="117">
         <source>Record the date(s) the entry was prepared and/or revised.</source>

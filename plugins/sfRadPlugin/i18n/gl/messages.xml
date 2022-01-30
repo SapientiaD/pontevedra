@@ -38,15 +38,15 @@
       </trans-unit>
       <trans-unit id="9">
         <source>Physical description - This is a mandatory element.</source>
-        <target>Descrición física - Este é un elemento obrigatorio.</target>
+        <target>Descrición física - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="10">
         <source>Scope and content - This is a mandatory element.</source>
-        <target>Alcance e contido - Este elemento é obrigatorio.</target>
+        <target>Alcance e contido - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="11">
         <source>Title - This is a mandatory element.</source>
-        <target>Título - Este é un elemento obrigatorio.</target>
+        <target>Título - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="12">
         <source>Level of description - Value "%value%" is not consistent with higher levels.</source>
@@ -54,27 +54,27 @@
       </trans-unit>
       <trans-unit id="13">
         <source>Level of description - This is a mandatory element.</source>
-        <target>Nivel de descrición - Este é un elemento obrigatorio.</target>
+        <target>Nivel de descrición - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="14">
         <source>Statement of scale (architectural) - This is a mandatory element for architectural drawing.</source>
-        <target>Mención da escala (arquitectónica) - Este é un elemento obrigatorio para planos arquitectónicos</target>
+        <target>Mención da escala (arquitectónica) - Elemento obrigatorio para planos arquitectónicos</target>
       </trans-unit>
       <trans-unit id="15">
         <source>Statement of coordinates (cartographic) - This is a mandatory element for cartographic material.</source>
-        <target>Mención de coordenadas (cartográfica) - Este é un elemento obrigatorio para material cartográfico.</target>
+        <target>Mención de coordenadas (cartográfica) - Elemento obrigatorio para material cartográfico.</target>
       </trans-unit>
       <trans-unit id="16">
         <source>Statement of projection (cartographic) - This is a mandatory element for cartographic material.</source>
-        <target>Mención de proxección (cartográfica) - Este é un elemento obrigatorio para material cartográfico.</target>
+        <target>Mención de proxección (cartográfica) - Elemento obrigatorio para material cartográfico.</target>
       </trans-unit>
       <trans-unit id="17">
         <source>Statement of scale (cartographic) - This is a mandatory element for cartographic material.</source>
-        <target>Mención da escala (cartográfica) - Este é un elemento obrigatorio para material cartográfico</target>
+        <target>Mención da escala (cartográfica) - Elemento obrigatorio para material cartográfico</target>
       </trans-unit>
       <trans-unit id="18">
         <source>Issuing jurisdiction and denomination (philatelic) - This is a mandatory element for philatelic record.</source>
-        <target>Xurisdicción de emisión e denominación (filatélico) - Este é un elemento obrigatorio para un rexistro filatélico</target>
+        <target>Xurisdicción de emisión e denominación (filatélico) - Elemento obrigatorio para un rexistro filatélico</target>
       </trans-unit>
       <trans-unit id="24">
         <source>Title and statement of responsibility area</source>
@@ -254,11 +254,11 @@
       </trans-unit>
       <trans-unit id="68">
         <source>Language of material</source>
-        <target>Idioma do material</target>
+        <target>Lingua do documento</target>
       </trans-unit>
       <trans-unit id="69">
         <source>Script of material</source>
-        <target>Escritura do material</target>
+        <target>Escritura(s) do documento</target>
       </trans-unit>
       <trans-unit id="70">
         <source>Language and script note</source>
@@ -326,7 +326,7 @@
       </trans-unit>
       <trans-unit id="88">
         <source>Rules or conventions</source>
-        <target>Regras ou convencións</target>
+        <target>Regras ou normas</target>
       </trans-unit>
       <trans-unit id="89">
         <source>Status</source>
@@ -542,7 +542,7 @@
       </trans-unit>
       <trans-unit id="153">
         <source>Subject access points</source>
-        <target>Puntos de acceso á área temática</target>
+        <target>Puntos de acceso de materias</target>
       </trans-unit>
       <trans-unit id="154">
         <source>Search for an existing term in the Subjects taxonomy by typing the first few characters of the term. Alternatively, type a new term to create and link to a new subject term.</source>
@@ -550,7 +550,7 @@
       </trans-unit>
       <trans-unit id="155">
         <source>Place access points</source>
-        <target>Puntos de acceso ao lugar</target>
+        <target>Puntos de acceso de topónimos</target>
       </trans-unit>
       <trans-unit id="156">
         <source>Search for an existing term in the Places taxonomy by typing the first few characters of the term name. Alternatively, type a new term to create and link to a new place term.</source>
@@ -558,7 +558,7 @@
       </trans-unit>
       <trans-unit id="157">
         <source>Name access points (subjects)</source>
-        <target>Puntos de acceso de nome (temas)</target>
+        <target>Puntos de acceso de rexistros de autoridade (ISAAR)</target>
       </trans-unit>
       <trans-unit id="158">
         <source>"Choose provenance, author and other non-subject access points from the archival description, as appropriate. All access points must be apparent from the archival description to which they relate." (RAD 21.0B) The values in this field are drawn from the Authorized form of name field in authority records. Search for an existing name by typing the first few characters of the name. Alternatively, type a new name to create and link to a new authority record.</source>

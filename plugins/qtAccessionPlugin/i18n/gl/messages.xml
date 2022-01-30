@@ -18,19 +18,19 @@
       </trans-unit>
       <trans-unit id="4">
         <source>Identifier - This is a mandatory element.</source>
-        <target>Identificador - Este é un elemento obrigatorio.</target>
+        <target>Identificador - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="5">
         <source>Date of acquisition - This is a mandatory element.</source>
-        <target>Data de adquisición - Este é un elemento obrigatorio.</target>
+        <target>Data de adquisición - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="6">
         <source>Scope - This is a mandatory element.</source>
-        <target>Alcance - Este elemento é obrigatorio.</target>
+        <target>Alcance - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="7">
         <source>Description - This is a mandatory element.</source>
-        <target>Descrición - Este é un elemento obrigatorio.</target>
+        <target>Descrición - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="8">
         <source>Are you sure you want to delete %1%?</source>
@@ -122,11 +122,11 @@
       </trans-unit>
       <trans-unit id="32">
         <source>Authorized form of name - This is a mandatory element.</source>
-        <target>Forma autorizada do nome - Este é un elemento obrigatorio.</target>
+        <target>Forma autorizada do nome - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="33">
         <source>View donor</source>
-        <target>Ver donante</target>
+        <target>Ver doante</target>
       </trans-unit>
       <trans-unit id="34">
         <source>Edit donor</source>
@@ -182,15 +182,15 @@
       </trans-unit>
       <trans-unit id="51">
         <source>Acquisition date - This is a mandatory element.</source>
-        <target>Data de adquisición - Este é un elemento obrigatorio.</target>
+        <target>Data de adquisición - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="52">
         <source>Source of acquisition - This is a mandatory element.</source>
-        <target>Fonte de adquisición - Este é un elemento obrigatorio.</target>
+        <target>Fonte de adquisición - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="53">
         <source>Location information - This is a mandatory element.</source>
-        <target>Información de localización - Este é un elemento obrigatorio.</target>
+        <target>Información de localización - Elemento obrigatorio.</target>
       </trans-unit>
       <trans-unit id="54">
         <source>It has %1% deaccessions that will also be deleted:</source>
@@ -222,7 +222,7 @@
       </trans-unit>
       <trans-unit id="61">
         <source>Donor/Transferring body area</source>
-        <target>Área da entidade donante/Transferencia</target>
+        <target>Área da entidade doador/Transferencia</target>
       </trans-unit>
       <trans-unit id="62">
         <source>Edit donor/transferring body area</source>
@@ -234,7 +234,7 @@
       </trans-unit>
       <trans-unit id="64">
         <source>Administrative area</source>
-        <target>área administrativa</target>
+        <target>Área administrativa</target>
       </trans-unit>
       <trans-unit id="65">
         <source>Edit administrative area</source>
@@ -266,7 +266,7 @@
       </trans-unit>
       <trans-unit id="72">
         <source>Appraisal, destruction and scheduling</source>
-        <target>Valorización, destrucción e programación</target>
+        <target>Valoración, selección e eliminación</target>
       </trans-unit>
       <trans-unit id="73">
         <source>Physical condition</source>
@@ -290,7 +290,7 @@
       </trans-unit>
       <trans-unit id="78">
         <source>Accruals</source>
-        <target>Acumulacións</target>
+        <target>Novos ingresos</target>
       </trans-unit>
       <trans-unit id="79">
         <source>Accrual to</source>
@@ -330,7 +330,7 @@
       </trans-unit>
       <trans-unit id="90">
         <source>Accession date represents the date of receipt of the materials and is added during the donation process.</source>
-        <target>A data de ingreso representa a data de recepción dos materiais i engadese no proceso de doazón</target>
+        <target>A data de ingreso representa a data de recepción dos materiais e engádese no proceso de doazón</target>
       </trans-unit>
       <trans-unit id="91">
         <source>Identify immediate source of acquisition or transfer, and date and method of acquisition IF the information is NOT confidential.</source>
@@ -370,7 +370,7 @@
       </trans-unit>
       <trans-unit id="100">
         <source>A description of the physical condition of the accession and if any preservation or special handling is required.</source>
-        <target>Unha descrición das condicións físicas do ingreso e si existise algún requerimento especial de tratamento e conservación.</target>
+        <target>Unha descrición das condicións físicas do ingreso e se existise algún requirimento especial de tratamento e conservación.</target>
       </trans-unit>
       <trans-unit id="101">
         <source>The number of units as a whole number and the measurement of the received volume of records in the accession.</source>
@@ -390,7 +390,7 @@
       </trans-unit>
       <trans-unit id="106">
         <source>Related donors</source>
-        <target>Donantes relacionados</target>
+        <target>Doadores relacionados</target>
       </trans-unit>
       <trans-unit id="107">
         <source>Related donor record</source>

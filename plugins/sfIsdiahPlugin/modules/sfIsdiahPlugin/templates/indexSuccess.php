@@ -248,10 +248,10 @@
     <div>
       <ul>
         <?php foreach ($resource->getTermRelations(QubitTaxonomy::THEMATIC_AREA_ID) as $item): ?>
-          <li><?php echo __(render_value_inline($item->term)) ?> (Thematic area)</li>
+          <li><?php echo __(render_value_inline($item->term)) . " (" . __('Thematic area') .")" ?></li>
         <?php endforeach; ?>
         <?php foreach ($resource->getTermRelations(QubitTaxonomy::GEOGRAPHIC_SUBREGION_ID) as $item): ?>
-          <li><?php echo __(render_value_inline($item->term)) ?> (Geographic subregion)</li>
+          <li><?php echo __(render_value_inline($item->term)) . " (" . __('Geographic subregion') . ")"?></li>
         <?php endforeach; ?>
       </ul>
     </div>
