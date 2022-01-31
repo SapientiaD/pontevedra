@@ -35,7 +35,7 @@ class TaxonomyAutocompleteAction extends sfAction
       }
       else
       {
-        $criteria->add(QubitTaxonomyI18n::NAME, "$request->query%", Criteria::LIKE);
+        $criteria->add(QubitTaxonomyI18n::NAME, "%$request->query%", Criteria::LIKE);
       }
     }
 

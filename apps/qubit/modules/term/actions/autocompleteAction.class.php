@@ -63,12 +63,12 @@ class TermAutocompleteAction extends sfAction
         }
         else
         {
-          $criteria->add(QubitTermI18n::NAME, "$request->query%", Criteria::LIKE);
+          $criteria->add(QubitTermI18n::NAME, "%$request->query%", Criteria::LIKE);
         }
       }
 
       // Sort by name
-      $criteria->addAscendingOrderByColumn(QubitTermI18n::NAME);
+      $criteria->addAscendingOrderByColumn('LENGTH(' . QubitTermI18n::NAME . ')');
 
       $criteria->setLimit($request->limit);
 
@@ -118,7 +118,7 @@ class TermAutocompleteAction extends sfAction
       }
 
       $connection = Propel::getConnection();
-      $statement = $connection->prepare("($s1) UNION ALL ($s2) ORDER BY name LIMIT :p4");
+      $statement = $connection->prepare("($s1) UNION ALL ($s2) ORDER BY LENGTH(name) LIMIT :p4");
       $params = $this->context->routing->parse(Qubit::pathInfo($request->taxonomy));
 
       $statement->bindValue(':p1', $params['_sf_route']->resource->id);
@@ -126,7 +126,7 @@ class TermAutocompleteAction extends sfAction
 
       if (isset($request->query))
       {
-        $statement->bindValue(':p3', "$request->query%");
+        $statement->bindValue(':p3', "%$request->query%");
       }
 
       if (isset($request->parent))

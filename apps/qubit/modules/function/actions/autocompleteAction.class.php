@@ -45,7 +45,7 @@ class FunctionAutocompleteAction extends sfAction
       }
       else
       {
-        $criteria->add(QubitFunctionObjectI18n::AUTHORIZED_FORM_OF_NAME, "$request->query%", Criteria::LIKE);
+        $criteria->add(QubitFunctionObjectI18n::AUTHORIZED_FORM_OF_NAME, "%$request->query%", Criteria::LIKE);
       }
     }
 

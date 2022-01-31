@@ -36,7 +36,8 @@ class ActorAutocompleteAction extends sfAction
     $criteria->add(QubitObject::CLASS_NAME, $filteredObjects, Criteria::NOT_IN);
 
     // Sort alphabetically by name
-    $criteria->addAscendingOrderByColumn('authorized_form_of_name');
+    $criteria->addAscendingOrderByColumn('LENGTH(' . QubitActorI18n::AUTHORIZED_FORM_OF_NAME . ')');
+    $criteria->addAscendingOrderByColumn(QubitActorI18n::AUTHORIZED_FORM_OF_NAME);
 
     if (isset($request->showOnlyActors) && 'true' == $request->showOnlyActors)
     {
@@ -51,7 +52,7 @@ class ActorAutocompleteAction extends sfAction
       }
       else
       {
-        $criteria->add(QubitActorI18n::AUTHORIZED_FORM_OF_NAME, "$request->query%", Criteria::LIKE);
+        $criteria->add(QubitActorI18n::AUTHORIZED_FORM_OF_NAME, "%$request->query%", Criteria::LIKE);
       }
     }
 
