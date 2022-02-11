@@ -113,7 +113,6 @@ class MassiveChangesAddSubjectAccessPointsAction extends DefaultEditAction
         break;
 
       case 'subjectAccessPoints':
-      case 'placeAccessPoints':
         $this->termsId = array();
         $items = $this->form->getValue($field->getName());
         if (is_array($items))
