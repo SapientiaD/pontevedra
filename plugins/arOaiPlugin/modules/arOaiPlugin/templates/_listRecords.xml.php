@@ -25,7 +25,9 @@
 <?php endforeach ?>
 
   <?php if(($remaining > 0) || ($remainingDeletes > 0)): ?>
-    <resumptionToken><![CDATA[<?php echo $resumptionToken?>]]></resumptionToken>
+    <resumptionToken>
+      <![CDATA[<?php echo str_replace('&amp;', '&', $resumptionToken)?>]]>
+    </resumptionToken>
   <?php endif?>
 </ListRecords>
 <?php endif?>

@@ -11,7 +11,7 @@
     <?php endforeach; ?>
     <?php if ($remaining > 0): ?>
       <resumptionToken>
-        <![CDATA[<?php echo $resumptionToken ?>]]>
+        <![CDATA[<?php echo str_replace('&amp;', '&', $resumptionToken)?>]]>
       </resumptionToken>
     <?php endif ?>
   </ListIdentifiers>
