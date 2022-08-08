@@ -666,10 +666,10 @@ abstract class BaseObject implements ArrayAccess
 
   public function save($connection = null)
   {
-    if ($this->deleted)
-    {
-      throw new PropelException('You cannot save an object that has been deleted.');
-    }
+    // if ($this->deleted)
+    // {
+    //   throw new PropelException('You cannot save an object that has been deleted.');
+    // }
 
     if ($this->new)
     {

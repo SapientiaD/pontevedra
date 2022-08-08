@@ -485,7 +485,7 @@ mapping:
       status_type_id: { type: integer }
       loan_type_id: {type: integer }
       request_date_string: { type: keyword }
-      information_objects: { type: keyword, include_in_all: true }
+      information_objects: { type: text, index: true, include_in_all: true }
 
   information_object:
     _attributes:
