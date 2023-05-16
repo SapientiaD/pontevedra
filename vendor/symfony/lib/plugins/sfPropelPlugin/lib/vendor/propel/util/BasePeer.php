@@ -323,8 +323,8 @@ class BasePeer
 			} else {
 			Propel::log($e->getMessage(), Propel::LOG_ERR);
 			throw new PropelException("Unable to execute INSERT statement.", $e);
+			}
 		}
-
 		// If the primary key column is auto-incremented, get the id now.
 		if ($pk !== null && $useIdGen && $db->isGetIdAfterInsert()) {
 			try {
@@ -336,7 +336,6 @@ class BasePeer
 
 		return $id;
 		}
-	}
 
 	public static function getInstitutionIdentifierNumber($incrementCounter)
 	{

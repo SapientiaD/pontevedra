@@ -186,7 +186,7 @@ EOF;
     $copyRightAtopo = $this->CopyrightExist($institutionIdentifier);
     // $copyRightAtopo FALSE o contenido de copyright_str, que debe ser image/jpeg
 
-    $informationObject = QubitInformationObject::getByInstitutionResponsibleIdentifier($institutionIdentifier);
+    $informationObject = QubitInformationObject::getByDigitalIdentifier($institutionIdentifier);
     $copyRightAtom = $informationObject->validCopyright();
     // $copyRightAtom FALSE o TRUE
 
