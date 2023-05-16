@@ -123,16 +123,16 @@ EOF;
     protected function changeDepoParent($old, $newparent, $newidentifier)
     {
 
-        $parentInformationObject = QubitInformationObject::getByInstitutionResponsibleIdentifier($newparent);
+        $parentInformationObject = QubitInformationObject::getBydigitalIdentifier($newparent);
 
         if ($parentInformationObject == NULL)
         {
             throw new sfException('You must specify a right parent');
         }
 
-        // $informationObjectNew = QubitInformationObject::getByInstitutionResponsibleIdentifier($newparent);
+        // $informationObjectNew = QubitInformationObject::getBydigitalIdentifier($newparent);
 
-        $informationObject = QubitInformationObject::getByInstitutionResponsibleIdentifier($old);
+        $informationObject = QubitInformationObject::getBydigitalIdentifier($old);
 
         if ($informationObject != NULL) {
             $informationObject->parentId = $parentInformationObject->id;
@@ -152,7 +152,7 @@ EOF;
     protected function changeIdentifier($record, $newidentifier)
     {
 
-        $informationObject = QubitInformationObject::getByInstitutionResponsibleIdentifier($record);
+        $informationObject = QubitInformationObject::getBydigitalIdentifier($record);
 
         if ($informationObject != NULL) {
 

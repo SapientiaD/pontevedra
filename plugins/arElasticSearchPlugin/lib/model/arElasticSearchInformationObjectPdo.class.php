@@ -846,6 +846,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $serialized['referenceCodeWithoutCountryAndRepo'] = $this->getReferenceCode(false);
     $serialized['levelOfDescriptionId'] = $this->level_of_description_id;
     $serialized['publicationStatusId'] = $this->publication_status_id;
+    $serialized['digitalIdentifier'] = $this->digital_identifier;
 
     // Alternative identifiers
     $alternativeIdentifiers = $this->getAlternativeIdentifiers();
@@ -1541,7 +1542,8 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
         'sourceCulture' => $object->source_culture,
         'publicationStatusId' => $object->publication_status_id,
         'parentId' => $object->parent_id,
-        'highlight' => (bool)$object->highlight
+        'highlight' => (bool) $object->highlight,
+        'digitalIdentifier' => $object->digital_identifier
       ];
     }
 

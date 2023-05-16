@@ -34,7 +34,7 @@ class sfDcPluginDcComponent extends sfComponent
     }
 
     $this->levelsChain = $this->makeLevelChain();
-    $this->institutionIdentifier = $this->resource->institutionResponsibleIdentifier;
+    $this->institutionIdentifier = $this->resource->digitalIdentifier;
     $this->institutionCreator = "I#" . $this->getRepository();
     $this->relations = $this->getRelations();
     $this->digitalized = ($this->resource->digitalized(TRUE) && $this->resource->validCopyright());

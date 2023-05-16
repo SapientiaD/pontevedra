@@ -295,6 +295,32 @@ class BasePeer
 			$stmt->execute();
 
 		} catch (Exception $e) {
+			if ($tableName === 'information_object') {
+				$old_identifier = $criteria->get('information_object.DIGITAL_IDENTIFIER');
+				$test = QubitSetting::getByName('institution_identifier_counter');
+				$test_value = $test->getValue() - 1;
+				$identifier = self::generateDigitalIdentifier(true);
+				$criteria->put('information_object.DIGITAL_IDENTIFIER', $identifier);
+				$stmt = $con->prepare($sql);
+				self::populateStmtValues($stmt, self::buildParams($qualifiedCols, $criteria), $dbMap, $db);
+				$stmt->execute();
+            	if (substr($old_identifier, -7) <= strval($test_value)){
+					$sql = "INSERT INTO note(object_id,type_id,source_culture) values (" . $criteria->get('information_object.ID') . ",125,'" . $criteria->get('information_object.SOURCE_CULTURE') . "')";
+					$con->prepare($sql)->execute();
+					$sql = "SELECT id FROM note WHERE object_id=" . $criteria->get('information_object.ID') . " AND type_id=125";
+					$stmt = $con->prepare($sql);
+					self::populateStmtValues($stmt, self::buildParams($qualifiedCols, $criteria), $dbMap, $db);
+					$stmt->execute();
+					while ($fila = $stmt->fetch(PDO::FETCH_ASSOC)) {
+						$note_id = $fila;
+					}
+					$content = "Identificador duplicado: " . $old_identifier;
+					$sql = "INSERT INTO note_i18n(content,id,culture) values ('" . $content . "'," . $note_id['id'] . ",'" . $criteria->get('information_object.SOURCE_CULTURE') . "')";
+					$stmt = $con->prepare($sql);
+					self::populateStmtValues($stmt, self::buildParams($qualifiedCols, $criteria), $dbMap, $db);
+					$stmt->execute();
+				}
+			} else {
 			Propel::log($e->getMessage(), Propel::LOG_ERR);
 			throw new PropelException("Unable to execute INSERT statement.", $e);
 		}
@@ -309,6 +335,40 @@ class BasePeer
 		}
 
 		return $id;
+		}
+	}
+
+	public static function getInstitutionIdentifierNumber($incrementCounter)
+	{
+		$setting = QubitSetting::getByName('institution_identifier_counter');
+
+		if ($incrementCounter) {
+			$setting->value = $setting->getValue() + 1;
+			$setting->save();
+
+			return (str_pad($setting->getValue(), 8, '0', STR_PAD_LEFT));
+		}
+
+		return (str_pad((int) ($setting->getValue() + 1), 8, '0', STR_PAD_LEFT));
+	}
+
+	public static function generateDigitalIdentifier($incrementCounter = false)
+	{
+		return preg_replace_callback('/([#%])([A-z]+)/', function ($match) use ($incrementCounter) {
+			if ('%' == $match[1]) {
+				return strftime('%' . $match[2]);
+			} else if ('#' == $match[1]) {
+				if (0 < preg_match('/^i+$/', $match[2], $matches)) {
+					$pad = strlen($matches[0]);
+					$number = QubitInformationObject::getInstitutionIdentifierNumber($incrementCounter);
+
+					return str_pad($number, $pad, 0, STR_PAD_LEFT);
+					// return sprintf('%0' . $pad . 'd', $number);
+				} else {
+					return $match[2];
+				}
+			}
+		}, QubitSetting::getByName('institution_identifier_mask'));
 	}
 
 	/**

@@ -27,9 +27,8 @@ class LoanRequestAction extends sfAction
       $this->forward('loan', 'error');
     }
 
-    $informationObject = QubitInformationObject::getByInstitutionResponsibleIdentifier($getParams['io']);
-    if (!isset($informationObject))
-    {
+    $informationObject = QubitInformationObject::getByDigitalIdentifier($getParams['io']);
+    if (!isset($informationObject)) {
       $request->setParameter('errorCode', 'ioNotValid');
       $request->setParameter('errorMsg', 'Information Object identifier not valid');
       $this->forward('loan', 'error');

@@ -8,6 +8,10 @@
 
   <?php echo render_print(__('Reference code'), render_value($isad->referenceCode)) ?>
 
+  <?php if (check_field_visibility('app_element_visibility_isad_control_institution_identifier')): ?>
+    <?php echo render_print(__('Digital Identifier'), render_value($resource->digitalIdentifier)) ?>
+  <?php endif; ?>
+
   <?php echo render_print(__('Title'), render_value($resource->getTitle(array('cultureFallback' => true)))) ?>
 
   <div class="field_print">

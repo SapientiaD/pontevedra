@@ -63,6 +63,10 @@
 
   <?php echo render_show(__('Reference code'), $isad->referenceCode, array('fieldLabel' => 'referenceCode')) ?>
 
+  <?php if (check_field_visibility('app_element_visibility_isad_control_institution_identifier')): ?>
+    <?php echo render_show(__('Digital Identifier'), render_value($resource->digitalIdentifier), array('fieldLabel' => 'digitalIdentifier')) ?>
+  <?php endif; ?>
+
   <?php echo render_show(__('Title'), render_title($resource), array('fieldLabel' => 'title')) ?>
 
   <div class="field">

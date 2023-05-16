@@ -58,6 +58,10 @@ class ApiInformationObjectsReadAction extends QubitApiAction
       $this->addItemToArray($ioData, 'level_of_description', $this->resource->levelOfDescription->getName(array('cultureFallback' => true)));
     }
 
+    if (isset($this->resource->levelOfDescription)) {
+      $this->addItemToArray($ioData, 'digital_identifier', $this->resource->digitalIdentifier->getValue(array('cultureFallback' => true)));
+    }
+
     $this->addItemToArray($ioData, 'extent_and_medium', $this->resource->getCleanExtentAndMedium(array('cultureFallback' => true)));
 
     $dates = array();

@@ -18,7 +18,7 @@ class QubitDigitalized extends BaseDigitalized
   {
 
     $depoService = new DepoService();
-    if ($depoService->GetCoverImages($informationObject->institutionResponsibleIdentifier) != false)
+    if ($depoService->GetCoverImages($informationObject->digitalIdentifier) != false)
     {
       $conn = Propel::getConnection();
       $statement = $conn->prepare('INSERT INTO digitalized (id) VALUES (?)');

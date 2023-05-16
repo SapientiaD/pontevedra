@@ -249,7 +249,8 @@ class InformationObjectEditAction extends DefaultEditAction
 
       case 'descriptionIdentifier':
       case 'identifier':
-      case 'institutionResponsibleIdentifier':
+      case 'institutionIdentifier':
+      case 'digitalIdentifier':
       case 'title':
         $this->form->setDefault($name, $this->resource[$name]);
         $this->form->setValidator($name, new sfValidatorString);

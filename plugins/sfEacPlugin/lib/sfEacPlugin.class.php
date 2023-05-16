@@ -510,7 +510,7 @@ return;
     $this->publicationStatus = $fd->find('eac:control/eac:publicationStatus')->text();
 
     // TODO <descriptiveNote/>, <otherAgencyCode/>
-    $this->resource->institutionResponsibleIdentifier = $fd->find('eac:control/eac:maintenanceAgency/eac:agencyName')->text();
+    $this->resource->digitalIdentifier = $fd->find('eac:control/eac:maintenanceAgency/eac:agencyName')->text();
 
     // TODO <descriptiveNote/>
 

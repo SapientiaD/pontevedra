@@ -60,7 +60,7 @@ class InformationObjectInventoryPublicationStatusAction extends sfAction
   {
     $where = $base ? 'io.id = :id' : 'io.parent_id = :id';
     $sql = 'SELECT io.id, io_i18n.title, io.identifier, io.level_of_description_id AS levelOfDescriptionId,
-                   io_i18n.institution_responsible_identifier AS institutionResponsibleIdentifier,
+                   io.digital_identifier AS digitalIdentifier,
                    status.status_id AS publicationStatusId
             FROM information_object io
             LEFT JOIN information_object_i18n io_i18n ON io_i18n.id = io.id
@@ -127,7 +127,7 @@ class InformationObjectInventoryPublicationStatusAction extends sfAction
   private function fillData($doc)
   {
     return [
-      'institutionResponsibleIdentifier' => $doc['institutionResponsibleIdentifier'],
+      'digitalIdentifier' => $doc['digitalIdentifier'],
       'levelOfDescription' => $this->levelsAvailables[$doc['levelOfDescriptionId']],
       'title' => $doc['identifier'] . ' ' . $doc['title'],
       'publicationStatus' => $this->statusAvailables[$doc['publicationStatusId']],

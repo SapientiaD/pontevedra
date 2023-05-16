@@ -595,15 +595,15 @@ function render_borrower($borrower)
 function render_inventory($inventory, $level = 0)
 {
   $total = $inventory['udc'] + $inventory['uds'];
-  $html = "<div class='level_".$level."'>"
-        . "<span class='reduced_reference_code'>".$inventory['reducedReferenceCode'] . "</span>"
-        . "<span class='title'> "  .$inventory['title']." </span>"
-        . "<span class='datas'> (" .$inventory['dates'].") </span>"
-        . "<span class='level'> "  .$inventory['levelOfDescription']." </span>"
-        . "<span class='depo_id'> ".$inventory['institutionResponsibleIdentifier']."</span>"
-        . "<span class='count'>  [".$inventory['udc'] . "/". $inventory['uds']."::".$total."]</span>"
-        . "<span class='box'>    (".$inventory['box'] . ")</span>"
-        . "</div>";
+  $html = "<div class='level_" . $level . "'>"
+    . "<span class='reduced_reference_code'>" . $inventory['reducedReferenceCode'] . "</span>"
+    . "<span class='title'> " . $inventory['title'] . " </span>"
+    . "<span class='datas'> (" . $inventory['dates'] . ") </span>"
+    . "<span class='level'> " . $inventory['levelOfDescription'] . " </span>"
+    . "<span class='depo_id'> " . $inventory['digitalIdentifier'] . "</span>"
+    . "<span class='count'>  [" . $inventory['udc'] . "/" . $inventory['uds'] . "::" . $total . "]</span>"
+    . "<span class='box'>    (" . $inventory['box'] . ")</span>"
+    . "</div>";
 
   if (!empty($inventory['child']))
   {
@@ -618,10 +618,10 @@ function render_inventory($inventory, $level = 0)
 
 function render_inventory_publication_status($inventory, $level = 0)
 {
-  $html = "<div class='level_".$level."'>"
-        . "<span class='title'>" . $inventory['data']['title']."</span>"
-        . "<span class='level'> "  .$inventory['data']['levelOfDescription']." </span>"
-        . "<span class='depo_id'> ".$inventory['data']['institutionResponsibleIdentifier']."</span>";
+  $html = "<div class='level_" . $level . "'>"
+    . "<span class='title'>" . $inventory['data']['title'] . "</span>"
+    . "<span class='level'> " . $inventory['data']['levelOfDescription'] . " </span>"
+    . "<span class='depo_id'> " . $inventory['data']['digitalIdentifier'] . "</span>";
 
   if (isset($inventory['childStatus']))
   {
@@ -692,7 +692,7 @@ function render_inventory_publication_status_csv($inventory, $level = 0)
     $level,
     $inventory['data']['title'],
     $inventory['data']['levelOfDescription'],
-    $inventory['data']['institutionResponsibleIdentifier']
+    $inventory['data']['digitalIdentifier']
   ];
 
   if (isset($inventory['childStatus']))
@@ -742,8 +742,8 @@ function render_inventory_row($inventory, $level = 0)
     ."<td class='box'>   ".$inventory['box']."</td>"
 
     // . "<td class='level'> "  .$inventory['levelOfDescription']." </td>"
-    // . "<td class='depo_id'> ".$inventory['institutionResponsibleIdentifier']."</td>"
-    ."<td class='count'>  ".$total."</td>"
+    // . "<td class='depo_id'> ".$inventory['digitalIdentifier']."</td>"
+    . "<td class='count'>  " . $total . "</td>"
     //. "<td class='box'>    (".$inventory['box'] . ")</td>"
     ."</tr>";
 

@@ -119,7 +119,7 @@ class InformationObjectInventoryAction extends sfAction
     $reducedReferenceCode = implode('.', $lastCodesSplit);
 
     $inventoryItem['reducedReferenceCode'] = $reducedReferenceCode;
-    $inventoryItem['institutionResponsibleIdentifier'] = $doc['i18n'][$culture]['institutionResponsibleIdentifier'];
+    $inventoryItem['digitalIdentifier'] = $this->digitalIdentifier;
     $inventoryItem['levelOfDescription'] = $this->levelsAvailables[$doc['levelOfDescriptionId']];
     $inventoryItem['title'] = $doc['i18n'][$culture]['title'];
     $inventoryItem['dates'] = $this->getDates($doc);

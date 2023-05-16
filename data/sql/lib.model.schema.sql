@@ -491,6 +491,7 @@ CREATE TABLE `information_object`
 (
 	`id` INTEGER  NOT NULL,
 	`identifier` VARCHAR(1024),
+	`digital_identifier` VARCHAR(32) AUTO_INCREMENT,
 	`oai_local_identifier` INTEGER  NOT NULL AUTO_INCREMENT,
 	`level_of_description_id` INTEGER,
 	`collection_type_id` INTEGER,
@@ -505,7 +506,7 @@ CREATE TABLE `information_object`
 	`rgt` INTEGER,
 	`source_culture` VARCHAR(16)  NOT NULL,
 	PRIMARY KEY (`id`),
-	UNIQUE KEY `information_object_U_1` (`oai_local_identifier`),
+	UNIQUE KEY `information_object_U_1` (`oai_local_identifier`,`digital_identifier`),
 	KEY `lft`(`lft`),
 	KEY `rgt`(`rgt`),
 	CONSTRAINT `information_object_FK_1`

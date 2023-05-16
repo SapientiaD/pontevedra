@@ -23,9 +23,13 @@
 <?php foreach ($resource->getDates() as $item): ?>
     <?php echo " (". Qubit::renderDateStartEnd($item->getDate(array('cultureFallback' => true)), $item->startDate, $item->endDate) .")" ?>
 <?php endforeach; ?>
-    <span class="levelOfDescription"> <?php echo render_value($resource->levelOfDescription) ?> </span>
-    <span class="institutionResponsibleIdentifier"> <?php echo render_value($resource->getInstitutionResponsibleIdentifier(array('cultureFallback' => true))) ?></span>
-</div>
+        <span class="levelOfDescription">
+            <?php echo render_value($resource->levelOfDescription) ?>
+        </span>
+        <span class="digitalIdentifier">
+            <?php echo render_value($resource->digitalIdentifier) ?>
+        </span>
+    </div>
 
 <div class="total"><?php echo __('Total boxes') . " : ". $totalBoxes . " // ". __('Total expedients') . " : " . $totalItems; ?> </div>
 

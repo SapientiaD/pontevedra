@@ -13,7 +13,8 @@
  *
  * @package    lib.model.map
  */
-class InformationObjectTableMap extends TableMap {
+class InformationObjectTableMap extends TableMap
+{
 
 	/**
 	 * The (dot-path) name of this class
@@ -38,6 +39,7 @@ class InformationObjectTableMap extends TableMap {
 		// columns
 		$this->addForeignPrimaryKey('ID', 'id', 'INTEGER' , 'object', 'ID', true, null, null);
 		$this->addColumn('IDENTIFIER', 'identifier', 'VARCHAR', false, 1024, null);
+		$this->addForeignKey('DIGITAL_IDENTIFIER', 'digitalIdentifier', 'VARCHAR', true, 32, null);
 		$this->addColumn('OAI_LOCAL_IDENTIFIER', 'oaiLocalIdentifier', 'INTEGER', true, null, null);
 		$this->addForeignKey('LEVEL_OF_DESCRIPTION_ID', 'levelOfDescriptionId', 'INTEGER', 'term', 'ID', false, null, null);
 		$this->addForeignKey('COLLECTION_TYPE_ID', 'collectionTypeId', 'INTEGER', 'term', 'ID', false, null, null);

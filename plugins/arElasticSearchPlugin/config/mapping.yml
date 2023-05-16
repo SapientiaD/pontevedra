@@ -565,6 +565,7 @@ mapping:
       level_of_description_id: { type: integer }
       lft: { type: integer }
       publication_status_id: { type: integer }
+      digital_identifier: { type: text, include_in_all: true }
       parent_id: { type: integer, include_in_all: false }
       ancestors: { type: integer, include_in_all: false }
       children: { type: integer, include_in_all: false }

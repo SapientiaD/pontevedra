@@ -30,7 +30,7 @@ class HighlightBrowseAction extends DefaultBrowseAction
     $this->search->query->setQuery($queryBool);
 
     $this->culture = $this->context->user->getCulture();
-    $this->search->query->setSource(array('slug', 'referenceCode', sprintf('i18n.%s.title', $this->culture), sprintf('i18n.%s.institutionResponsibleIdentifier', $this->culture)));
+    $this->search->query->setSource(array('slug', 'referenceCode', sprintf('i18n.%s.title', $this->culture), sprintf('digitalIdentifier')));
 
 
     $resultSet = QubitSearch::getInstance()->index->getType('QubitInformationObject')->search($this->search->query);

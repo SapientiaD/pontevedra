@@ -2449,6 +2449,11 @@
         <target>Identificador da instituci&#xF3;n</target>
         <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/actor/actions/browseAction.class.php</note>
       </trans-unit>
+      <trans-unit id="846db9592e9092cbcc86a92694a6886d7129d924">
+        <source>Digital Identifier</source>
+        <target>Identificador Dixital</target>
+        <note>https://github.com/artefactual/atom/blob/master/apps/qubit/modules/actor/actions/browseAction.class.php</note>
+      </trans-unit>
       <trans-unit id="68eb792884e39d24c9127f1d693ea625e672dab5">
         <source>Invalid end date</source>
         <target>Data de remate inv&#xE1;lida</target>

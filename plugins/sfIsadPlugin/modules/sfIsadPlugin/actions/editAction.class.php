@@ -43,6 +43,7 @@ class sfIsadPluginEditAction extends InformationObjectEditAction
       'findingAids',
       'identifier',
       'institutionResponsibleIdentifier',
+      'digitalIdentifier',
       'language',
       'languageNotes',
       'languageOfDescription',
@@ -146,14 +147,21 @@ class sfIsadPluginEditAction extends InformationObjectEditAction
 
         break;
 
-      case 'institutionResponsibleIdentifier':
-        $this->form->setDefault('institutionResponsibleIdentifier', $this->resource['institutionResponsibleIdentifier']);
+      case 'digitalIdentifier':
+        $this->form->setDefault('digitalIdentifier', $this->resource['digitalIdentifier']);
 
-        if (!isset($this->resource->id))
-        {
-          $this->form->setDefault('institutionResponsibleIdentifier', QubitInformationObject::generateInstitutionIdentifier());
+        if (!isset($this->resource->id)) {
+          $this->form->setDefault('digitalIdentifier', QubitInformationObject::generateDigitalIdentifier());
         }
 
+        $this->form->setValidator('digitalIdentifier', new sfValidatorString);
+        $this->form->setWidget('digitalIdentifier', new sfWidgetFormInput(array(), array('disabled' => 'disabled')));
+
+        break;
+
+      case 'institutionResponsibleIdentifier':
+
+        $this->form->setDefault('institutionResponsibleIdentifier', $this->isad['institutionResponsibleIdentifier']);
         $this->form->setValidator('institutionResponsibleIdentifier', new sfValidatorString);
         $this->form->setWidget('institutionResponsibleIdentifier', new sfWidgetFormInput(array(), array('disabled' => 'disabled')));
 
@@ -167,9 +175,8 @@ class sfIsadPluginEditAction extends InformationObjectEditAction
 
   protected function processField($field)
   {
-    switch ($field->getName())
-    {
-      case 'institutionResponsibleIdentifier':
+    switch ($field->getName()) {
+      case 'digitalIdentifier':
 
         break;
 

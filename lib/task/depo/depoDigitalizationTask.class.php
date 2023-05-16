@@ -42,22 +42,19 @@ EOF;
     $sf_context = sfContext::createInstance($configuration);
 
     $io = array();
-    $sql = "SELECT id, institution_responsible_identifier FROM information_object_i18n ORDER BY id";
-    foreach ($conn->query($sql, PDO::FETCH_ASSOC) as $row)
-    {
-      $newInstitutionIdentifier = self::replaceInstitutionIdentifier($row['institution_responsible_identifier']);
-      if ($newInstitutionIdentifier) 
-      {
+    $sql = "SELECT id, digital_identifier FROM information_object ORDER BY id";
+    foreach ($conn->query($sql, PDO::FETCH_ASSOC) as $row) {
+      $newInstitutionIdentifier = self::replaceInstitutionIdentifier($row['digital_identifier']);
+      if ($newInstitutionIdentifier) {
         $io[$row['id']] = $newInstitutionIdentifier;
-        $this->logSection('depo', 'Replace: '.$row['institution_responsible_identifier'].' by '.$newInstitutionIdentifier);
+        $this->logSection('depo', 'Replace: ' . $row['digital_identifier'] . ' by ' . $newInstitutionIdentifier);
       }
     }
 
 
-      // Do updates
-      foreach ($io as $key => $item)
-      {
-        $sql = "UPDATE information_object_i18n SET institution_responsible_identifier = '".$item."' WHERE id='".$key."'";
+    // Do updates
+    foreach ($io as $key => $item) {
+      $sql = "UPDATE information_object SET digital_identifier = '" . $item . "' WHERE id='" . $key . "'";
 
         $conn->exec($sql);
       }
@@ -65,11 +62,10 @@ EOF;
   
   public static function replaceInstitutionIdentifier($oldInstitutionIdentifier)
   {
-      $pattern = "/ADP_.*|ADP_SES.*|BIB_.*|BOP_DIA_.*|CAR_.*|GRA_.*|HEM_REV_.*|MUN_3_.*|SES_3_.*|MUN_12_.*|SES_12_.*|MUN_13_.*|SES_13_.*|MUN_21_.*|SES_21_.*|MUN_25_.*|SES_25_.*|MUN_38_.*|SES_38_.*|MUN_38_.*|SES_38_.*|MUN_47_.*|SES_47_.*/";
-      if (!(preg_match($pattern, $oldInstitutionIdentifier)))
-      {
-        return QubitInformationObject::generateInstitutionIdentifier(true);
-      }
+    $pattern = "/ADP_.*|ADP_SES.*|BIB_.*|BOP_DIA_.*|CAR_.*|GRA_.*|HEM_REV_.*|MUN_3_.*|SES_3_.*|MUN_12_.*|SES_12_.*|MUN_13_.*|SES_13_.*|MUN_21_.*|SES_21_.*|MUN_25_.*|SES_25_.*|MUN_38_.*|SES_38_.*|MUN_38_.*|SES_38_.*|MUN_47_.*|SES_47_.*/";
+    if (!(preg_match($pattern, $oldInstitutionIdentifier))) {
+      return QubitInformationObject::generateDigitalIdentifier(true);
+    }
   }
 
 }

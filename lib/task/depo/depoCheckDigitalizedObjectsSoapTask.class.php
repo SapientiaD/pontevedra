@@ -103,14 +103,14 @@ EOF;
 
         foreach ($this->conn->query($sql, PDO::FETCH_ASSOC) as $item)
         {
-            $io = QubitInformationObject::getById($item['id']);
-            if ($this->identifierDigitalized($io->institutionResponsibleIdentifier)){
-                $this->logSection('depo-check-digitalized-objects', 'Objeto correcto (ID - depoID) -> '.$item['id']. '-' . $io->institutionResponsibleIdentifier);
-            } else {
-                $this->deleteDigitalized($io);
-                $this->logSection('depo-check-digitalized-objects', 'Objeto ya no está digitalizado (ID - depoID) -> '.$item['id']. '-' . $io->institutionResponsibleIdentifier);
+                $io = QubitInformationObject::getById($item['id']);
+            if ($this->identifierDigitalized($io->digitalIdentifier)){
+                $this->logSection('depo-check-digitalized-objects', 'Objeto correcto (ID - depoID) -> '.$item['id']. '-' . $io->digitalIdentifier);
+                } else {
+                    $this->deleteDigitalized($io);
+                $this->logSection('depo-check-digitalized-objects', 'Objeto ya no está digitalizado (ID - depoID) -> '.$item['id']. '-' . $io->digitalIdentifier);
+                }
             }
-        }
 
         $this->logSection('depo-check-digitalized-objects', 'Done!');
         $this->logSection('depo-check-digitalized-objects', 'Digitalized / Deleted  (TOTAL) :: ' . $yes .'/'. $no . $total );
@@ -124,8 +124,7 @@ EOF;
            $total = 100;
         }
 
-        $sql  = "SELECT io.id id, institution_responsible_identifier FROM information_object io";
-        $sql .= " JOIN information_object_i18n io18n WHERE io.id = io18n.id ";
+            $sql = "SELECT id, digital_identifier FROM information_object WHERE";
 
         if ($options['fromId'])
         {
@@ -134,26 +133,22 @@ EOF;
 
         $sql .= "  AND io.id NOT IN (SELECT id FROM digitalized) limit ".$total;
 
-        foreach ($this->conn->query($sql, PDO::FETCH_ASSOC) as $row)
-        {
-            if (empty($row['institution_responsible_identifier']))
-            {
-                continue;
-            }
-            if ($this->identifierDigitalized($row['institution_responsible_identifier']))
-            {
-               $io = QubitInformationObject::getByInstitutionResponsibleIdentifier($row['institution_responsible_identifier']);
-                if ($io != NULL)
-                {
-                    $this->insertDigitalized($io);
-                    $yes++;
-                    $this->logSection('depo-check-digitalized-objects', 'NEW digitalized -> '.
-                            $row['institution_responsible_identifier'] . ' :: '.$row['id'] . 
-                            ' ['.$timer->elapsed().'] Carga de objeto:: '.($timer->elapsed() - $pre));
+            foreach ($this->conn->query($sql, PDO::FETCH_ASSOC) as $row) {
+                if (empty($row['digital_identifier'])) {
+                    continue;
                 }
-            } else {
-                $no++;
-                $this->logSection('depo-check-digitalized-objects', '('.$no. ') Not digitalized -> '.$row['institution_responsible_identifier'] . 
+                if ($this->identifierDigitalized($row['digital_identifier'])) {
+                    $io = QubitInformationObject::getByDigitalIdentifier($row['digital_identifier']);
+                    if ($io != NULL) {
+                        $this->insertDigitalized($io);
+                        $yes++;
+                        $this->logSection('depo-check-digitalized-objects', 'NEW digitalized -> ' .
+                            $row['digital_identifier'] . ' :: ' . $row['id'] .
+                            ' [' . $timer->elapsed() . '] Carga de objeto:: ' . ($timer->elapsed() - $pre));
+                    }
+                } else {
+                    $no++;
+                $this->logSection('depo-check-digitalized-objects', '('.$no. ') Not digitalized -> '.$row['digital_identifier'] . 
                         ' :: ' . $row['id'] . '['.$timer->elapsed().']' );
             }    
         }
@@ -177,11 +172,11 @@ EOF;
         else
         {
             $io = QubitInformationObject::getById($id);
-            if ($this->identifierDigitalized($io->institutionResponsibleIdentifier)){
-                $this->logSection('depo-check-digitalized-objects', 'Objeto correcto (ID - depoID) -> '.$id. '-' . $io->institutionResponsibleIdentifier);
+            if ($this->identifierDigitalized($io->digitalIdentifier)) {
+                $this->logSection('depo-check-digitalized-objects', 'Objeto correcto (ID - depoID) -> ' . $id . '-' . $io->digitalIdentifier);
             } else {
                 $this->deleteDigitalized($io);
-                $this->logSection('depo-check-digitalized-objects', 'Objeto ya no está digitalizado (ID - depoID) -> '.$id. '-' . $io->institutionResponsibleIdentifier);
+                $this->logSection('depo-check-digitalized-objects', 'Objeto ya no está digitalizado (ID - depoID) -> ' . $id . '-' . $io->digitalIdentifier);
             }
         }      
   }
@@ -211,19 +206,19 @@ EOF;
 
   }
 
-  public function deleteDigitalized($informationObject)
-  {
-      $sql = "DELETE FROM digitalized where id=".$informationObject->id;
-      $this->logSection('depo-check-digitalized-objects', 'Deleted ['.$informationObject->institutionResponsibleIdentifier.'] id=>'.$informationObject->id);
-      $this->conn->exec($sql);
-      arElasticSearchInformationObject::update($informationObject);
-  }
+    public function deleteDigitalized($informationObject)
+    {
+        $sql = "DELETE FROM digitalized where id=" . $informationObject->id;
+        $this->logSection('depo-check-digitalized-objects', 'Deleted [' . $informationObject->digitalIdentifier . '] id=>' . $informationObject->id);
+        $this->conn->exec($sql);
+        arElasticSearchInformationObject::update($informationObject);
+    }
 
-  public function insertDigitalized($informationObject)
-  {
-      $sql = "INSERT INTO digitalized (id) VALUES (" . $informationObject->id . ")";
-      $this->logSection('depo-check-digitalized-objects', 'Saved ['.$informationObject->institutionResponsibleIdentifier.'] id=>'.$informationObject->id);
-      $this->conn->exec($sql);
-      arElasticSearchInformationObject::update($informationObject);
-  }
+    public function insertDigitalized($informationObject)
+    {
+        $sql = "INSERT INTO digitalized (id) VALUES (" . $informationObject->id . ")";
+        $this->logSection('depo-check-digitalized-objects', 'Saved [' . $informationObject->digitalIdentifier . '] id=>' . $informationObject->id);
+        $this->conn->exec($sql);
+        arElasticSearchInformationObject::update($informationObject);
+    }
 }

@@ -15,7 +15,7 @@
           <?php echo __('Title') ?>
         </th>
         <th>
-          <?php echo __('Institution identifier') ?>
+          <?php echo __('Digital Identifier') ?>
         </th>
       </tr>
     </thead><tbody>
@@ -30,7 +30,7 @@
             <?php echo render_title($doc['i18n'][$culture]['title']); ?>
           </td>
           <td>
-            <?php echo render_title($doc['i18n'][$culture]['institutionResponsibleIdentifier']) ?>
+            <?php echo render_title($doc['digitalIdentifier']) ?>
           </td>
         </tr>
       <?php endforeach; ?>

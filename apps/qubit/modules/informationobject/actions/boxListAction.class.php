@@ -188,15 +188,15 @@ class InformationObjectBoxListAction extends sfAction
      * Query
      */
     $sqlSelects = [
-        // Identifier format:
-        // 128/1/2 = box 128, exp 1/2
-        // This takes whatever is before the first "/" (the box), and strips any dot (1.256 to 1256)
-        "replace(substring_index(`identifier`,'/',1), '.', '') AS box",
-        // This replaces the box (before dot stripping) and the first "/", to get the exp
-        "replace(`identifier`, concat(substring_index(`identifier`,'/',1), '/'), '') AS exp",
-        "replace(`identifier`, concat(substring_index(`identifier`,'/',2), '/'), '') AS subexp",
-        "institution_responsible_identifier AS depo",
-        "title"
+      // Identifier format:
+      // 128/1/2 = box 128, exp 1/2
+      // This takes whatever is before the first "/" (the box), and strips any dot (1.256 to 1256)
+      "replace(substring_index(`identifier`,'/',1), '.', '') AS box",
+      // This replaces the box (before dot stripping) and the first "/", to get the exp
+      "replace(`identifier`, concat(substring_index(`identifier`,'/',1), '/'), '') AS exp",
+      "replace(`identifier`, concat(substring_index(`identifier`,'/',2), '/'), '') AS subexp",
+      "io.digital_identifier AS depo",
+      "title"
     ];
     $sqlTables = [
         '`information_object` io',

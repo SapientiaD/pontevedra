@@ -10,14 +10,22 @@
             <status><?php echo render_value($relationSubjectLoan->subject->getLoanStatus()) ?></status>
             <requestDate><?php echo render_value($relationSubjectLoan->subject->requestDate) ?></requestDate>
 
-            <?php foreach (QubitRelation::getRelationsByObjectId($relationSubjectLoan->subject->id, array('typeId' => QubitTerm::LOAN_ID)) as $relationSubjectIo): ?>
-            <informationObject>
-                <institutionIdentifier><?php echo render_value($relationSubjectIo->subject->getInstitutionResponsibleIdentifier(array('cultureFallback' => true))) ?></institutionIdentifier>
-                <levelOfDescription><?php echo render_value($relationSubjectIo->subject->levelOfDescription) ?></levelOfDescription>
-                <identifier><?php echo $relationSubjectIo->subject->identifier ?></identifier>
-                <title><?php echo $relationSubjectIo->subject ?></title>
-            </informationObject>
-            <?php endforeach; ?>
+                    <?php foreach (QubitRelation::getRelationsByObjectId($relationSubjectLoan->subject->id, array('typeId' => QubitTerm::LOAN_ID)) as $relationSubjectIo): ?>
+                        <informationObject>
+                            <institutionIdentifier>
+                                <?php echo render_value($relationSubjectIo->subject->digitalIdentifier) ?>
+                            </institutionIdentifier>
+                            <levelOfDescription>
+                                <?php echo render_value($relationSubjectIo->subject->levelOfDescription) ?>
+                            </levelOfDescription>
+                            <identifier>
+                                <?php echo $relationSubjectIo->subject->identifier ?>
+                            </identifier>
+                            <title>
+                                <?php echo $relationSubjectIo->subject ?>
+                            </title>
+                        </informationObject>
+                    <?php endforeach; ?>
 
             <notes>
                 <?php foreach ($relationSubjectLoan->subject->getNotesByType(array('noteTypeId' => QubitTerm::GENERAL_NOTE_ID)) as $item): ?>

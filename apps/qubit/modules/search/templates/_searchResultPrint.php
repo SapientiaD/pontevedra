@@ -55,7 +55,7 @@
       <p class="creation-details"><?php echo $creationDetails ?></p>
     <?php endif; ?>
 
-    <p class="institutionResponsibleIdentifier"><span><?php echo get_search_i18n($doc, 'institutionResponsibleIdentifier') ?></span></p>
+    <p class="institutionResponsibleIdentifier"><span><?php echo ($doc['digitalIdentifier']) ?></span></p>
 
   </div>
 

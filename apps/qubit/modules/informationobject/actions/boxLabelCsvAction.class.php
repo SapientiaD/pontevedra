@@ -57,7 +57,7 @@ class InformationObjectBoxLabelCsvAction extends sfAction
           $item->__toString(),
           $informationObject->__toString(),
           implode($creationDates, '|'),
-          $informationObject->getInstitutionResponsibleIdentifier(array('cultureFallback' => true)),
+          $informationObject->digitalIdentifier,
           $parent->referenceCode . "  --  " .$parent->__toString() . " (". $parent->getInstitutionResponsibleIdentifier(array('cultureFallback' => true)) . ")"));
       }
 

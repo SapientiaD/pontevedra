@@ -59,22 +59,23 @@
 
         <legend><?php echo __('ISAD template - elements') ?></legend>
 
-        <?php foreach (array(
-          'isad_archival_history' => __('Archival history'),
-          'isad_immediate_source' => __('Immediate source of acquisition or transfer'),
-          'isad_appraisal_destruction' => __('Appraisal, destruction and scheduling information'),
-          'isad_notes' => __('Notes'),
-          'isad_physical_condition' => __('Physical characteristics and technical requirements'),
-          'isad_control_description_identifier' => __('Description identifier'),
-          'isad_control_institution_identifier' => __('Institution identifier'),
-          'isad_control_rules_conventions' => __('Rules or conventions'),
-          'isad_control_status' => __('Status'),
-          'isad_control_level_of_detail' => __('Level of detail'),
-          'isad_control_dates' => __('Dates of creation, revision and deletion'),
-          'isad_control_languages' => __('Language(s)'),
-          'isad_control_scripts' => __('Script(s)'),
-          'isad_control_sources' => __('Sources'),
-          'isad_control_archivists_notes' => __('Archivist\'s notes')) as $key => $value): ?>
+    <?php foreach (array(
+      'isad_archival_history' => __('Archival history'), 
+      'isad_immediate_source' => __('Immediate source of acquisition or transfer'), 
+      'isad_appraisal_destruction' => __('Appraisal, destruction and scheduling information'), 
+      'isad_notes' => __('Notes'), 
+      'isad_physical_condition' => __('Physical characteristics and technical requirements'), 
+      'isad_control_description_identifier' => __('Description identifier'),
+      'isad_control_digital_identifier' => __('Digital Identifier'),
+      'isad_control_institution_identifier' => __('Institution Identifier'),
+      'isad_control_rules_conventions' => __('Rules or conventions'), 
+      'isad_control_status' => __('Status'), 
+      'isad_control_level_of_detail' => __('Level of detail'), 
+      'isad_control_dates' => __('Dates of creation, revision and deletion'), 
+      'isad_control_languages' => __('Language(s)'), 
+      'isad_control_scripts' => __('Script(s)'), 
+      'isad_control_sources' => __('Sources'), 
+      'isad_control_archivists_notes' => __('Archivist\'s notes')) as $key => $value): ?>
 
           <div class="form-item form-item-checkbox">
             <?php echo $form[$key] ?>

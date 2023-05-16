@@ -359,9 +359,9 @@ class QubitInformationObject extends BaseInformationObject
 
   protected function insert($connection = null)
   {
-    if (!$this->institutionResponsibleIdentifier)
+    if (!$this->digitalIdentifier)
     {
-      $this->institutionResponsibleIdentifier = self::generateInstitutionIdentifier(true);
+      $this->digitalIdentifier = self::generateDigitalIdentifier(true);
     }
 
     if (!$this->repositoryId)
@@ -371,7 +371,7 @@ class QubitInformationObject extends BaseInformationObject
 
     if (!isset($this->slug))
     {
-      $this->slug = QubitSlug::slugify($this->__get('title', array('sourceCulture' => true)) . "-" . $this->institutionResponsibleIdentifier);
+      $this->slug = QubitSlug::slugify($this->__get('title', array('sourceCulture' => true)) . "-" . $this->digitalIdentifier);
     }
 
     $this->disableNestedSetUpdating = true;
@@ -837,7 +837,7 @@ class QubitInformationObject extends BaseInformationObject
     // Record in OaiDeleted the Information Object if status is published
     if ($this->getPublicationStatus()->statusId == QubitTerm::PUBLICATION_STATUS_PUBLISHED_ID)
     {
-      QubitOaiDeleted::oaiDelete($this->institutionResponsibleIdentifier);
+      QubitOaiDeleted::oaiDelete($this->digitalIdentifier);
     }
 
     // Delete in Digitalized
@@ -3329,6 +3329,20 @@ class QubitInformationObject extends BaseInformationObject
     return QubitInformationObject::get($criteria, $options)->current();
   }
 
+     /**
+   *
+   * @param string $digitalIdentifier
+   * @param type $options
+   * @return QubitInformationObject
+   */
+  public static function getByDigitalIdentifier($digitalIdentifier, $options = array())
+  {
+    $criteria = new Criteria;
+    $criteria->add(QubitInformationObject::DIGITAL_IDENTIFIER, $digitalIdentifier);
+
+    return QubitInformationObject::get($criteria, $options)->current();
+  }
+
   /*****************************************************
    Publication Status
   *****************************************************/
@@ -3890,7 +3904,7 @@ class QubitInformationObject extends BaseInformationObject
     return (str_pad((int)($setting->getValue() + 1),8,'0',STR_PAD_LEFT));
   }
 
-  public static function generateInstitutionIdentifier($incrementCounter = false)
+  public static function generateDigitalIdentifier($incrementCounter = false)
   {
     return preg_replace_callback('/([#%])([A-z]+)/', function($match) use ($incrementCounter)
     {

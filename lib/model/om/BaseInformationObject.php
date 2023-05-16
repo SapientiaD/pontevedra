@@ -9,6 +9,7 @@ abstract class BaseInformationObject extends QubitObject implements ArrayAccess
 
     ID = 'information_object.ID',
     IDENTIFIER = 'information_object.IDENTIFIER',
+    DIGITAL_IDENTIFIER = 'information_object.DIGITAL_IDENTIFIER',
     OAI_LOCAL_IDENTIFIER = 'information_object.OAI_LOCAL_IDENTIFIER',
     LEVEL_OF_DESCRIPTION_ID = 'information_object.LEVEL_OF_DESCRIPTION_ID',
     COLLECTION_TYPE_ID = 'information_object.COLLECTION_TYPE_ID',
@@ -31,6 +32,7 @@ abstract class BaseInformationObject extends QubitObject implements ArrayAccess
 
     $criteria->addSelectColumn(QubitInformationObject::ID);
     $criteria->addSelectColumn(QubitInformationObject::IDENTIFIER);
+    $criteria->addSelectColumn(QubitInformationObject::DIGITAL_IDENTIFIER);
     $criteria->addSelectColumn(QubitInformationObject::OAI_LOCAL_IDENTIFIER);
     $criteria->addSelectColumn(QubitInformationObject::LEVEL_OF_DESCRIPTION_ID);
     $criteria->addSelectColumn(QubitInformationObject::COLLECTION_TYPE_ID);

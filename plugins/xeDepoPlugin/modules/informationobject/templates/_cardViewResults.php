@@ -41,7 +41,7 @@
 
             <a href="<?php echo url_for(array('module' => 'informationobject', 'slug' => $doc['slug'])) ?>">
               <div class="preview-container">
-                <?php echo image_tag(QubitDigitalized::getThumbnail(get_search_i18n($doc, 'institutionResponsibleIdentifier'))) ?>
+                <?php echo image_tag(QubitDigitalized::getThumbnail($doc['digitalIdentifier'])) ?>
               </div>
             </a>
 

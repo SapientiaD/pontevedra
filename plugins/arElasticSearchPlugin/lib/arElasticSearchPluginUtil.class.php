@@ -171,6 +171,7 @@ class arElasticSearchPluginUtil
             'isad_physical_condition' => 'i18n.%s.physicalCharacteristics',
             'isad_control_description_identifier' => '',
             'isad_control_institution_identifier' => 'i18n.%s.institutionResponsibleIdentifier',
+            'isad_control_digital_identifier' => 'digitalIdentifier',
             'isad_control_rules_conventions' => 'i18n.%s.rules',
             'isad_control_status' => '',
             'isad_control_level_of_detail' => '',

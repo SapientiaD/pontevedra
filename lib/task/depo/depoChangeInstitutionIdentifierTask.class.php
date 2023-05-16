@@ -79,10 +79,10 @@ EOF;
             $this->reportLog("\t [ERROR] Identificador [{$cleanNew}] no es válido");
             return;
         }
-        $io = QubitInformationObject::getByInstitutionResponsibleIdentifier($old);
+        $io = QubitInformationObject::getByDigitalIdentifier($old);
         if ($io) {
-            if (!QubitInformationObject::getByInstitutionResponsibleIdentifier($cleanNew)) {
-                $io->institutionResponsibleIdentifier = $cleanNew;
+            if (!QubitInformationObject::getByDigitalIdentifier($cleanNew)) {
+                $io->digitalIdentifier = $cleanNew;
                 $io->save();
                 $this->reportLog("\t [Ok] Identificador viejo {$old}  => Cambiado por {$cleanNew}");
             } else {

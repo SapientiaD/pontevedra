@@ -52,39 +52,36 @@ EOF;
     $databaseManager = new sfDatabaseManager($this->configuration);
     self::$conn = $databaseManager->getDatabase('propel')->getConnection();
 
-    if ($options['check_elastic']){
-        $this->checkElastic();
-    }
- 
-    $sql  = " SELECT io.id id, institution_responsible_identifier, oai_local_identifier FROM information_object io";
-    $sql .= " JOIN information_object_i18n io18n, status st WHERE io.id = io18n.id ";
-    $sql .= "   AND level_of_description_id IN (" . QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA .",".QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE.")";
-    $sql .= "   AND st.object_id = io.id AND st.status_id = " . QubitTerm::PUBLICATION_STATUS_PUBLISHED_ID;
+        if ($options['check_elastic']){
+            $this->checkElastic();
+        }
+
+        $sql = " SELECT io.id id, io.digital_identifier digital_identifier, io.oai_local_identifier FROM information_object io";
+        $sql .= " JOIN status st WHERE";
+        $sql .= " level_of_description_id IN (" . QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA . "," . QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE . ")";
+        $sql .= " AND st.object_id = io.id AND st.status_id = " . QubitTerm::PUBLICATION_STATUS_PUBLISHED_ID;
 
     if ($options['repository_id']){
         $sql .= " AND io.repository_id = ".$options['repository_id'];
     }
 
-    if ($options['depo_id']){
-        $sql .= " AND institution_responsible_identifier = '" . $options['depo_id']."'";
-    }
+        if ($options['depo_id']) {
+            $sql .= " AND io.digital_identifier = '" . $options['depo_id'] . "'";
+        }
 
        $registros_index = 0;
     /**
      * Con la opcion digitalized saca todos los identificadores de OAI de registros digitalizados sin comprobar que estén en Solr o no
      */
     if ($options['digitalized']){
-        $sql .= " AND io.id IN (select * from digitalized)";
-        foreach (self::$conn->query($sql, PDO::FETCH_ASSOC) as $row)
-        {
-            if (empty($row['institution_responsible_identifier']))
-            {
-                continue;
-            }
-        //    else if (!$this->CopyrightExist($row['institution_responsible_identifier']))
-      else if (!$this->CopyRightSynced($row['institution_responsible_identifier']))
-            {
-            $this->logSection('depocheckOAI-index-', $row['institution_responsible_identifier'] . "-" .$row['oai_local_identifier']);
+            $sql .= " AND io.id IN (select * from digitalized)";
+            foreach (self::$conn->query($sql, PDO::FETCH_ASSOC) as $row) {
+                if (empty($row['digital_identifier'])) {
+                    continue;
+                }
+                //    else if (!$this->CopyrightExist($row['digital_identifier']))
+                else if (!$this->CopyRightSynced($row['digital_identifier'])) {
+                    $this->logSection('depocheckOAI-index-', $row['digital_identifier'] . "-" . $row['oai_local_identifier']);
 
             $registros_index++;
             }
@@ -97,18 +94,16 @@ EOF;
 
     } else {
 
-        $solrdocs = $this->GetSolrDocs();
-        $solrdocskeys = array_keys($solrdocs);
-        $this->logSection("", "Found ".count($solrdocs)." in SOLR");
-        $atomdocs = array();
-        foreach (self::$conn->query($sql, PDO::FETCH_ASSOC) as $row)
-        {
-            if (empty($row['institution_responsible_identifier']))
-            {
-                continue;
+            $solrdocs = $this->GetSolrDocs();
+            $solrdocskeys = array_keys($solrdocs);
+            $this->logSection("", "Found ".count($solrdocs)." in SOLR");
+            $atomdocs = array();
+            foreach (self::$conn->query($sql, PDO::FETCH_ASSOC) as $row) {
+                if (empty($row['digital_identifier'])) {
+                    continue;
+                }
+                $atomdocs[$row['digital_identifier']] = $row['oai_local_identifier'];
             }
-            $atomdocs[$row['institution_responsible_identifier']] = $row['oai_local_identifier'];
-        }
 
         $atomdocskeys = array_keys($atomdocs);
 

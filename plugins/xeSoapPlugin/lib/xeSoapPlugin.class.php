@@ -22,11 +22,9 @@ class xeSoapPlugin
    */
   public function addNote($institutionIdentifier, $notes)
   {
-    $informationObject = QubitInformationObject::getByInstitutionResponsibleIdentifier($institutionIdentifier);
-    if ($informationObject != NULL)
-    {
-      foreach ($notes as $note)
-      {
+    $informationObject = QubitInformationObject::getByDigitalIdentifier($institutionIdentifier);
+    if ($informationObject != NULL) {
+      foreach ($notes as $note) {
         $newNote = new QubitNote;
         $newNote->content = $note;
         $newNote->typeId = QubitTerm::GENERAL_NOTE_ID;
@@ -53,9 +51,8 @@ class xeSoapPlugin
    */
   public function updateLevelOfDescription($institutionIdentifier, $levelOfDescription)
   {
-    $informationObject = QubitInformationObject::getByInstitutionResponsibleIdentifier($institutionIdentifier);
-    if ($informationObject != NULL)
-    {
+    $informationObject = QubitInformationObject::getByDigitalIdentifier($institutionIdentifier);
+    if ($informationObject != NULL) {
       $newLevel = strtolower(trim($levelOfDescription));
       switch ($newLevel)
       {
@@ -104,21 +101,19 @@ class xeSoapPlugin
     $notes = array()
   )
   {
-    if (QubitInformationObject::getByInstitutionResponsibleIdentifier($newInstitutionIdentifier) != NULL)
-    {
+    if (QubitInformationObject::getByDigitalIdentifier($newInstitutionIdentifier) != NULL) {
       // institutionResponsibleIdentifier must be unique
       return new soap_fault('SOAP-ENV:Client', '', 'Information object with institution identifier ' . $newInstitutionIdentifier . ' already exist', '');
     }
 
-    $parent = QubitInformationObject::getByInstitutionResponsibleIdentifier($parentInstitutionIdentifier);
-    if ($parent == NULL)
-    {
+    $parent = QubitInformationObject::getByDigitalIdentifier($parentInstitutionIdentifier);
+    if ($parent == NULL) {
       // parent is required
       return new soap_fault('SOAP-ENV:Client', '', 'Parent of information object for institution identifier ' . $parentInstitutionIdentifier . ' not found', '');
     }
 
     $informationObject = new QubitInformationObject;
-    $informationObject->institutionResponsibleIdentifier = $newInstitutionIdentifier;
+    $informationObject->digitalIdentifier = $newInstitutionIdentifier;
     $informationObject->parentId = $parent->id;
     $informationObject->title = empty($title) ? $parent->title : $title;
     if (!empty($scopeAndContent))
@@ -179,10 +174,11 @@ class xeSoapPlugin
     $this->query->setQuery($queryBool);
 
     $culture = 'gl';
-    $this->query->setSource(array(
-      sprintf('i18n.%s.institutionResponsibleIdentifier', $culture),
-      sprintf('i18n.%s.title', $culture),
-      sprintf('repository.i18n.%s.authorizedFormOfName', $culture)
+    $this->query->setSource(
+      array(
+        sprintf('digitalIdentifier'),
+        sprintf('i18n.%s.title', $culture),
+        sprintf('repository.i18n.%s.authorizedFormOfName', $culture)
     ));
 
     $response = array();
@@ -191,7 +187,7 @@ class xeSoapPlugin
       $doc = $item->getData();
       $response[] = array(
         'title' => $doc['i18n'][$culture]['title'],
-        'institutionIdentifier' => $doc['i18n'][$culture]['institutionResponsibleIdentifier'],
+        'institutionIdentifier' => $doc['digitalIdentifier'],
         'institution' => $doc['repository']['i18n'][$culture]['authorizedFormOfName']
       );
     }

@@ -14,9 +14,11 @@
       <publicationStatus><?php echo $eac->publicationStatus ?></publicationStatus>
     <?php endif; ?>
 
-    <?php if (!empty($resource->institutionResponsibleIdentifier)): ?>
+    <?php if (!empty($resource->digitalIdentifier)): ?>
       <maintenanceAgency>
-        <agencyName><?php echo esc_specialchars($resource->institutionResponsibleIdentifier) ?></agencyName>
+        <agencyName>
+          <?php echo esc_specialchars($resource->digitalIdentifier) ?>
+        </agencyName>
       </maintenanceAgency>
     <?php endif; ?>
 

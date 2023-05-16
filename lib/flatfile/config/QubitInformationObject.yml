@@ -18,6 +18,7 @@ columnNames:
   - levelOfDescription
   - repository
   - identifier
+  - digitalIdentifier
   - radEdition
   - radEditionStatementOfResponsibility
   - radStatementOfScaleCartographic
@@ -107,6 +108,7 @@ direct:
   - extentAndMedium
   - findingAids
   - identifier
+  - digitalIdentifier
   - locationOfCopies
   - locationOfOriginals
   - physicalCharacteristics

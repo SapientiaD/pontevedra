@@ -318,6 +318,7 @@ class arElasticSearchPluginQuery
       case 'legalStatus':
       case 'generalContext':
       case 'institutionResponsibleIdentifier':
+      case 'digitalIdentifier':
         if ($archivalStandard == 'loan')
         {
           $fields = array('borrower.i18n.%s.institutionResponsibleIdentifier' => 1);

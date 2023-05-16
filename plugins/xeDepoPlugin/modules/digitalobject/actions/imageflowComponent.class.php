@@ -42,6 +42,7 @@ class DigitalObjectImageflowComponent extends sfComponent
         || (QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA == $this->resource->levelOfDescriptionId)
         || (QubitTerm::LEVEL_FONDO == $this->resource->levelOfDescriptionId))
       || (!(isset($this->resource->institutionResponsibleIdentifier)))
+      || (!(isset($this->resource->digitalIdentifier)))
       || (!$this->resource->digitalized())
     )
     {
@@ -59,7 +60,7 @@ class DigitalObjectImageflowComponent extends sfComponent
       return;
     }
 
-    $this->pdf = $depoService->getPdfLink($this->resource->institutionResponsibleIdentifier);
+    $this->pdf = $depoService->getPdfLink($this->resource->digitalIdentifier);
 
     if (false == $this->pdf)
     {
@@ -68,7 +69,7 @@ class DigitalObjectImageflowComponent extends sfComponent
       return;
     }
 
-    $images = $depoService->GetCoverImages($this->resource->institutionResponsibleIdentifier);
+    $images = $depoService->GetCoverImages($this->resource->digitalIdentifier);
 
     if (false == $images)
     {
@@ -78,7 +79,7 @@ class DigitalObjectImageflowComponent extends sfComponent
     foreach ($images as $item)
     {
       $this->objects[] = array(
-        'ruta' => $this->resource->institutionResponsibleIdentifier,
+        'ruta' => $this->resource->digitalIdentifier,
         'thumbnail' => $item->thumbnail,
         'reference' => $item->cover,
       );

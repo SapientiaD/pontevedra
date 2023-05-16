@@ -86,18 +86,19 @@ EOF;
               $creationDates[] = $item->startDate;
             }
 
-            // Write reference code, container name, title, creation dates
-            foreach ($informationObject->getPhysicalObjects() as $item)
-            {
-              fputcsv($csv, array(
-                $informationObject->id,
-                $informationObject->referenceCode,
-                $item->__toString(),
-                $informationObject->__toString(),
-                implode($creationDates, '|'),
-                $informationObject->getInstitutionResponsibleIdentifier(array('cultureFallback' => true)),
-                $parent->referenceCode . "  --  " .$parent->__toString() . " (". $parent->getInstitutionResponsibleIdentifier(array('cultureFallback' => true)) . ")"));
-            }
+        // Write reference code, container name, title, creation dates
+        foreach ($informationObject->getPhysicalObjects() as $item) {
+          fputcsv($csv, array(
+            $informationObject->id,
+            $informationObject->referenceCode,
+            $item->__toString(),
+            $informationObject->__toString(),
+            implode($creationDates, '|'),
+            $informationObject->digitalIdentifier,
+            $parent->referenceCode . "  --  " . $parent->__toString() . " (" . $parent->digitalIdentifier . ")"
+          )
+          );
+        }
 
             unset($creationDates);
             }

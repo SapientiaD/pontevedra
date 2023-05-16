@@ -35,37 +35,28 @@ EOF;
 
     $resource = QubitInformationObject::getBySlug( $arguments['slug'] );
 
-    if ($resource->levelOfDescriptionId == QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA || $resource->levelOfDescriptionId == QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE)
-    {           
-      if ($resource->getPublicationStatus() == "Publicado")
-      {
-        $this->logSection('depocheckOAI-index-', $resource->getInstitutionResponsibleIdentifier(array('cultureFallback' => true)) . "-" . substr($resource->getOaiIdentifier(), 6));
-      }
-      else
-      {
-        $this->logSection('depocheckOAI-delete-', $resource->getInstitutionResponsibleIdentifier(array('cultureFallback' => true))) ;
+    if ($resource->levelOfDescriptionId == QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA || $resource->levelOfDescriptionId == QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE) {
+      if ($resource->getPublicationStatus() == "Publicado") {
+        $this->logSection('depocheckOAI-index-', $resource->digitalIdentifier . "-" . substr($resource->getOaiIdentifier(), 6));
+      } else {
+        $this->logSection('depocheckOAI-delete-', $resource->digitalIdentifier);
       }
     } 
 
-    if (!$options['ignore'])
-    {
-  
-      $sql = " SELECT io.id, io18n.institution_responsible_identifier, io.oai_local_identifier, st.status_id
+    if (!$options['ignore']) {
+
+      $sql = " SELECT io.id, io.digital_identifier, io.oai_local_identifier, st.status_id
                FROM information_object io 
-               JOIN information_object_i18n io18n, status st  
-               WHERE io.id = io18n.id AND io.id = st.object_id AND lft > $resource->lft AND rgt < $resource->rgt AND io.level_of_description_id IN (" . QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA .",".QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE.")";
+               JOIN status st  
+               WHERE io.id = st.object_id AND lft > $resource->lft AND rgt < $resource->rgt AND io.level_of_description_id IN (" . QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA . "," . QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE . ")";
 
       $registros_index = 0;
-  
-      foreach ($connection->query($sql, PDO::FETCH_ASSOC) as $row)
-      {
-        if ($row['status_id'] == 160)
-        {
-          $this->logSection('depocheckOAI-index-', $row['institution_responsible_identifier'] . "-" . $row['oai_local_identifier']);
-        }
-        else
-        {
-          $this->logSection('depocheckOAI-delete-', $row['institution_responsible_identifier']);
+
+      foreach ($connection->query($sql, PDO::FETCH_ASSOC) as $row) {
+        if ($row['status_id'] == 160) {
+          $this->logSection('depocheckOAI-index-', $row['digital_identifier'] . "-" . $row['oai_local_identifier']);
+        } else {
+          $this->logSection('depocheckOAI-delete-', $row['digital_identifier']);
         }
       }
     }

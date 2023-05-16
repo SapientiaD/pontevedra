@@ -109,10 +109,14 @@
   <?php endif; ?>
   <?php if ($resource->descriptionIdentifier): ?>
     <odd type="descriptionIdentifier"><p><?php echo escape_dc(esc_specialchars($resource->descriptionIdentifier)) ?></p></odd>
-  <?php endif; ?>
-  <?php if ($resource->institutionResponsibleIdentifier): ?>
-    <odd type="institutionIdentifier"><p><?php echo escape_dc(esc_specialchars($resource->institutionResponsibleIdentifier)) ?></p></odd>
-  <?php endif; ?>
+    <?php endif; ?>
+    <?php if ($resource->digitalIdentifier): ?>
+      <odd type="institutionIdentifier">
+        <p>
+          <?php echo escape_dc(esc_specialchars($resource->digitalIdentifier)) ?>
+        </p>
+      </odd>
+    <?php endif; ?>
 
   <?php
   // Load taxonomies into variables to avoid use of magic numbers

@@ -251,6 +251,7 @@ EOF;
         'arrangement',
         'culture',
         'descriptionIdentifier',
+        'digitalIdentifier',
         'extentAndMedium',
         'findingAids',
         'identifier',

@@ -64,20 +64,19 @@ EOF;
     }
     
     $informationObject_ids = $this->getIdsFromInstitutionIdentifierRange($options['begin'], $options['end']);
-    
-    $parentInformationObject = QubitInformationObject::getByInstitutionResponsibleIdentifier($options['parentId']);
-    if ($parentInformationObject == NULL)
-    {
-        throw new sfException('You must specify a right parent');
+
+    $parentInformationObject = QubitInformationObject::getByDigitalIdentifier($options['parentId']);
+    if ($parentInformationObject == NULL) {
+      throw new sfException('You must specify a right parent');
     }
     
     foreach($informationObject_ids as $id){
-    
-        $informationObject = QubitInformationObject::getByInstitutionResponsibleIdentifier($id);
-        if ($informationObject != NULL) {
-            $informationObject->parentId = $parentInformationObject->id;
-            $informationObject->save();
-            QubitSearch::getInstance()->update($informationObject->fixNestedSet());
+
+      $informationObject = QubitInformationObject::getByDigitalIdentifier($id);
+      if ($informationObject != NULL) {
+        $informationObject->parentId = $parentInformationObject->id;
+        $informationObject->save();
+        QubitSearch::getInstance()->update($informationObject->fixNestedSet());
             $this->logSection('update-Information-Object', 'The information object '.$id.' - '.$informationObject->id.' was moved to (' . $options['parentId'] . ' - ' . $parentInformationObject->id .')');
         } else {
             $this->logSection('update-Information-Object', 'The information object '.$id.' - '.$informationObject->id.' is not a valid information object');

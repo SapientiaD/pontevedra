@@ -148,6 +148,7 @@ propel:
   information_object:
     id: { type: integer, required: true, primaryKey: true, foreignTable: object, foreignReference: id, onDelete: cascade, inheritanceKey: true }
     identifier: varchar(1024)
+    digital_identifier:  { type: varchar(32), index: unique, required: true, autoIncrement: true }
     oai_local_identifier: { type: integer, index: unique, required: true, autoIncrement: true }
     level_of_description_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }
     collection_type_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }
