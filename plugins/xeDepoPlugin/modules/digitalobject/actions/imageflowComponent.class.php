@@ -41,7 +41,6 @@ class DigitalObjectImageflowComponent extends sfComponent
       !((QubitTerm::LEVEL_UNIDAD_DOC_SIMPLE == $this->resource->levelOfDescriptionId)
         || (QubitTerm::LEVEL_UNIDAD_DOC_COMPUESTA == $this->resource->levelOfDescriptionId)
         || (QubitTerm::LEVEL_FONDO == $this->resource->levelOfDescriptionId))
-      || (!(isset($this->resource->institutionResponsibleIdentifier)))
       || (!(isset($this->resource->digitalIdentifier)))
       || (!$this->resource->digitalized())
     )
