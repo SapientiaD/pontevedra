@@ -48,7 +48,7 @@ class arBaseJob extends Net_Gearman_Job_Common
    * or the maximun amount of tries ($maxTries) is reached. Due to the limitations of the Gearman
    * job server, the waiting jobs will block the workers executing them until they are ended.
    */
-  protected $avoidParallelExecutionJobs = array('arObjectMoveJob', 'arFileImportJob');
+  protected $avoidParallelExecutionJobs = array('arObjectMoveJob', 'xeObjectsMoveJob', 'arFileImportJob');
   protected $waitForRetryTime = 10;
   Protected $maxRetries = 10;
 

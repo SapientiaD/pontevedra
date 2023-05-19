@@ -13,6 +13,7 @@ all:
       - arCalculateDescendantDatesJob
     move:
       - arObjectMoveJob
+      - xeObjectsMoveJob
     search_csv_export:
       - arInformationObjectCsvExportJob
       - xeMassiveChangesJob

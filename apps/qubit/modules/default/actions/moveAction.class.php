@@ -57,6 +57,20 @@ class DefaultMoveAction extends sfAction
       $this->form->bind($request->getGetParameters() + array('parent' => QubitTerm::getById(QubitTerm::ROOT_ID)->slug, 'module' => 'term'));
     }
 
+    $criteria = new Criteria;
+    $criteria->add(QubitClipboardSave::USER_ID, $this->context->user->getUserId());
+    $clipboard  = QubitClipboardSave::get($criteria);
+
+    $choices = array();
+    $choices[null] = NULL;
+    foreach ($clipboard as $item)
+    {
+      $choices[$item->getpassword()] = $item->getpassword();
+    }
+
+    $this->form->setValidator('password', new sfValidatorString(array('required' => false)));
+    $this->form->setWidget('password', new sfWidgetFormSelect(array('choices' => $choices)));
+
     if ($request->isMethod('post'))
     {
       $this->form->bind($request->getPostParameters());
@@ -64,13 +78,22 @@ class DefaultMoveAction extends sfAction
       if ($this->form->isValid())
       {
         $parent = QubitObject::getBySlug($this->form->parent->getValue());
+        $clipboarId = $this->form->password->getValue();
 
         $params = array(
           'objectId' => $this->resource->id,
-          'parentId' => $parent->id
+          'parentId' => $parent->id,
+          'password' => $clipboarId
         );
 
-        QubitJob::runJob('arObjectMoveJob', $params);
+        if (empty($clipboarId))
+        {
+           QubitJob::runJob('arObjectMoveJob', $params);
+        }
+        else
+        {
+           QubitJob::runJob('xeObjectsMoveJob', $params);
+        }
 
         // Notify user move has started
         sfContext::getInstance()->getConfiguration()->loadHelpers(array('Url'));

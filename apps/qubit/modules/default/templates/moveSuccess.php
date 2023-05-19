@@ -6,6 +6,10 @@
 
 <?php slot('before-content') ?>
 
+  <div class="alert alert-info">
+    <?php echo __('If a clipboard ID is selected. The descriptions and descendants that are on the clipboard will be moved to the selected destination. Otherwise, only the current description will be moved.') ?>
+  </div>
+
   <div class="row">
     <div class="inline-search span6">
       <form action="<?php echo url_for(array($resource, 'module' => 'default', 'action' => 'move')) ?>">
@@ -76,6 +80,8 @@
   <?php echo $form->renderFormTag(url_for(array($resource, 'module' => 'default', 'action' => 'move'))) ?>
 
     <?php echo $form->renderHiddenFields() ?>
+
+    <?php echo $form->password->label(__('Clipboard ID'))->renderRow() ?>
 
     <section class="actions">
       <ul>

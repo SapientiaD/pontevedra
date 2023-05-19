@@ -6231,6 +6231,10 @@
         <source>Borrower identifier mask</source>
         <target>Contador do identificador do solicitante</target>
       </trans-unit>
+      <trans-unit id="borrower_identifier_counter">
+        <source>If a clipboard ID is selected. The descriptions and descendants that are on the clipboard will be moved to the selected destination. Otherwise, only the current description will be moved.</source>
+        <target>Se se selecciona un ID do portapapeis. As descricións e descendentes que están no portapapeis moveranse ao destino seleccionado. En caso contrario, só se moverá a descrición actual.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
