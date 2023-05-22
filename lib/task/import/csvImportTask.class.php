@@ -648,14 +648,14 @@ EOF;
         }
 
         // Inherit repository, instead of duplicating the association to it, if applicable
-        if ($self->object instanceof QubitInformationObject && $self->object->canInheritRepository($self->object->repositoryId))
+        /*if ($self->object instanceof QubitInformationObject && $self->object->canInheritRepository($self->object->repositoryId))
         {
           // Use raw SQL since we don't want an entire save() here.
           $sql = 'UPDATE information_object SET repository_id = NULL WHERE id = ?';
           QubitPdo::prepareAndExecute($sql, array($self->object->id));
 
           $self->object->repositoryId = null;
-        }
+        }*/
 
         // Add physical objects
         csvImportBaseTask::importPhysicalObjects($self);
