@@ -44,7 +44,7 @@
   <?php elseif ($value['type'] === 'item'): ?>
     <div class="exp level_3">
         Exp: <?php echo $value['identifier'] . " - " .
-                link_to($value['depo'], array('module' => 'informationobject', 'action' => 'browse', 'topLod' => '0', 'query' => '"'.$value['depo'].'"'), array('target' => 'blank')) ?>
+                link_to($value['depo'], array('module' => 'informationobject', 'action' => 'browse', 'topLod' => '0', 'query' => trim($value['depo'],'"')), array('target' => 'blank')) ?>
         <?php echo " | " . $value['title'] ?>
     </div>
   <?php endif; ?>
