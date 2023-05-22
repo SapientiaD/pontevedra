@@ -186,7 +186,7 @@ all:
             stopwords: _french_
           galician_stop:
             type: stop
-            stopwords: _galician_
+            stopwords: ["ñ"]
           german_stop:
             type: stop
             stopwords: _german_
@@ -222,7 +222,7 @@ all:
             stopwords: _russian_
           spanish_stop:
             type: stop
-            stopwords: _spanish_
+            stopwords: ["ñ"]
           swedish_stop:
             type: stop
             stopwords: _swedish_
