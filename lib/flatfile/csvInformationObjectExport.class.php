@@ -103,6 +103,9 @@ class csvInformationObjectExport extends QubitFlatfileExport
       $this->levelOfDescriptionTerms[$this->resource->levelOfDescriptionId]
     );
 
+    // Set digital identifier
+    $this->setColumn('digitalIdentifier', $this->resource->digitalIdentifier);
+
     // Set level of detail
     $this->setColumn(
       'levelOfDetail',

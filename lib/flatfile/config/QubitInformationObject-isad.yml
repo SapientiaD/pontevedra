@@ -34,6 +34,7 @@ columnNames:
   - genreAccessPoints
   - descriptionIdentifier
   - institutionIdentifier
+  - digitalIdentifier
   - rules
   - descriptionStatus
   - levelOfDetail
