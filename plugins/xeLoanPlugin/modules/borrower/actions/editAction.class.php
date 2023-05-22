@@ -146,18 +146,44 @@ class BorrowerEditAction extends DefaultEditAction
     {
 
       case 'city':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'contactPerson':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'firstSurname':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'secondSurname':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'email':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'fax':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'note':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'region':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'postalCode':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'telephone':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'streetAddress':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'website':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'department':
+        $this->contactInformation[$field->getName()] = $this->form->getValue($field->getName());
+        break;
       case 'institutionResponsibleIdentifier':
         $this->form->setDefault('institutionResponsibleIdentifier', ($this->resource->institutionResponsibleIdentifier));
 
