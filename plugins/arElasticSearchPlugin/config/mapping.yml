@@ -377,8 +377,6 @@ mapping:
       corporate_body_identifiers: { type: keyword }
       entity_type_id: { type: integer, include_in_all: false }
       maintaining_repository_id: { type: integer, include_in_all: false }
-      direct_subjects: { type: integer, include_in_all: false }
-      direct_places: { type: integer, include_in_all: false }
       actor_direct_relation_types: { type: integer, include_in_all: false }
       has_digital_object: { type: boolean, include_in_all: false }
       digital_object:
@@ -517,6 +515,11 @@ mapping:
         - continuationOfTitleNotes.content
         - archivistsNotes.content
     _partial_foreign_types:
+      direct_places:
+        enabled: false
+        dynamic: false
+        properties:
+          id: { type: integer }
       part_of:
         _i18nFields: [title]
         dynamic: strict
@@ -532,10 +535,19 @@ mapping:
           other_names: other_name
           parallel_names: other_name
           standardized_names: other_name
+      ancestors_info:
+        _i18nFields: [title]
+        dynamic: true
+        properties:
+          id: { type: integer }
+          slug: { type: keyword }
+          level_of_description: { type: text }
     _foreign_types:
       repository: repository
       names: actor
       creators: actor
+      publishers: actor
+      contributors: actor
       inherited_creators: actor
       subjects: term
       places: term
@@ -572,10 +584,11 @@ mapping:
       copyright_status_id: { type: integer, include_in_all: false }
       material_type_id: { type: integer, include_in_all: false }
       transcript: { type: text, include_in_all: true }
-      direct_subjects: { type: integer, include_in_all: false }
-      direct_places: { type: integer, include_in_all: false }
+      direct_subjects: { type: text, include_in_all: false }
       direct_genres: { type: integer, include_in_all: false }
       has_digital_object: { type: boolean, include_in_all: false }
+      digitalized_right: { type: boolean, include_in_all: false }
+      elastic_update: { type: date, include_in_all: false }
       highlight: { type: boolean, include_in_all: false }
       finding_aid:
         type: object

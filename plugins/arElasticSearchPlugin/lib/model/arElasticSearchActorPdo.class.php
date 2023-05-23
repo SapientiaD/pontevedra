@@ -27,7 +27,7 @@
 class arElasticSearchActorPdo extends arElasticSearchModelBase
 {
   public
-    // $ancestors,
+    $ancestors,
     $i18ns;
 
   protected
@@ -270,7 +270,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
     // Places
     if (isset($relatedTerms[QubitTaxonomy::PLACE_ID]))
     {
-      $serialized['directPlaces'] = $relatedTerms[QubitTaxonomy::PLACE_ID];
+      //$serialized['directPlaces'] = $relatedTerms[QubitTaxonomy::PLACE_ID];
       $extendedPlaceIds = arElasticSearchModelBase::extendRelatedTerms(
         $relatedTerms[QubitTaxonomy::PLACE_ID]
       );
@@ -285,7 +285,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
     // Subjects
     if (isset($relatedTerms[QubitTaxonomy::SUBJECT_ID]))
     {
-      $serialized['directSubjects'] = $relatedTerms[QubitTaxonomy::SUBJECT_ID];
+      //$serialized['directSubjects'] = $relatedTerms[QubitTaxonomy::SUBJECT_ID];
       $extendedSubjectIds = arElasticSearchModelBase::extendRelatedTerms(
         $relatedTerms[QubitTaxonomy::SUBJECT_ID]
       );
@@ -635,7 +635,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
       // Places
       if (isset($relatedTerms[QubitTaxonomy::PLACE_ID]))
       {
-        $serial['directPlaces'] = $relatedTerms[QubitTaxonomy::PLACE_ID];
+        //$serial['directPlaces'] = $relatedTerms[QubitTaxonomy::PLACE_ID];
         $extendedPlaceIds = arElasticSearchModelBase::extendRelatedTerms(
           $relatedTerms[QubitTaxonomy::PLACE_ID]
         );
@@ -650,7 +650,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
       // Subjects
       if (isset($relatedTerms[QubitTaxonomy::SUBJECT_ID]))
       {
-        $serial['directSubjects'] = $relatedTerms[QubitTaxonomy::SUBJECT_ID];
+        //$serial['directSubjects'] = $relatedTerms[QubitTaxonomy::SUBJECT_ID];
         $extendedSubjectIds = arElasticSearchModelBase::extendRelatedTerms(
           $relatedTerms[QubitTaxonomy::SUBJECT_ID]
         );
