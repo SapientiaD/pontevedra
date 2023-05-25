@@ -230,7 +230,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
                   node.id';
       $sql .= ' FROM '.QubitInformationObject::TABLE_NAME.' node';
       $sql .= ' WHERE node.parent_id = :id';
-      $sql .= ' ORDER BY id';
+      $sql .= ' ORDER BY lft';
 
       $this->children = QubitPdo::fetchAll($sql, array(':id' => $this->id));
     }

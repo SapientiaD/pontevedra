@@ -190,7 +190,7 @@ class arElasticSearchInformationObject extends arElasticSearchModelBase
                   io.rgt';
       $sql .= ' FROM '.QubitInformationObject::TABLE_NAME.' io';
       $sql .= ' WHERE io.parent_id = ?';
-      $sql .= ' ORDER BY id';
+      $sql .= ' ORDER BY lft';
 
       self::$statement = self::$conn->prepare($sql);
     }
