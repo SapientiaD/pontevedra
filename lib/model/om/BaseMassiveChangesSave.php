@@ -10,6 +10,8 @@ abstract class BaseMassiveChangesSave implements ArrayAccess
     ID = 'massive_changes_save.ID',
     USER_ID = 'massive_changes_save.USER_ID',
     CLIPBOARD_SAVE_PASSWORD = 'massive_changes_save.CLIPBOARD_SAVE_PASSWORD',
+    OBJECT_ID = 'massive_changes_save.OBJECT_ID',
+    PARENT_ID = 'massive_changes_save.PARENT_ID',
     EXECUTED_AT = 'massive_changes_save.EXECUTED_AT',
     JOB_NAME = 'massive_changes_save.JOB_NAME',
     PARAMETERS = 'massive_changes_save.PARAMETERS';
@@ -19,6 +21,8 @@ abstract class BaseMassiveChangesSave implements ArrayAccess
     $criteria->addSelectColumn(QubitMassiveChangesSave::ID);
     $criteria->addSelectColumn(QubitMassiveChangesSave::USER_ID);
     $criteria->addSelectColumn(QubitMassiveChangesSave::CLIPBOARD_SAVE_PASSWORD);
+    $criteria->addSelectColumn(QubitMassiveChangesSave::OBJECT_ID);
+    $criteria->addSelectColumn(QubitMassiveChangesSave::PARENT_ID);
     $criteria->addSelectColumn(QubitMassiveChangesSave::EXECUTED_AT);
     $criteria->addSelectColumn(QubitMassiveChangesSave::JOB_NAME);
     $criteria->addSelectColumn(QubitMassiveChangesSave::PARAMETERS);

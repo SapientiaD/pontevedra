@@ -72,10 +72,11 @@
     </table>
   <?php endif; ?>
 
+  <?php echo get_partial('default/pager', array('pager' => $pager)) ?>
+
 <?php end_slot() ?>
 
 <?php slot('after-content') ?>
-  <?php echo get_partial('default/pager', array('pager' => $pager)) ?>
 
   <?php echo $form->renderFormTag(url_for(array($resource, 'module' => 'default', 'action' => 'move'))) ?>
 
@@ -91,4 +92,47 @@
     </section>
 
   </form>
+
+  <div class="tab-content">
+  <table class="table table-borderd sticky-enable">
+
+    <thead>
+      <tr>
+        <th style="width: 20%"><?php echo __('Executed at') ?></th>
+        <th style="width: 20%"><?php echo __('Massive change ID') ?></th>
+        <th style="width: 20%"><?php echo __('Clipboard ID') ?></th>
+        <th style="width: 20%"><?php echo __('Parent ID') ?></th>
+        <th style="width: 20%"><?php echo __('Delete massive changes saved') ?></th>
+        <th style="width: 20%"><?php echo __('User') ?></th>
+      </tr>
+    </thead>
+
+    <?php $massiveChangesSaved = $pagerMove->getResults() ?>
+
+    <?php foreach ($massiveChangesSaved as $massiveChange) : ?>
+      <tr>
+        <td><?php echo $massiveChange->getExecutedAt() ?></td>
+
+        <td><?php echo $massiveChange->getId() ?></td>
+
+        <td><?php echo $massiveChange->getclipboardSavePassword() ?></td>
+
+        <td><?php echo $massiveChange->getparentId() ?></td>
+
+        <td>
+          <a class="<?php echo $class ?>" href=" <?php echo url_for(array('module' => 'massivechanges', 'action' => 'deleteMassiveChangesSave', 'massiveChangesSave' => $massiveChange->getId())) ?>"><?php echo __('Delete') ?></a>
+        </td>
+
+        <?php $user = QubitUser::getById($massiveChange->getUserId()) ?>
+
+        <td><?php echo $user->username ?></td>
+
+      </tr>
+    <?php endforeach; ?>
+
+  </table>
+
+  <?php echo get_partial('default/pagerMove', array('pagerMove' => $pagerMove)) ?>
+
+</div>
 <?php end_slot() ?>

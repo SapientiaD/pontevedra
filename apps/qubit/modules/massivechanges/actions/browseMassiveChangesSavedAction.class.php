@@ -37,6 +37,7 @@ class MassiveChangesBrowseMassiveChangesSavedAction extends DefaultBrowseAction
     $criteria = new Criteria;
     $criteria->add(QubitMassiveChangesSave::USER_ID, $this->context->user->getUserId());
     $criteria->addDescendingOrderByColumn('executed_at');
+    $criteria->add(QubitMassiveChangesSave::JOB_NAME, "xeObjectMoveJob", Criteria::NOT_IN);
 
     // Page results
     $this->pager = new QubitPager('QubitMassiveChangesSave');

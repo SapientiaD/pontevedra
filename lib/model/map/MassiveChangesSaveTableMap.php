@@ -39,6 +39,8 @@ class MassiveChangesSaveTableMap extends TableMap {
 		$this->addPrimaryKey('ID', 'id', 'INTEGER', true, null, null);
 		$this->addForeignKey('USER_ID', 'userId', 'INTEGER', 'user', 'ID', false, null, null);
 		$this->addColumn('CLIPBOARD_SAVE_PASSWORD', 'clipboardSavePassword', 'VARCHAR', false, 255, null);
+		$this->addColumn('OBJECT_ID', 'objectId', 'INTEGER', false, null, null);
+		$this->addColumn('PARENT_ID', 'parentId', 'INTEGER', false, null, null);
 		$this->addColumn('EXECUTED_AT', 'executedAt', 'TIMESTAMP', false, null, null);
 		$this->addColumn('JOB_NAME', 'jobName', 'VARCHAR', false, 255, null);
 		$this->addColumn('PARAMETERS', 'parameters', 'LONGVARCHAR', false, null, null);

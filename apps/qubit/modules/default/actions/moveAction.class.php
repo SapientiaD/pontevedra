@@ -92,7 +92,16 @@ class DefaultMoveAction extends sfAction
         }
         else
         {
-           QubitJob::runJob('xeObjectsMoveJob', $params);
+           $massiveChangeSaved = new QubitMassiveChangesSave;
+
+           $massiveChangeSaved->userId = $this->context->user->getUserId();
+           $massiveChangeSaved->clipboardSavePassword = $params['password'];
+           $massiveChangeSaved->objectId = $params['objectId'];
+           $massiveChangeSaved->parentId = $params['parentId'];
+           $massiveChangeSaved->jobName = "xeObjectMoveJob";
+           $massiveChangeSaved->parameters = serialize($params);
+
+           $massiveChangeSaved->save();
         }
 
         // Notify user move has started
@@ -192,5 +201,21 @@ class DefaultMoveAction extends sfAction
     $criteria->add(QubitSlug::SLUG, $slugs, Criteria::IN);
 
     $this->results = QubitObject::get($criteria);
+
+    if (!isset($request->limit))
+    {
+      $request->limit = sfConfig::get('app_hits_per_page');
+    }
+
+    $criteria = new Criteria;
+    $criteria->add(QubitMassiveChangesSave::USER_ID, $this->context->user->getUserId());
+    $criteria->addDescendingOrderByColumn('id');
+    $criteria->add(QubitMassiveChangesSave::JOB_NAME, "xeObjectMoveJob");
+
+    // Page results
+    $this->pagerMove = new QubitPager('QubitMassiveChangesSave');
+    $this->pagerMove->setCriteria($criteria);
+    $this->pagerMove->setMaxPerPage($request->limit);
+    $this->pagerMove->setPage($request->pagerMove);
   }
 }
