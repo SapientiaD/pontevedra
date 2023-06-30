@@ -51,22 +51,27 @@ EOF;
 
     $sql = "SELECT id, clipboard_save_password, object_id, parent_id FROM massive_changes_save WHERE job_name='xeObjectMoveJob' AND executed_at IS NULL";
 
-    foreach ($this->conn->query($sql, PDO::FETCH_ASSOC) as $row) { 
-      $id = $row['id'];  
-      if (empty($row['clipboard_save_password'])) {
-        $this->logSection('xe-massive-move-task', 'Failed to execute job as there is no clipboard id to use');
-      } else{
-        $params = array(
-          'objectId' => $row['object_id'],
-          'parentId' => $row['parent_id'],
-          'password' => $row['clipboard_save_password']
-        );
-        $this->logSection('xe-massive-move-task', 'Job with id '.$id. ' was executed.');
+    $time_check=date(H);
+    while ($time_check <= 5 || $time_check >=14)
+    {
+      foreach ($this->conn->query($sql, PDO::FETCH_ASSOC) as $row)
+      {
+        $id = $row['id'];
+        if (empty($row['clipboard_save_password'])) {
+          $this->logSection('xe-massive-move-task', 'Failed to execute job as there is no clipboard id to use');
+        } else{
+          $params = array(
+            'objectId' => $row['object_id'],
+            'parentId' => $row['parent_id'],
+            'password' => $row['clipboard_save_password']
+          );
+          $this->logSection('xe-massive-move-task', 'Job with id '.$id. ' was executed.');
+        }
+        $this->update($id, $date);
+        QubitJob::runJob('xeObjectsMoveJob', $params);
+        sleep(15);
       }
-      $this->update($id, $date);
-      QubitJob::runJob('xeObjectsMoveJob', $params);
-      sleep(15);
-      //$this->wait($row['object_id'], $params);
+      break;
     }
   }
 
