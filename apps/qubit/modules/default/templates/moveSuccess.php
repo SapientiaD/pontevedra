@@ -86,12 +86,29 @@
 
     <section class="actions">
       <ul>
-        <li><input class="c-btn c-btn-submit" type="submit" value="<?php echo __('Move here') ?>"/></li>
+        <li><input class="c-btn c-btn-submit" type="submit" value="<?php echo __('Move here') ?>" onclick="return confirmSubmit()"/></li>
         <li><?php echo link_to(__('Cancel'), array($resource, 'module' => 'informationobject'), array('class' => 'c-btn')) ?></li>
       </ul>
     </section>
 
   </form>
+
+  <script>
+  function confirmSubmit() {
+    var clipboard = document.getElementById('password');
+    var password = clipboard.value;
+    if (password==""){
+      var confirmed = window.confirm('Váise realizar un movemento único, desexa seguir?');
+    } else {
+      var confirmed = window.confirm('Váise realizar un movemento masivo, desexa seguir?');
+    }
+    if (confirmed) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  </script>
 
   <div class="tab-content">
   <table class="table table-borderd sticky-enable">
