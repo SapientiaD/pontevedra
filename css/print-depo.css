@@ -62,7 +62,7 @@ body
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #062d6a;
+  color: #667667; /*#062d6a*/
 }
 .search-result .result-details li:after
 {
@@ -136,5 +136,5 @@ li.reference-code
 }
 .exp
 {
-  color: #062d6a;
+  color: #667667; /*#062d6a*/
 }
