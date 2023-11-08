@@ -6,13 +6,6 @@
 
   <?php echo get_component_slot('footer') ?>
 
-  <div id="logo-footer">
-    <?php
-    $logo_footer = '/images/logo-footer.png';
-    echo image_tag($logo_footer, array('width' => 425, 'height' => 104));
-    ?>
-  </div>
-
   <div id="print-date">
     <?php echo __('Printed: %d%', array('%d%' => date('Y-m-d'))) ?>
   </div>
