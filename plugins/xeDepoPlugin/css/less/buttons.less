@@ -31,6 +31,7 @@
   .border-radius(@baseBorderRadius);
   .ie7-restore-left-whitespace(); // Give IE7 some love
   color: @white;
+  background-color: #3b473c;
 
   // Hover state
   &:hover {
@@ -146,26 +147,25 @@ button.clipboard-wide {
 
   &:before {
     font-family: 'FontAwesome';
-    font-size: 20px;
-    color: @grayLight;
+    color: #c5c5c5;
     content: "\f0c6";
   }
 
   &.added {
-    background-color: #667667;
-    color: white;
+    background-color: rgb(233, 233, 233);
+    color: #505050;
   
     &:before {
-      color: white;
+      color: #505050;
     }
   }
 
   &:hover {
-    background-color: @grayLight;
-    color: @white;
+    background-color: rgb(233, 233, 233);
+    color: #505050;
 
     &:before {
-      color: @white;
+      color: #505050;
     }
   }
 }
@@ -182,7 +182,7 @@ button.clipboard {
     font-weight: normal;
     font-style: normal;
     text-align: center;
-    font-size: 20px;
+    font-size: 17px;
     position: absolute;
     top: 10px;
     left: 2px;
@@ -201,7 +201,7 @@ button.clipboard-wide {
   box-shadow: none;
   text-align: left;
   padding: 4px 7px 4px 24px;
-  color: rgb(0, 68, 6);
+  color: #a7a7a7;
   font-size: 12px;
 
   &:before {
@@ -259,25 +259,25 @@ a.clipboard-select-wide {
   &:before {
     font-family: 'FontAwesome';
     font-size: 20px;
-    color: @grayLight;
+    color: #505050;
     content: "\f0c6";
   }
 
   &.added {
-    background-color: #667667;
-    color: white;
+    background-color: rgb(233, 233, 233);
+    color: #505050;
 
     &:before {
-      color: white;
+      color: #505050;
     }
   }
 
   &:hover {
-    background-color: @grayLight;
-    color: @white;
+    background-color: rgb(233, 233, 233);
+    color: #505050;
 
     &:before {
-      color: @white;
+      color: #505050;
     }
   }
 }
@@ -308,7 +308,7 @@ a.clipboard-select-wide {
   box-shadow: none;
   text-align: left;
   padding: 4px 7px 4px 24px;
-  color: rgb(0, 68, 6);
+  color: #a7a7a7;
   font-size: 12px;
 
   &:before {

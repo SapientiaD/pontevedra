@@ -7,14 +7,14 @@
 
 .jcarousel-wrapper {
     position: relative;
-	background-color: #fff;
+	background-color: transparent;
         padding:0 0 10px 0;
-        border-bottom: 5px solid #EBCB00;
+        border-bottom: 1px solid #d9d9d9;;
 }
 
 .jcarousel-pdf {
     text-align:left;
-    background: #e1e1e1;
+    background: none;
     padding: 5px 0px 5px 10px;
 }
 /** Carousel **/
@@ -93,6 +93,7 @@
 }
 
 .main-carousel-counter {
+    display: none;
     text-align: center;
     margin-bottom: 10px;
     span {
@@ -131,7 +132,7 @@
     position: relative;
     height: auto;
     width: auto;
-    background: #fff;
+    background: none;
     text-align: center;
     ul {
         width: 20000em;
@@ -144,11 +145,11 @@
             float: left;
             &.active {
                 a {
-                    background: #EBCB00;
-                    color: #667667;
+                    background: #667667;
+                    color: white;
                     opacity: 1;
                     &:hover {
-                        background-color: #EBCB00 !important;
+                        background-color: #667667 !important;
                     }
                 }
             }
