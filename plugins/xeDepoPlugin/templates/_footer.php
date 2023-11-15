@@ -9,8 +9,8 @@
   <div class="copi">
       <div class="info-footer" id="footer-img">
         <?php
-          $logo_footer = '/images/logo.png';
-          echo image_tag($logo_footer, array('width' => 180));
+          $logo_footer = '/images/logo-footer.png';
+          echo image_tag($logo_footer, array('width' => 195));
         ?>
       </div>
       <div class="info-footer">
