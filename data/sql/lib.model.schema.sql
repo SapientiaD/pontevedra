@@ -863,7 +863,7 @@ DROP TABLE IF EXISTS `physical_object`;
 CREATE TABLE `physical_object`
 (
 	`id` INTEGER  NOT NULL,
-	`physical_dentifier` VARCHAR(1024),
+	`physical_identifier` VARCHAR(1024),
 	`parent_id` INTEGER,
 	`type_id` INTEGER,
 	`physical_preservation_status_id` INTEGER,

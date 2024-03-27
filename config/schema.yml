@@ -261,7 +261,7 @@ propel:
 
   physical_object:
     id: { type: integer, required: true, primaryKey: true, foreignTable: object, foreignReference: id, onDelete: cascade, inheritanceKey: true }
-    physical_dentifier: varchar(1024)
+    physical_identifier: varchar(1024)
     parent_id: { type: integer, foreignTable: physical_object, foreignReference: id, onDelete: cascade }
     type_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }
     physical_preservation_status_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }

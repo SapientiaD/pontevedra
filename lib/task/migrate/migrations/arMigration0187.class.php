@@ -37,7 +37,7 @@ class arMigration0187
       'ALTER TABLE physical_object ADD physical_preservation_status_id int AFTER type_id;',
       'ALTER TABLE physical_object ADD digital_preservation_status_id int AFTER physical_preservation_status_id;',
       'ALTER TABLE physical_object ADD digital_status_id int AFTER digital_preservation_status_id;',
-      'ALTER TABLE physical_object ADD parent_id int AFTER physical_dentifier;',
+      'ALTER TABLE physical_object ADD parent_id int AFTER physical_identifier;',
       'ALTER TABLE physical_object ADD repository_id int AFTER digital_status_id;',
       'ALTER TABLE physical_object ADD repository_custodial_id int AFTER repository_id;',
       'ALTER TABLE physical_object ADD lft int AFTER digital_status_id;',
