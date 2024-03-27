@@ -209,7 +209,22 @@ abstract class BaseTerm extends QubitObject implements ArrayAccess
       return true;
     }
 
-    if ('physicalObjects' == $name)
+    if ('physicalObjectsRelatedBytypeId' == $name)
+    {
+      return true;
+    }
+
+    if ('physicalObjectsRelatedByphysicalPreservationStatusId' == $name)
+    {
+      return true;
+    }
+
+    if ('physicalObjectsRelatedBydigitalPreservationStatusId' == $name)
+    {
+      return true;
+    }
+
+    if ('physicalObjectsRelatedBydigitalStatusId' == $name)
     {
       return true;
     }
@@ -688,21 +703,72 @@ abstract class BaseTerm extends QubitObject implements ArrayAccess
       return $this->refFkValues['otherNames'];
     }
 
-    if ('physicalObjects' == $name)
+    if ('physicalObjectsRelatedBytypeId' == $name)
     {
-      if (!isset($this->refFkValues['physicalObjects']))
+      if (!isset($this->refFkValues['physicalObjectsRelatedBytypeId']))
       {
         if (!isset($this->id))
         {
-          $this->refFkValues['physicalObjects'] = QubitQuery::create();
+          $this->refFkValues['physicalObjectsRelatedBytypeId'] = QubitQuery::create();
         }
         else
         {
-          $this->refFkValues['physicalObjects'] = self::getphysicalObjectsById($this->id, array('self' => $this) + $options);
+          $this->refFkValues['physicalObjectsRelatedBytypeId'] = self::getphysicalObjectsRelatedBytypeIdById($this->id, array('self' => $this) + $options);
         }
       }
 
-      return $this->refFkValues['physicalObjects'];
+      return $this->refFkValues['physicalObjectsRelatedBytypeId'];
+    }
+
+    if ('physicalObjectsRelatedByphysicalPreservationStatusId' == $name)
+    {
+      if (!isset($this->refFkValues['physicalObjectsRelatedByphysicalPreservationStatusId']))
+      {
+        if (!isset($this->id))
+        {
+          $this->refFkValues['physicalObjectsRelatedByphysicalPreservationStatusId'] = QubitQuery::create();
+        }
+        else
+        {
+          $this->refFkValues['physicalObjectsRelatedByphysicalPreservationStatusId'] = self::getphysicalObjectsRelatedByphysicalPreservationStatusIdById($this->id, array('self' => $this) + $options);
+        }
+      }
+
+      return $this->refFkValues['physicalObjectsRelatedByphysicalPreservationStatusId'];
+    }
+
+    if ('physicalObjectsRelatedBydigitalPreservationStatusId' == $name)
+    {
+      if (!isset($this->refFkValues['physicalObjectsRelatedBydigitalPreservationStatusId']))
+      {
+        if (!isset($this->id))
+        {
+          $this->refFkValues['physicalObjectsRelatedBydigitalPreservationStatusId'] = QubitQuery::create();
+        }
+        else
+        {
+          $this->refFkValues['physicalObjectsRelatedBydigitalPreservationStatusId'] = self::getphysicalObjectsRelatedBydigitalPreservationStatusIdById($this->id, array('self' => $this) + $options);
+        }
+      }
+
+      return $this->refFkValues['physicalObjectsRelatedBydigitalPreservationStatusId'];
+    }
+
+    if ('physicalObjectsRelatedBydigitalStatusId' == $name)
+    {
+      if (!isset($this->refFkValues['physicalObjectsRelatedBydigitalStatusId']))
+      {
+        if (!isset($this->id))
+        {
+          $this->refFkValues['physicalObjectsRelatedBydigitalStatusId'] = QubitQuery::create();
+        }
+        else
+        {
+          $this->refFkValues['physicalObjectsRelatedBydigitalStatusId'] = self::getphysicalObjectsRelatedBydigitalStatusIdById($this->id, array('self' => $this) + $options);
+        }
+      }
+
+      return $this->refFkValues['physicalObjectsRelatedBydigitalStatusId'];
     }
 
     if ('relations' == $name)
@@ -1639,24 +1705,84 @@ abstract class BaseTerm extends QubitObject implements ArrayAccess
     return self::addotherNamesCriteriaById($criteria, $this->id);
   }
 
-  public static function addphysicalObjectsCriteriaById(Criteria $criteria, $id)
+  public static function addphysicalObjectsRelatedBytypeIdCriteriaById(Criteria $criteria, $id)
   {
     $criteria->add(QubitPhysicalObject::TYPE_ID, $id);
 
     return $criteria;
   }
 
-  public static function getphysicalObjectsById($id, array $options = array())
+  public static function getphysicalObjectsRelatedBytypeIdById($id, array $options = array())
   {
     $criteria = new Criteria;
-    self::addphysicalObjectsCriteriaById($criteria, $id);
+    self::addphysicalObjectsRelatedBytypeIdCriteriaById($criteria, $id);
 
     return QubitPhysicalObject::get($criteria, $options);
   }
 
-  public function addphysicalObjectsCriteria(Criteria $criteria)
+  public function addphysicalObjectsRelatedBytypeIdCriteria(Criteria $criteria)
   {
-    return self::addphysicalObjectsCriteriaById($criteria, $this->id);
+    return self::addphysicalObjectsRelatedBytypeIdCriteriaById($criteria, $this->id);
+  }
+
+  public static function addphysicalObjectsRelatedByphysicalPreservationStatusIdCriteriaById(Criteria $criteria, $id)
+  {
+    $criteria->add(QubitPhysicalObject::PHYSICAL_PRESERVATION_STATUS_ID, $id);
+
+    return $criteria;
+  }
+
+  public static function getphysicalObjectsRelatedByphysicalPreservationStatusIdById($id, array $options = array())
+  {
+    $criteria = new Criteria;
+    self::addphysicalObjectsRelatedByphysicalPreservationStatusIdCriteriaById($criteria, $id);
+
+    return QubitPhysicalObject::get($criteria, $options);
+  }
+
+  public function addphysicalObjectsRelatedByphysicalPreservationStatusIdCriteria(Criteria $criteria)
+  {
+    return self::addphysicalObjectsRelatedByphysicalPreservationStatusIdCriteriaById($criteria, $this->id);
+  }
+
+  public static function addphysicalObjectsRelatedBydigitalPreservationStatusIdCriteriaById(Criteria $criteria, $id)
+  {
+    $criteria->add(QubitPhysicalObject::DIGITAL_PRESERVATION_STATUS_ID, $id);
+
+    return $criteria;
+  }
+
+  public static function getphysicalObjectsRelatedBydigitalPreservationStatusIdById($id, array $options = array())
+  {
+    $criteria = new Criteria;
+    self::addphysicalObjectsRelatedBydigitalPreservationStatusIdCriteriaById($criteria, $id);
+
+    return QubitPhysicalObject::get($criteria, $options);
+  }
+
+  public function addphysicalObjectsRelatedBydigitalPreservationStatusIdCriteria(Criteria $criteria)
+  {
+    return self::addphysicalObjectsRelatedBydigitalPreservationStatusIdCriteriaById($criteria, $this->id);
+  }
+
+  public static function addphysicalObjectsRelatedBydigitalStatusIdCriteriaById(Criteria $criteria, $id)
+  {
+    $criteria->add(QubitPhysicalObject::DIGITAL_STATUS_ID, $id);
+
+    return $criteria;
+  }
+
+  public static function getphysicalObjectsRelatedBydigitalStatusIdById($id, array $options = array())
+  {
+    $criteria = new Criteria;
+    self::addphysicalObjectsRelatedBydigitalStatusIdCriteriaById($criteria, $id);
+
+    return QubitPhysicalObject::get($criteria, $options);
+  }
+
+  public function addphysicalObjectsRelatedBydigitalStatusIdCriteria(Criteria $criteria)
+  {
+    return self::addphysicalObjectsRelatedBydigitalStatusIdCriteriaById($criteria, $this->id);
   }
 
   public static function addrelationsCriteriaById(Criteria $criteria, $id)

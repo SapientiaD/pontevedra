@@ -280,6 +280,21 @@
         <?php if (QubitAcl::check($resource, 'update')): ?>
           <li><?php echo link_to(__('Edit theme'), array($resource, 'module' => 'repository', 'action' => 'editTheme'), array('class' => 'c-btn', 'title' => 'Edit theme')) ?></li>
         <?php endif; ?>
+        <?php if (QubitAcl::check($resource, 'create')): ?>
+          <li>
+            <div class="btn-group dropup">
+              <a class="c-btn dropdown-toggle" data-toggle="dropdown" href="#">
+                <?php echo __('More') ?>
+                <span class="caret"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><?php echo link_to(__('Physical settings'), array($resource, 'module' => 'repository', 'action' => 'editPhysicalSettings'), array('class' => 'c-btn', 'Edit physical settings' => 'Edit physical settings')) ?></li>
+                <li><?php echo link_to(__('Add new static storage'), array('module' => 'physicalobject', 'action' => 'add', 'typeStorage' => 'static', 'repositorySlug' => $resource->slug), array('class' => 'c-btn', 'target' => '_blank')) ?></li>
+                <li><?php echo link_to(__('Add new mobile storage'), array('module' => 'physicalobject', 'action' => 'add', 'typeStorage' => 'mobile', 'repositorySlug' => $resource->slug), array('class' => 'c-btn', 'target' => '_blank')) ?></li>
+              </ul>
+            </div>
+          </li>
+        <?php endif; ?>
       </ul>
     </section>
 

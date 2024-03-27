@@ -10,6 +10,7 @@ abstract class BasePhysicalObjectI18n implements ArrayAccess
     NAME = 'physical_object_i18n.NAME',
     DESCRIPTION = 'physical_object_i18n.DESCRIPTION',
     LOCATION = 'physical_object_i18n.LOCATION',
+    PHYSICAL_SIZE = 'physical_object_i18n.PHYSICAL_SIZE',
     ID = 'physical_object_i18n.ID',
     CULTURE = 'physical_object_i18n.CULTURE';
 
@@ -18,6 +19,7 @@ abstract class BasePhysicalObjectI18n implements ArrayAccess
     $criteria->addSelectColumn(QubitPhysicalObjectI18n::NAME);
     $criteria->addSelectColumn(QubitPhysicalObjectI18n::DESCRIPTION);
     $criteria->addSelectColumn(QubitPhysicalObjectI18n::LOCATION);
+    $criteria->addSelectColumn(QubitPhysicalObjectI18n::PHYSICAL_SIZE);
     $criteria->addSelectColumn(QubitPhysicalObjectI18n::ID);
     $criteria->addSelectColumn(QubitPhysicalObjectI18n::CULTURE);
 
@@ -34,8 +36,8 @@ abstract class BasePhysicalObjectI18n implements ArrayAccess
   public static function getFromRow(array $row)
   {
     $keys = array();
-    $keys['id'] = $row[3];
-    $keys['culture'] = $row[4];
+    $keys['id'] = $row[4];
+    $keys['culture'] = $row[5];
 
     $key = serialize($keys);
     if (!isset(self::$physicalObjectI18ns[$key]))

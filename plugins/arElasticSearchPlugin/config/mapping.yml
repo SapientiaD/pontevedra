@@ -415,7 +415,19 @@ mapping:
     dynamic: true
     properties:
       slug: { type: keyword }
+      physical_identifier: { type: text, include_in_all: true }
+      parent_id: { type: integer, include_in_all: false }
       type_id: { type: integer }
+      physical_preservation_status_id: { type: integer }
+      digital_preservation_status_id: { type: integer }
+      digital_status_id: { type: integer }
+      lft: { type: integer }
+      repository_id: { type: integer }
+      repository_custodial_id: { type: integer }
+      ancestors: { type: integer, include_in_all: false }
+      children: { type: integer, include_in_all: false }
+      type_storage: { type: integer }
+      custodian: { type: integer }
 
   repository:
     _attributes:

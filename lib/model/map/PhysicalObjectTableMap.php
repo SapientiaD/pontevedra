@@ -37,7 +37,16 @@ class PhysicalObjectTableMap extends TableMap {
 		$this->setUseIdGenerator(false);
 		// columns
 		$this->addForeignPrimaryKey('ID', 'id', 'INTEGER' , 'object', 'ID', true, null, null);
+		$this->addColumn('PHYSICAL_IDENTIFIER', 'physicalIdentifier', 'VARCHAR', false, 1024, null);
+		$this->addForeignKey('PARENT_ID', 'parentId', 'INTEGER', 'physical_object', 'ID', false, null, null);
 		$this->addForeignKey('TYPE_ID', 'typeId', 'INTEGER', 'term', 'ID', false, null, null);
+		$this->addForeignKey('PHYSICAL_PRESERVATION_STATUS_ID', 'physicalPreservationStatusId', 'INTEGER', 'term', 'ID', false, null, null);
+		$this->addForeignKey('DIGITAL_PRESERVATION_STATUS_ID', 'digitalPreservationStatusId', 'INTEGER', 'term', 'ID', false, null, null);
+		$this->addForeignKey('DIGITAL_STATUS_ID', 'digitalStatusId', 'INTEGER', 'term', 'ID', false, null, null);
+		$this->addColumn('LFT', 'lft', 'INTEGER', false, null, null);
+		$this->addColumn('RGT', 'rgt', 'INTEGER', false, null, null);
+		$this->addForeignKey('REPOSITORY_ID', 'repositoryId', 'INTEGER', 'repository', 'ID', false, null, null);
+		$this->addForeignKey('REPOSITORY_CUSTODIAL_ID', 'repositoryCustodialId', 'INTEGER', 'repository', 'ID', false, null, null);
 		$this->addColumn('SOURCE_CULTURE', 'sourceCulture', 'VARCHAR', true, 16, null);
 		// validators
 	} // initialize()
@@ -48,7 +57,14 @@ class PhysicalObjectTableMap extends TableMap {
 	public function buildRelations()
 	{
     $this->addRelation('object', 'object', RelationMap::MANY_TO_ONE, array('id' => 'id', ), 'CASCADE', null);
-    $this->addRelation('term', 'term', RelationMap::MANY_TO_ONE, array('type_id' => 'id', ), 'SET NULL', null);
+    $this->addRelation('physicalObjectRelatedByparentId', 'physicalObject', RelationMap::MANY_TO_ONE, array('parent_id' => 'id', ), 'CASCADE', null);
+    $this->addRelation('termRelatedBytypeId', 'term', RelationMap::MANY_TO_ONE, array('type_id' => 'id', ), 'SET NULL', null);
+    $this->addRelation('termRelatedByphysicalPreservationStatusId', 'term', RelationMap::MANY_TO_ONE, array('physical_preservation_status_id' => 'id', ), 'SET NULL', null);
+    $this->addRelation('termRelatedBydigitalPreservationStatusId', 'term', RelationMap::MANY_TO_ONE, array('digital_preservation_status_id' => 'id', ), 'SET NULL', null);
+    $this->addRelation('termRelatedBydigitalStatusId', 'term', RelationMap::MANY_TO_ONE, array('digital_status_id' => 'id', ), 'SET NULL', null);
+    $this->addRelation('repositoryRelatedByrepositoryId', 'repository', RelationMap::MANY_TO_ONE, array('repository_id' => 'id', ), 'SET NULL', null);
+    $this->addRelation('repositoryRelatedByrepositoryCustodialId', 'repository', RelationMap::MANY_TO_ONE, array('repository_custodial_id' => 'id', ), 'SET NULL', null);
+    $this->addRelation('physicalObjectRelatedByparentId', 'physicalObject', RelationMap::ONE_TO_MANY, array('id' => 'parent_id', ), 'CASCADE', null);
     $this->addRelation('physicalObjectI18n', 'physicalObjectI18n', RelationMap::ONE_TO_MANY, array('id' => 'id', ), 'CASCADE', null);
 	} // buildRelations()
 

@@ -857,7 +857,7 @@
   $(function ()
     {
       // Find search for if on an appropriate page
-      var $advancedSearch = $('body.informationobject.browse,body.actor.browse,body.search.descriptionUpdates,body.loan.browse');
+      var $advancedSearch = $('body.informationobject.browse,body.actor.browse,body.search.descriptionUpdates,body.loan.browse,body.physicalobject.browse');
       if (0 < $advancedSearch.length)
       {
         new AdvancedSearch($advancedSearch.get(0));

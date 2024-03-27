@@ -261,12 +261,25 @@ propel:
 
   physical_object:
     id: { type: integer, required: true, primaryKey: true, foreignTable: object, foreignReference: id, onDelete: cascade, inheritanceKey: true }
+    physical_dentifier: varchar(1024)
+    parent_id: { type: integer, foreignTable: physical_object, foreignReference: id, onDelete: cascade }
     type_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }
+    physical_preservation_status_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }
+    digital_preservation_status_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }
+    digital_status_id: { type: integer, foreignTable: term, foreignReference: id, onDelete: setnull }
+    lft: { type: integer, nestedSetLeftKey: true }
+    rgt: { type: integer, nestedSetRightKey: true }
+    _indexes:
+      lft: [lft]
+      rgt: [rgt]
+    repository_id: { type: integer, foreignTable: repository, foreignReference: id, onDelete: setnull }
+    repository_custodial_id: { type: integer, foreignTable: repository, foreignReference: id, onDelete: setnull }
 
   physical_object_i18n:
     name: varchar(1024)
     description: longvarchar
     location: longvarchar
+    physical_size: varchar(1024)
 
   premis_object:
     id: { type: integer, required: true, primaryKey: true, foreignTable: object, foreignReference: id, onDelete: cascade, inheritanceKey: true }

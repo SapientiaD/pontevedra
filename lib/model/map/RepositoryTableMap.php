@@ -55,6 +55,8 @@ class RepositoryTableMap extends TableMap {
     $this->addRelation('termRelatedBydescStatusId', 'term', RelationMap::MANY_TO_ONE, array('desc_status_id' => 'id', ), 'SET NULL', null);
     $this->addRelation('termRelatedBydescDetailId', 'term', RelationMap::MANY_TO_ONE, array('desc_detail_id' => 'id', ), 'SET NULL', null);
     $this->addRelation('informationObject', 'informationObject', RelationMap::ONE_TO_MANY, array('id' => 'repository_id', ), 'SET NULL', null);
+    $this->addRelation('physicalObjectRelatedByrepositoryId', 'physicalObject', RelationMap::ONE_TO_MANY, array('id' => 'repository_id', ), 'SET NULL', null);
+    $this->addRelation('physicalObjectRelatedByrepositoryCustodialId', 'physicalObject', RelationMap::ONE_TO_MANY, array('id' => 'repository_custodial_id', ), 'SET NULL', null);
     $this->addRelation('repositoryI18n', 'repositoryI18n', RelationMap::ONE_TO_MANY, array('id' => 'id', ), 'CASCADE', null);
     $this->addRelation('loan', 'loan', RelationMap::ONE_TO_MANY, array('id' => 'repository_id', ), 'CASCADE', null);
 	} // buildRelations()

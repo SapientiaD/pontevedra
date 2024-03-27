@@ -5,3 +5,4 @@ plugins.qtAccessionPlugin.lib.model.schema.sql=propel
 plugins.xeDigitalizedPlugin.lib.model.schema.sql=propel
 plugins.xeLoanPlugin.lib.model.schema.sql=propel
 plugins.arOaiPlugin.lib.model.schema.sql=propel
+plugins.xeHighlightsPlugin.lib.model.schema.sql=propel

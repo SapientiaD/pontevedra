@@ -130,16 +130,60 @@ class arElasticSearchInformationObject extends arElasticSearchModelBase
 
   public static function update($object, $options = array())
   {
+    if (!isset(self::$conn))
+    {
+      self::$conn = Propel::getConnection();
+    }
+
+    // Get count of all information objects
+    $i = 1;
+
+    // self::log('Obteniendo IDs');
+
+    $sql  = 'SELECT id ';
+    $sql .= ' FROM ' . QubitInformationObject::TABLE_NAME;
+    $sql .= ' WHERE id = ' . $object->id;
+    $stmt = self::$conn->prepare($sql);
+
+    $stmt->execute([QubitInformationObject::ROOT_ID]);
+    $ids = $stmt->fetchAll(PDO::FETCH_COLUMN, 0);
+
+    //$this->count = count($ids);
+
+    $ids_split = array_chunk($ids, 50000);
+
+    try
+    {
+      foreach ($ids_split as $key => $ids)
+      {
+        //self::log('Llamando a bulkSerialize (fragmento: ' . $key . ')');
+        $serials = arElasticSearchInformationObjectPdo::bulkSerialize($ids, false);
+
+        foreach ($serials as $serial)
+        {
+          QubitSearch::getInstance()->addDocument($serial, 'QubitInformationObject');
+          //self::log($serial['id'] . ' actualizado (' . $i . ' de ' . $this->count . ')');
+          $i++;
+        }
+      }
+    }
+    catch (sfException $e)
+    {
+      //$this->errors[] = $e->getMessage();
+     }
+
+    //return $this->errors;
+  }
     // Update description
-    $node = new arElasticSearchInformationObjectPdo($object->id);
-    QubitSearch::getInstance()->addDocument($node->serialize(), 'QubitInformationObject');
+    // $node = new arElasticSearchInformationObjectPdo($object->id);
+    // QubitSearch::getInstance()->addDocument($node->serialize(), 'QubitInformationObject');
 
     // Update descendants if requested and they exists
-    if ($options['updateDescendants'] && $object->rgt - $object->lft > 1)
-    {
-      self::updateDescendants($object);
-    }
-  }
+    // if ($options['updateDescendants'] && $object->rgt - $object->lft > 1)
+    // {
+    //   self::updateDescendants($object);
+    // }
+     //}
 
   public static function updateDescendants($object)
   {

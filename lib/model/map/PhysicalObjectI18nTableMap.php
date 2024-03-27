@@ -39,6 +39,7 @@ class PhysicalObjectI18nTableMap extends TableMap {
 		$this->addColumn('NAME', 'name', 'VARCHAR', false, 1024, null);
 		$this->addColumn('DESCRIPTION', 'description', 'LONGVARCHAR', false, null, null);
 		$this->addColumn('LOCATION', 'location', 'LONGVARCHAR', false, null, null);
+		$this->addColumn('PHYSICAL_SIZE', 'physicalSize', 'VARCHAR', false, 1024, null);
 		$this->addForeignPrimaryKey('ID', 'id', 'INTEGER' , 'physical_object', 'ID', true, null, null);
 		$this->addPrimaryKey('CULTURE', 'culture', 'VARCHAR', true, 16, null);
 		// validators

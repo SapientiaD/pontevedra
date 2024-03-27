@@ -537,6 +537,18 @@ class QubitTerm extends BaseTerm
   }
 
   /**
+   * Return a list of all Physical object locations types
+   *
+   * @return QubitQuery array of container QubitTerm objects
+   */
+  public static function getPhysicalObjectLocationTypes()
+  {
+    $containerTerm = QubitTerm::getById(QubitTerm::LOCATION_ID);
+    return $containerTerm->getDescendants();
+  }
+
+
+  /**
    * Get a list of child terms of $parentTermId. Prefix $indentStr * depth of child
    * relative to parent
    *

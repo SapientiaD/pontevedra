@@ -97,6 +97,16 @@ abstract class BaseRepository extends QubitActor implements ArrayAccess
       return true;
     }
 
+    if ('physicalObjectsRelatedByrepositoryId' == $name)
+    {
+      return true;
+    }
+
+    if ('physicalObjectsRelatedByrepositoryCustodialId' == $name)
+    {
+      return true;
+    }
+
     if ('repositoryI18ns' == $name)
     {
       return true;
@@ -156,6 +166,40 @@ abstract class BaseRepository extends QubitActor implements ArrayAccess
       }
 
       return $this->refFkValues['informationObjects'];
+    }
+
+    if ('physicalObjectsRelatedByrepositoryId' == $name)
+    {
+      if (!isset($this->refFkValues['physicalObjectsRelatedByrepositoryId']))
+      {
+        if (!isset($this->id))
+        {
+          $this->refFkValues['physicalObjectsRelatedByrepositoryId'] = QubitQuery::create();
+        }
+        else
+        {
+          $this->refFkValues['physicalObjectsRelatedByrepositoryId'] = self::getphysicalObjectsRelatedByrepositoryIdById($this->id, array('self' => $this) + $options);
+        }
+      }
+
+      return $this->refFkValues['physicalObjectsRelatedByrepositoryId'];
+    }
+
+    if ('physicalObjectsRelatedByrepositoryCustodialId' == $name)
+    {
+      if (!isset($this->refFkValues['physicalObjectsRelatedByrepositoryCustodialId']))
+      {
+        if (!isset($this->id))
+        {
+          $this->refFkValues['physicalObjectsRelatedByrepositoryCustodialId'] = QubitQuery::create();
+        }
+        else
+        {
+          $this->refFkValues['physicalObjectsRelatedByrepositoryCustodialId'] = self::getphysicalObjectsRelatedByrepositoryCustodialIdById($this->id, array('self' => $this) + $options);
+        }
+      }
+
+      return $this->refFkValues['physicalObjectsRelatedByrepositoryCustodialId'];
     }
 
     if ('repositoryI18ns' == $name)
@@ -298,6 +342,46 @@ abstract class BaseRepository extends QubitActor implements ArrayAccess
   public function addinformationObjectsCriteria(Criteria $criteria)
   {
     return self::addinformationObjectsCriteriaById($criteria, $this->id);
+  }
+
+  public static function addphysicalObjectsRelatedByrepositoryIdCriteriaById(Criteria $criteria, $id)
+  {
+    $criteria->add(QubitPhysicalObject::REPOSITORY_ID, $id);
+
+    return $criteria;
+  }
+
+  public static function getphysicalObjectsRelatedByrepositoryIdById($id, array $options = array())
+  {
+    $criteria = new Criteria;
+    self::addphysicalObjectsRelatedByrepositoryIdCriteriaById($criteria, $id);
+
+    return QubitPhysicalObject::get($criteria, $options);
+  }
+
+  public function addphysicalObjectsRelatedByrepositoryIdCriteria(Criteria $criteria)
+  {
+    return self::addphysicalObjectsRelatedByrepositoryIdCriteriaById($criteria, $this->id);
+  }
+
+  public static function addphysicalObjectsRelatedByrepositoryCustodialIdCriteriaById(Criteria $criteria, $id)
+  {
+    $criteria->add(QubitPhysicalObject::REPOSITORY_CUSTODIAL_ID, $id);
+
+    return $criteria;
+  }
+
+  public static function getphysicalObjectsRelatedByrepositoryCustodialIdById($id, array $options = array())
+  {
+    $criteria = new Criteria;
+    self::addphysicalObjectsRelatedByrepositoryCustodialIdCriteriaById($criteria, $id);
+
+    return QubitPhysicalObject::get($criteria, $options);
+  }
+
+  public function addphysicalObjectsRelatedByrepositoryCustodialIdCriteria(Criteria $criteria)
+  {
+    return self::addphysicalObjectsRelatedByrepositoryCustodialIdCriteriaById($criteria, $this->id);
   }
 
   public static function addrepositoryI18nsCriteriaById(Criteria $criteria, $id)

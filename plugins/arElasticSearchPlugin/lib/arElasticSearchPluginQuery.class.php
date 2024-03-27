@@ -186,7 +186,7 @@ class arElasticSearchPluginQuery
     }
 
     // Default to show only top level descriptions
-    if ($archivalStandard != 'loan')
+    if (($archivalStandard != 'loan') && ($archivalStandard != 'physicalObject'))
     {
       if ($archivalStandard != 'isaar' && (!isset($params['topLod']) || filter_var($params['topLod'], FILTER_VALIDATE_BOOLEAN)))
       {
@@ -312,6 +312,10 @@ class arElasticSearchPluginQuery
 
           break;
         }
+      case 'physical_identifier':
+        $fields = array($field => 1);
+
+        break;
 
       case 'datesOfExistence':
       case 'history':
@@ -325,7 +329,6 @@ class arElasticSearchPluginQuery
 
           break;
         }
-
       case 'sources':
       case 'places':
         $fields = array('i18n.%s.'.$field => 1);
@@ -421,6 +424,7 @@ class arElasticSearchPluginQuery
 
         break;
 
+    case 'physicalIdentifier':
       case '_all':
       default:
         $documentType = ($archivalStandard == 'isaar') ? 'actor' : 'informationObject';
@@ -428,6 +432,11 @@ class arElasticSearchPluginQuery
         if ($archivalStandard == 'loan')
         {
           $documentType = 'loan';
+        }
+
+        if ($archivalStandard == 'physicalObject')
+        {
+          $documentType = 'physicalObject';
         }
 
         $fields = arElasticSearchPluginUtil::getAllFields($documentType);

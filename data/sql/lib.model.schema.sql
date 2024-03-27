@@ -491,7 +491,7 @@ CREATE TABLE `information_object`
 (
 	`id` INTEGER  NOT NULL,
 	`identifier` VARCHAR(1024),
-	`digital_identifier` VARCHAR(32) AUTO_INCREMENT,
+	`digital_identifier` VARCHAR(32)  NOT NULL AUTO_INCREMENT,
 	`oai_local_identifier` INTEGER  NOT NULL AUTO_INCREMENT,
 	`level_of_description_id` INTEGER,
 	`collection_type_id` INTEGER,
@@ -506,7 +506,8 @@ CREATE TABLE `information_object`
 	`rgt` INTEGER,
 	`source_culture` VARCHAR(16)  NOT NULL,
 	PRIMARY KEY (`id`),
-	UNIQUE KEY `information_object_U_1` (`oai_local_identifier`,`digital_identifier`),
+	UNIQUE KEY `information_object_U_1` (`digital_identifier`),
+	UNIQUE KEY `information_object_U_2` (`oai_local_identifier`),
 	KEY `lft`(`lft`),
 	KEY `rgt`(`rgt`),
 	CONSTRAINT `information_object_FK_1`
@@ -862,17 +863,58 @@ DROP TABLE IF EXISTS `physical_object`;
 CREATE TABLE `physical_object`
 (
 	`id` INTEGER  NOT NULL,
+	`physical_dentifier` VARCHAR(1024),
+	`parent_id` INTEGER,
 	`type_id` INTEGER,
+	`physical_preservation_status_id` INTEGER,
+	`digital_preservation_status_id` INTEGER,
+	`digital_status_id` INTEGER,
+	`lft` INTEGER,
+	`rgt` INTEGER,
+	`repository_id` INTEGER,
+	`repository_custodial_id` INTEGER,
 	`source_culture` VARCHAR(16)  NOT NULL,
 	PRIMARY KEY (`id`),
+	KEY `lft`(`lft`),
+	KEY `rgt`(`rgt`),
 	CONSTRAINT `physical_object_FK_1`
 		FOREIGN KEY (`id`)
 		REFERENCES `object` (`id`)
 		ON DELETE CASCADE,
-	INDEX `physical_object_FI_2` (`type_id`),
+	INDEX `physical_object_FI_2` (`parent_id`),
 	CONSTRAINT `physical_object_FK_2`
+		FOREIGN KEY (`parent_id`)
+		REFERENCES `physical_object` (`id`)
+		ON DELETE CASCADE,
+	INDEX `physical_object_FI_3` (`type_id`),
+	CONSTRAINT `physical_object_FK_3`
 		FOREIGN KEY (`type_id`)
 		REFERENCES `term` (`id`)
+		ON DELETE SET NULL,
+	INDEX `physical_object_FI_4` (`physical_preservation_status_id`),
+	CONSTRAINT `physical_object_FK_4`
+		FOREIGN KEY (`physical_preservation_status_id`)
+		REFERENCES `term` (`id`)
+		ON DELETE SET NULL,
+	INDEX `physical_object_FI_5` (`digital_preservation_status_id`),
+	CONSTRAINT `physical_object_FK_5`
+		FOREIGN KEY (`digital_preservation_status_id`)
+		REFERENCES `term` (`id`)
+		ON DELETE SET NULL,
+	INDEX `physical_object_FI_6` (`digital_status_id`),
+	CONSTRAINT `physical_object_FK_6`
+		FOREIGN KEY (`digital_status_id`)
+		REFERENCES `term` (`id`)
+		ON DELETE SET NULL,
+	INDEX `physical_object_FI_7` (`repository_id`),
+	CONSTRAINT `physical_object_FK_7`
+		FOREIGN KEY (`repository_id`)
+		REFERENCES `repository` (`id`)
+		ON DELETE SET NULL,
+	INDEX `physical_object_FI_8` (`repository_custodial_id`),
+	CONSTRAINT `physical_object_FK_8`
+		FOREIGN KEY (`repository_custodial_id`)
+		REFERENCES `repository` (`id`)
 		ON DELETE SET NULL
 )Engine=InnoDB;
 
@@ -888,6 +930,7 @@ CREATE TABLE `physical_object_i18n`
 	`name` VARCHAR(1024),
 	`description` TEXT,
 	`location` TEXT,
+	`physical_size` VARCHAR(1024),
 	`id` INTEGER  NOT NULL,
 	`culture` VARCHAR(16)  NOT NULL,
 	PRIMARY KEY (`id`,`culture`),

@@ -33,6 +33,17 @@ class PhysicalObjectContextMenuComponent extends sfComponent
     $this->physicalObjects = array();
     foreach ($this->resource->getPhysicalObjects() as $item)
     {
+      $physicalObject = QubitSearch::getInstance()->index->getType('QubitPhysicalObject')->getDocument($item->id);
+
+
+      foreach ($physicalObject->ancestors as $ancestor)
+      {
+        if ($ancestor != QubitPhysicalObject::ROOT_ID)
+        {
+        $this->physicalObjects[$ancestor] = QubitPhysicalObject::getById($ancestor);
+        }
+      }
+
       $this->physicalObjects[$item->id] = $item;
     }
 

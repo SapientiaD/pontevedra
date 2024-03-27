@@ -331,6 +331,11 @@ function render_treeview_node($item, array $classes = array(), array $options = 
         $node .= '<span class="pubStatus">('.render_value_inline($status->__toString()).')</span>';
       }
     }
+    else if ($rawItem instanceof QubitPhysicalObject)
+    {
+      $node .= link_to(render_title($item . " - " . $item->type), array($item, 'module' => 'physicalobject', 'action' => 'index'));
+    }
+
     else if ($rawItem instanceof QubitTerm)
     {
       $action = isset($options['browser']) && true === $options['browser'] ? 'browseTerm' : 'index';

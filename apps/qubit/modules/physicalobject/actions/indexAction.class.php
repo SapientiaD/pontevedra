@@ -34,5 +34,25 @@ class PhysicalObjectIndexAction extends sfAction
     }
 
     $this->response->setTitle("$title - {$this->response->getTitle()}");
+
+    $this->itemRelations = array();
+
+    $criteria = new Criteria;
+    $criteria->add(QubitPhysicalObject::REPOSITORY_ID, $this->resource->repositoryId);
+    $criteria->add(QubitPhysicalObject::LFT, $this->resource->lft, Criteria::GREATER_THAN);
+    $criteria->add(QubitPhysicalObject::RGT, $this->resource->rgt, Criteria::LESS_THAN);
+
+    foreach (QubitRelation::getRelatedObjectsBySubjectId('QubitInformationObject', $this->resource->id, array('typeId' => QubitTerm::HAS_PHYSICAL_OBJECT_ID)) as $item)
+    {
+      $this->itemRelations[$item->id] = $item;
+    }
+
+    foreach (QubitPhysicalObject::get($criteria) as $child)
+    {
+      foreach (QubitRelation::getRelatedObjectsBySubjectId('QubitInformationObject', $child->id, array('typeId' => QubitTerm::HAS_PHYSICAL_OBJECT_ID)) as $childItem)
+      {
+        $this->itemRelations[$childItem->id] = $childItem;
+      }
+    }
   }
 }

@@ -40,9 +40,35 @@
 
         <?php echo render_field($form->name, $resource) ?>
 
+        <?php echo render_field($form->physicalIdentifier, $resource) ?>
+
+        <?php echo render_field($form->description, $resource) ?>
+
         <?php echo render_field($form->location, $resource) ?>
 
+        <div class="form-item">
+          <?php echo $form->repository->renderLabel(__('Repository')) ?>
+          <?php echo $form->repository->render(array('class' => 'form-autocomplete')) ?>
+          <input class="add" type="hidden" data-link-existing="true" value="<?php echo url_for(array('module' => 'repository', 'action' => 'add')) ?> #authorizedFormOfName"/>
+          <input class="list" type="hidden" value="<?php echo url_for($sf_data->getRaw('repoAcParams')) ?>"/>
+        </div>
+
+        <div class="form-item">
+          <?php echo $form->repositoryCustodial->renderLabel(__('Repository custodial')) ?>
+          <?php echo $form->repositoryCustodial->render(array('class' => 'form-autocomplete')) ?>
+          <input class="add" type="hidden" data-link-existing="true" value="<?php echo url_for(array('module' => 'repository', 'action' => 'add')) ?> #authorizedFormOfName"/>
+          <input class="list" type="hidden" value="<?php echo url_for($sf_data->getRaw('repoAcParams')) ?>"/>
+        </div>
+
         <?php echo $form->type->renderRow() ?>
+
+        <?php echo render_field($form->physicalSize, $resource) ?>
+
+        <?php echo $form->physicalPreservationStatus->renderRow() ?>
+
+        <?php echo $form->digitalPreservationStatus->renderRow() ?>
+
+        <?php echo $form->digitalStatus->renderRow() ?>
 
       </fieldset>
 

@@ -96,7 +96,13 @@ class QubitTaxonomy extends BaseTaxonomy
     LOAN_STATUS_ID = 72,
     LOAN_TYPE_ID = 5075073,
 
-    JOB_STATUS_ID = 12596942;
+    JOB_STATUS_ID = 12596942,
+
+    PHYSICAL_PRESERVATION_STATUS = 14915072,
+
+    DIGITAL_PRESERVATION_STATUS = 14915072,
+
+    DIGITAL_STATUS = 14915074;
 
   public static
     $lockedTaxonomies = array(
