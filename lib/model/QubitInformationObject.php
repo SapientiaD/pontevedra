@@ -434,6 +434,7 @@ class QubitInformationObject extends BaseInformationObject
         $sql .= ' UPDATE information_object SET rgt = @maxrgt WHERE id = 1 AND @actual_maxrgt <= @maxrgt_repo';
 
         $conn->exec($sql);
+        $conn->commit();
       }
       catch (PDOException $e)
       {
@@ -441,7 +442,6 @@ class QubitInformationObject extends BaseInformationObject
         throw new sfException($e);
       }
 
-      $conn->commit();
     }
     else
     {// Insert the root element
@@ -453,6 +453,7 @@ class QubitInformationObject extends BaseInformationObject
         $sql .= ' WHERE id = 1';
 
         $conn->exec($sql);
+        $conn->commit();
       }
       catch (PDOException $ex)
       {
@@ -460,7 +461,6 @@ class QubitInformationObject extends BaseInformationObject
         throw new Exception($ex);
       }
 
-      $conn->commit();
     }
 
     return $this;
@@ -618,6 +618,7 @@ class QubitInformationObject extends BaseInformationObject
         $sql .= ' WHERE rgt > ' . $this->rgt;
         $sql .= ' AND repository_id = ' . $this->repositoryId;
         $conn->exec($sql);
+        $conn->commit();
       }
       catch (PDOException $e)
       {
@@ -625,7 +626,6 @@ class QubitInformationObject extends BaseInformationObject
         throw new sfException($e);
       }
 
-      $conn->commit();
     }
 
     return $this;
@@ -640,26 +640,13 @@ class QubitInformationObject extends BaseInformationObject
       ? QubitTerm::USER_ACTION_CREATION_ID
       : QubitTerm::USER_ACTION_MODIFICATION_ID;
 
-    parent::save($connection);
-
-    // Log creation/modification
-    if ($this->id != QubitInformationObject::ROOT_ID && sfConfig::get('app_audit_log_enabled', false))
-    {
-      $log = new QubitAuditLog();
-      $log->objectId = $this->id;
-      $currentUser = sfContext::getInstance()->getUser();
-      $log->userId = $currentUser->getUserID();
-      $log->userName = $currentUser->getUserName();
-      $log->actionTypeId = $userActionId;
-      $log->save();
-    }
-
     if ($connection === null)
     {
       $connection = Propel::getConnection();
     }
 
     $connection->beginTransaction();
+    
     try
     {
       // _All_ information objects, with the exception of ROOT, should have a
@@ -670,6 +657,19 @@ class QubitInformationObject extends BaseInformationObject
       }
 
       parent::save($connection);
+
+      // Log creation/modification
+      if ($this->id != QubitInformationObject::ROOT_ID && sfConfig::get('app_audit_log_enabled', false))
+      {
+        $log = new QubitAuditLog();
+        $log->objectId = $this->id;
+        $currentUser = sfContext::getInstance()->getUser();
+        $log->userId = $currentUser->getUserID();
+        $log->userName = $currentUser->getUserName();
+        $log->actionTypeId = $userActionId;
+        $log->save();
+      }
+
 
       // Save child information objects
       foreach ($this->informationObjectsRelatedByparentId->transient as $item)

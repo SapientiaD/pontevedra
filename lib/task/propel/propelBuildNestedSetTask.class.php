@@ -114,6 +114,7 @@ EOF;
       try
       {
         self::recursivelyUpdateTree($rootNode, $classname);
+        $this->conn->commit();
       }
       catch (PDOException $e)
       {
@@ -121,7 +122,6 @@ EOF;
         throw new sfException($e);
       }
 
-      $this->conn->commit();
     }
 
     $this->logSection('propel', 'Done!');

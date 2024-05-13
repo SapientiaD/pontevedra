@@ -220,11 +220,11 @@ EOF;
           self::$conn->exec($sql);
           $this->logSection('depo-propel', 'REPARADO status id: '.$id);
           
+          self::$conn->commit();
       } catch (Exception $ex) {
           self::$conn->rollback();
           throw new sfException($ex);
       }
-      self::$conn->commit();
   }
   
   public function deleteIO($id)
