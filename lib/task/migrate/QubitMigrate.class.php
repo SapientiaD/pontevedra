@@ -516,6 +516,7 @@ class QubitMigrate
       $connection->exec('SET FOREIGN_KEY_CHECKS = 1');
 
       self::updateAutoNumeric();
+      $connection->commit();
     }
     catch (Exception $e)
     {
@@ -524,7 +525,6 @@ class QubitMigrate
       throw $e;
     }
 
-    $connection->commit();
   }
 
   public static function bumpTaxonomy($id, $configuration)
@@ -564,6 +564,7 @@ class QubitMigrate
       $connection->exec('SET FOREIGN_KEY_CHECKS = 1');
 
       self::updateAutoNumeric();
+      $connection->commit();
     }
     catch (Exception $e)
     {
@@ -572,7 +573,6 @@ class QubitMigrate
       throw $e;
     }
 
-    $connection->commit();
   }
 
   public static function bumpMenu($id, $configuration)
@@ -610,6 +610,7 @@ class QubitMigrate
       }
 
       self::updateAutoNumeric();
+      $connection->commit();
     }
     catch (Exception $e)
     {
@@ -618,7 +619,6 @@ class QubitMigrate
       throw $e;
     }
 
-    $connection->commit();
   }
 
   public static function addColumn($table, $column, array $options = array())
@@ -683,6 +683,7 @@ class QubitMigrate
       {
         $connection->exec($query);
       }
+      $connection->commit();
     }
     catch (Exception $e)
     {
@@ -692,7 +693,6 @@ class QubitMigrate
       throw $e;
     }
 
-    $connection->commit();
   }
 
   public static function dropColumn($table, $column)
@@ -754,6 +754,7 @@ class QubitMigrate
 
       // Drop column
       $connection->exec('ALTER TABLE `'.$table.'` DROP COLUMN `'.$column.'`');
+      $connection->commit();
     }
     catch (Exception $e)
     {
@@ -762,7 +763,6 @@ class QubitMigrate
       throw $e;
     }
 
-    $connection->commit();
   }
 
   public static function dropTable($table)
@@ -778,6 +778,7 @@ class QubitMigrate
       $connection->exec("DROP TABLE IF EXISTS $table");
 
       $connection->exec('SET FOREIGN_KEY_CHECKS = 1');
+      $connection->commit();
     }
     catch (Exception $e)
     {
@@ -786,7 +787,6 @@ class QubitMigrate
       throw $e;
     }
 
-    $connection->commit();
   }
 
   public static function addNewFixtureI18ns()

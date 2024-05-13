@@ -103,6 +103,7 @@ EOF;
 
         self::$conn->exec($sql);
       }
+      self::$conn->commit();
     }
     catch (PDOException $e)
     {
@@ -110,7 +111,6 @@ EOF;
       throw new sfException($e);
     }
 
-    self::$conn->commit();
     $this->logSection('depo-propagate_repo_id', 'Done!');
 
     $this->runTask('depo:build-nested-set', array(), array('slug'=>$options['repository-slug']));

@@ -106,9 +106,10 @@ EOF;
           $conn->exec($sql);
         }
         
-      $sql  = ' SET @maxrgt = (SELECT max(rgt) FROM information_object) + 1 ;';
-      $sql .= ' UPDATE information_object SET lft = 1, rgt = @maxrgt WHERE id = 1';
-      $conn->exec($sql);
+        $sql  = ' SET @maxrgt = (SELECT max(rgt) FROM information_object) + 1 ;';
+        $sql .= ' UPDATE information_object SET lft = 1, rgt = @maxrgt WHERE id = 1';
+        $conn->exec($sql);
+        $conn->commit();
       }
       catch (PDOException $e)
       {
@@ -116,7 +117,6 @@ EOF;
         throw new sfException($e);
       }
 
-      $conn->commit();
      // endforeach
 
     $this->logSection('depo:build-nested-set', 'Done!');

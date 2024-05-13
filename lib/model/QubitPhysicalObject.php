@@ -387,37 +387,42 @@ SQL;
     }
 
     $connection->beginTransaction();
+    try {
+      // Update object.updated_at column with current timestamp
+      $this->updateUpdatedAt($connection);
 
-    // Update object.updated_at column with current timestamp
-    $this->updateUpdatedAt($connection);
+      // Update physical_object.type_id
+      $sth = $connection->prepare('UPDATE ' . self::TABLE_NAME
+        . ' SET ' . self::TYPE_ID
+        . ' = :typeId WHERE `id` = :id'
+      );
 
-    // Update physical_object.type_id
-    $sth = $connection->prepare('UPDATE ' . self::TABLE_NAME
-      . ' SET ' . self::TYPE_ID
-      . ' = :typeId WHERE `id` = :id'
-    );
+      $result = $sth->execute([
+        ':typeId'   => $newvals['typeId'],
+        ':id'       => $this->id,
+      ]);
 
-    $result = $sth->execute([
-      ':typeId'   => $newvals['typeId'],
-      ':id'       => $this->id,
-    ]);
+      if (!$result) {
+        return $result;
+      }
 
-    if (!$result) {
-      return $result;
+      // Update physical_object_i18n.location
+      $sth = $connection->prepare('UPDATE ' . QubitPhysicalObjectI18n::TABLE_NAME
+        . ' SET ' . QubitPhysicalObjectI18n::LOCATION
+        . ' = :location WHERE `id` = :id'
+      );
+
+      $result = $sth->execute([
+        ':location' => $newvals['location'],
+        ':id'       => $this->id,
+      ]);
+
+      $connection->commit();
     }
-
-    // Update physical_object_i18n.location
-    $sth = $connection->prepare('UPDATE ' . QubitPhysicalObjectI18n::TABLE_NAME
-      . ' SET ' . QubitPhysicalObjectI18n::LOCATION
-      . ' = :location WHERE `id` = :id'
-    );
-
-    $result = $sth->execute([
-      ':location' => $newvals['location'],
-      ':id'       => $this->id,
-    ]);
-
-    $connection->commit();
+    catch (PDOException $e) {
+      $connection->rollBack();
+      throw $e;
+    }
 
     return $result;
   }
