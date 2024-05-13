@@ -773,6 +773,20 @@ SQL;
     }, QubitSetting::getByName($settingName));
   }
 
+  public function generateNextName()
+  {
+    $name = $this->name;
+    do {
+      $name++;
+      if ($name == $this->name) return $name;
+      $siblings = $this->getSiblings(['name' => $name]);
+      $total = count($siblings);
+    } while ($total > 0);
+
+    return $name;
+  }
+
+
   public function getChildren($options = array())
   {
     $c = new Criteria;
@@ -799,4 +813,19 @@ SQL;
 
     return QubitPhysicalObject::get($c);
   }
+
+  public function getSiblings($options = [])
+  {
+    $c = new Criteria;
+    $c->addJoin(QubitPhysicalObject::ID, QubitPhysicalObjectI18n::ID);
+    $c->add(QubitPhysicalObject::PARENT_ID, $this->parent->id);
+    if (isset($options['name'])) {
+      $c->add(QubitPhysicalObjectI18n::NAME, $options['name']);
+    }
+
+
+    return QubitPhysicalObject::get($c);
+  }
+
+
 }

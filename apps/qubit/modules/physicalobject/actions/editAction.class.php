@@ -50,12 +50,6 @@ class PhysicalObjectEditAction extends DefaultEditAction
     if (isset($this->getRoute()->resource))
     {
       $this->resource = $this->getRoute()->resource;
-    }
-
-    $title = $this->context->i18n->__('Add new physical storage');
-
-    if (isset($this->getRoute()->resource))
-    {
       if (1 > strlen($title = $this->resource->__toString()))
       {
         $title = $this->context->i18n->__('Untitled');
@@ -63,6 +57,35 @@ class PhysicalObjectEditAction extends DefaultEditAction
 
       $title = $this->context->i18n->__('Edit %1%', array('%1%' => $title));
     }
+    else if (isset($this->request->source)) // copy
+    {
+      $this->resource = QubitPhysicalObject::getById($this->request->source);
+
+      // Check that object exists and that it is not the root
+      if (!isset($this->resource) || !isset($this->resource->parent))
+      {
+        $this->forward404();
+      }
+
+      // Check user authorization
+      if (!QubitAcl::check($this->resource, 'create'))
+      {
+        QubitAcl::forwardUnauthorized();
+      }
+
+
+      // Generate new pyhysicalIdentifier
+      $this->resource->physicalIdentifier = QubitPhysicalObject::generatePhysicalIdentifier(false, $this->resource->repository->id);
+      $this->resource->name = $this->resource->generateNextName();
+      // Remove identifier
+      unset($this->resource->identifier);
+
+    }
+
+    else {// add
+      $title = $this->context->i18n->__('Add new physical storage');
+    }
+
 
     if ($this->getRequest()->hasParameter('repository'))
     {
@@ -84,17 +107,20 @@ class PhysicalObjectEditAction extends DefaultEditAction
 
     $this->typeStorage = $this->getRequest()->getParameter('typeStorage');
 
-    if (QubitTerm::getById($this->resource->type->id)->parentId  == 145)
+    if (!isset($this->typeStorage))
     {
-      $this->typeStorage = 'mobile';
-    }
-    elseif (QubitTerm::getById($this->resource->type->id)->parentId  == 144)
-    {
-      $this->typeStorage = 'static';
-    }
-    else
-    {
-      $this->typeStorage = 'mobile';
+      if (QubitTerm::getById($this->resource->type->id)->parentId  == 145)
+      {
+        $this->typeStorage = 'mobile';
+      }
+      elseif (QubitTerm::getById($this->resource->type->id)->parentId  == 144)
+      {
+        $this->typeStorage = 'static';
+      }
+      else
+      {
+        $this->typeStorage = 'mobile';
+      }
     }
 
     $this->termsStatic = array();
@@ -269,6 +295,14 @@ class PhysicalObjectEditAction extends DefaultEditAction
   {
     switch ($field->getName())
     {
+      case 'containers':
+        unset($this->resource[$field->getName()]);
+        $value = $this->form->getValue($field->getName());
+        $cleanUri = str_replace('/index.php/', '', $value[0]);
+        $this->containers = QubitPhysicalObject::getBySlug($cleanUri)['id'];
+
+        break;
+
       case 'parent':
         unset($this->resource[$field->getName()]);
         $value = $this->form->getValue($field->getName());
@@ -301,6 +335,11 @@ class PhysicalObjectEditAction extends DefaultEditAction
       case 'parentId':
         unset($this->resource->parentId);
         $this->resource->parentId = $this->form->getValue('parentId');
+	
+        if (isset($this->containers))
+        {
+          $this->resource->parentId = $this->containers;
+        }
 
         break;
 
@@ -340,15 +379,15 @@ class PhysicalObjectEditAction extends DefaultEditAction
 
         if ($value == 0)
         {
-          $termId = 14915076;
+          $termId = 15043640;
         }
         elseif ($value == 1)
         {
-          $termId = 14915075;
+          $termId = 15043639;
         }
         elseif ($value == 2)
         {
-          $termId = 14915077;
+          $termId = 15043641;
         }
 
         $this->resource->physicalPreservationStatusId = $termId;
@@ -361,15 +400,15 @@ class PhysicalObjectEditAction extends DefaultEditAction
 
         if ($value == 0)
         {
-          $termId = 14915079;
+          $termId = 15043643;
         }
         elseif ($value == 1)
         {
-          $termId = 14915078;
+          $termId = 15043642;
         }
         elseif ($value == 2)
         {
-          $termId = 14915080;
+          $termId = 15043644;
         }
 
         $this->resource->digitalPreservationStatusId = $termId;
@@ -382,15 +421,15 @@ class PhysicalObjectEditAction extends DefaultEditAction
 
         if ($value == 0)
         {
-          $termId = 14915083;
+          $termId = 15043647;
         }
         elseif ($value == 1)
         {
-          $termId = 14915082;
+          $termId = 15043646;
         }
         elseif ($value == 2)
         {
-          $termId = 14915081;
+          $termId = 15043645;
         }
 
         $this->resource->digitalStatusId = $termId;

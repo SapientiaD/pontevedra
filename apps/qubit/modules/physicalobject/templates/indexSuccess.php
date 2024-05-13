@@ -41,6 +41,7 @@
     <li><?php echo link_to(__('Edit'), array($resource, 'module' => 'physicalobject', 'action' => 'edit'), array('class' => 'c-btn')) ?></li>
     <li><?php echo link_to(__('Loan'), array('module' => 'loan', 'action' => 'add', 'po' => url_for(array($resource, 'module' => 'physicalobject'))), array('class' => 'c-btn')) ?></li>
     <li><?php echo link_to(__('Delete'), array($resource, 'module' => 'physicalobject', 'action' => 'delete', 'next' => $sf_request->getReferer()), array('class' => 'c-btn c-btn-delete')) ?></li>
+    <li><?php echo link_to(__('Duplicate'), array('module' => 'physicalobject', 'action' => 'copy', 'source' => $resource->id), array('class' => 'c-btn')) ?></li>
   </ul>
 </section>
 
