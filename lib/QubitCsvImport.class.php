@@ -105,6 +105,8 @@ class QubitCsvImport
 
     // Figure out whether indexing flag should be added to command.
     $commandIndexFlag = ($taskClassName != 'csv:event-import' && $this->indexDuringImport) ? '--index' : '';
+    // XERCODE -> Esto es temporal para la Depo, no hacemos nested en la importación por cada registro
+    $commandIndexFlag = ($taskClassName == 'csv:import') ? '--skip-nested-set-record' : $commandIndexFlag;
 
     // Figure out whether user option should be added to command
     $commandUser = ($taskClassName == 'csv:import') ? sprintf('--user-id="%s"', sfContext::getInstance()->getUser()->getUserId()) : '';

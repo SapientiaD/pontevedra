@@ -1166,40 +1166,32 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
       foreach (($this->getAncestors()) as $item)
       {
-      $counter = "0";
-      $length = sizeof($serialized['ancestors']);
-      while ($counter < $length){
-        $collectionRootId = $serialized['ancestors'][$counter];
-        $rootSlug = QubitPdo::fetchColumn('SELECT slug FROM slug WHERE object_id=?', array($collectionRootId));
-        $rootLevelOfDescriptionId = QubitPdo::fetchColumn('SELECT level_of_description_id FROM information_object WHERE id=?', array($collectionRootId));
+        $counter = 0;
+        $length = sizeof($serialized['ancestors']);
+        while ($counter < $length){
+          $collectionRootId = $serialized['ancestors'][$counter];
+          $rootSlug = QubitPdo::fetchColumn('SELECT slug FROM slug WHERE object_id=?', array($collectionRootId));
+          $rootLevelOfDescriptionId = QubitPdo::fetchColumn('SELECT level_of_description_id FROM information_object WHERE id=?', array($collectionRootId));
 
-        $rootSourceCulture = QubitPdo::fetchColumn( 'SELECT source_culture FROM information_object WHERE id=?', array($collectionRootId));
+          $rootSourceCulture = QubitPdo::fetchColumn( 'SELECT source_culture FROM information_object WHERE id=?', array($collectionRootId));
 
-        $i18nFields = arElasticSearchModelBase::serializeI18ns(
-          $collectionRootId,
-          array('QubitInformationObject'),
-          array('fields' => array('title'))
-        );
+          $i18nFields = arElasticSearchModelBase::serializeI18ns(
+            $collectionRootId,
+            array('QubitInformationObject'),
+            array('fields' => array('title'))
+          );
 
-        $serialized['ancestorsInfo'][$counter]['id'] = $collectionRootId;
-        $serialized['ancestorsInfo'][$counter]['sourceCulture'] = $rootSourceCulture;
-        $serialized['ancestorsInfo'][$counter]['slug'] = $rootSlug;
-        $serialized['ancestorsInfo'][$counter]['i18n'] = $i18nFields;
-        $serialized['ancestorsInfo'][$counter]['level_of_description_id'] = $rootLevelOfDescriptionId;
+          $serialized['ancestorsInfo'][$counter]['id'] = $collectionRootId;
+          $serialized['ancestorsInfo'][$counter]['sourceCulture'] = $rootSourceCulture;
+          $serialized['ancestorsInfo'][$counter]['slug'] = $rootSlug;
+          $serialized['ancestorsInfo'][$counter]['i18n'] = $i18nFields;
+          $serialized['ancestorsInfo'][$counter]['level_of_description_id'] = $rootLevelOfDescriptionId;
 
-        $counter++;
+          $counter++;
         }
       }
 
-      $digitalizedRight == QubitInformationObject::getById($object->id);
-      if ($serialized[$object->id]['hasDigitalObject']==TRUE && QubitInformationObject::getById($object->id)->validCopyright())
-      {
-        $serialized['digitalizedRight'] = TRUE;
-      }
-      else 
-      {
-        $serialized['digitalizedRight'] = FALSE;
-      }
+      $serialized['digitalizedRight'] = $serialized['hasDigitalObject'] && QubitInformationObject::getById($this->id)->validCopyright();
     }
     return $serialized;
   }
@@ -1232,7 +1224,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     return $dateMap;
   }
 
-  protected static function bulkGetRelatedTerms($ids, $typeId)
+  protected static function bulkGetRelatedTermsOld($ids, $typeId)
   {
     $sql  = 'SELECT DISTINCT term.id, otr.object_id';
     $sql .= ' FROM ' . QubitObjectTermRelation::TABLE_NAME . ' otr';
@@ -1256,7 +1248,66 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
       $ret[$item->object_id][] = $item->id;
     }
+    foreach ($ret as $k => $v) {
+      sort($ret[$k]);
+    }
+    ksort($ret);
 
+    return $ret;
+  }
+  protected static function bulkGetRelatedTerms($ids, $typeId)
+  {
+    $sql  = 'SELECT DISTINCT current.id, current.lft, current.rgt';
+    $sql .= ' FROM ' . QubitObjectTermRelation::TABLE_NAME . ' otr';
+    $sql .= ' JOIN ' . QubitTerm::TABLE_NAME . ' current
+                ON otr.term_id = current.id';
+    $sql .= ' WHERE otr.object_id  = ?
+               AND current.taxonomy_id = ?';
+    $stmt = self::$conn->prepare($sql);
+
+    $sqlTerms = 'SELECT term.id from ' . QubitTerm::TABLE_NAME . ' term where term.lft <= ? AND term.rgt >= ? AND term.taxonomy_id = ?';
+    $stmtTerms = self::$conn->prepare($sqlTerms);
+
+    $ret = [];
+    $cachedTerms = [];
+    foreach ($ids as $id) {
+      $stmt->execute([$id, $typeId]);
+      $result = $stmt->fetchAll(PDO::FETCH_OBJ);
+      foreach ($result as $item)
+      {
+        $addTerms = [];
+        if (!empty($cachedTerms[$id])) {
+          $addTerms = $cachedTerms[$id];
+        }
+        else {
+          $stmtTerms->execute([$item->lft, $item->rgt, $typeId]);
+          $resultTerms = $stmtTerms->fetchAll(PDO::FETCH_OBJ);
+          foreach ($resultTerms as $term) {
+            $addTerms[] = $term->id;
+          }
+          $cachedTerms[$id] = $addTerms;
+        }
+
+        if (empty($ret[$id]))
+        {
+          $ret[$id] = [];
+        }
+
+        if (!in_array($item->id, $ret[$id])) {
+          $ret[$id][] = $item->id;
+        }
+        foreach ($addTerms as $term) {
+          if (!in_array($term, $ret[$id])) {
+            $ret[$id][] = $term;
+          }
+        }
+      }
+    }
+
+    foreach ($ret as $k => $v) {
+      sort($ret[$k]);
+    }
+    ksort($ret);
     return $ret;
   }
 
@@ -1668,6 +1719,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
      */
     $ancestorsMap = self::bulkGetAncestorsMap($objectIds);
     $ancestorIds = call_user_func_array('array_merge', $ancestorsMap);
+    self::log('Fin mapa de ancestors');
 
     foreach ($serials as $serialId => &$serial)
     {
@@ -1694,24 +1746,40 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     /*
     Creando el árbol del nivel de descripción. 
     */
+    $initime = microtime(true);
+    $collectionRootIdCache = [];
+    $serialCounter = 0;
     foreach ($serials as $serialId => &$serial)
     {
+      $serialCounter++;
       $serial['ancestors'] = $ancestorsMap[$serialId];
 
-      $counter = "0";
+      $counter = 0;
       $length = sizeof($serial['ancestors']);
       while ($counter < $length){
         $collectionRootId = $serial['ancestors'][$counter];
-        $rootSlug = QubitPdo::fetchColumn('SELECT slug FROM slug WHERE object_id=?', array($collectionRootId));
-        $rootLevelOfDescriptionId = QubitPdo::fetchColumn('SELECT level_of_description_id FROM information_object WHERE id=?', array($collectionRootId));
+        if (!isset($collectionRootIdCache[$collectionRootId])){
+          $rootSlug = QubitPdo::fetchColumn('SELECT slug FROM slug WHERE object_id=?', array($collectionRootId));
+          $rootLevelOfDescriptionId = QubitPdo::fetchColumn('SELECT level_of_description_id FROM information_object WHERE id=?', array($collectionRootId));
+          $rootSourceCulture = QubitPdo::fetchColumn( 'SELECT source_culture FROM information_object WHERE id=?', array($collectionRootId));
+          $i18nFields = arElasticSearchModelBase::serializeI18ns(
+            $collectionRootId,
+            array('QubitInformationObject'),
+            array('fields' => array('title'))
+          );
+ 
+          $collectionRootIdCache[$collectionRootId]['rootSlug'] = $rootSlug;
+          $collectionRootIdCache[$collectionRootId]['rootLevelOfDescriptionId'] = $rootLevelOfDescriptionId;
+          $collectionRootIdCache[$collectionRootId]['rootSourceCulture'] = $rootSourceCulture;
+          $collectionRootIdCache[$collectionRootId]['i18nFields'] = $i18nFields;
+        }
+        else {
+          $rootSlug = $collectionRootIdCache[$collectionRootId]['rootSlug'];
+          $rootLevelOfDescriptionId = $collectionRootIdCache[$collectionRootId]['rootLevelOfDescriptionId'];
+          $rootSourceCulture = $collectionRootIdCache[$collectionRootId]['rootSourceCulture'];
+          $i18nFields = $collectionRootIdCache[$collectionRootId]['i18nFields'];
+        }
 
-        $rootSourceCulture = QubitPdo::fetchColumn( 'SELECT source_culture FROM information_object WHERE id=?', array($collectionRootId));
-
-        $i18nFields = arElasticSearchModelBase::serializeI18ns(
-          $collectionRootId,
-          array('QubitInformationObject'),
-          array('fields' => array('title'))
-        );
 
         $serial['ancestorsInfo'][$counter]['id'] = $collectionRootId;
         $serial['ancestorsInfo'][$counter]['sourceCulture'] = $rootSourceCulture;
@@ -1721,7 +1789,12 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
         $counter++;
       }
+      if ($serialCounter % 100 == 0) {
+        self::log("Creating level of description tree $serialCounter of " . count($serials));
+      }
     }
+    $endtime = microtime(true);
+    print 'Time in seconds: ' . ($endtime - $initime) . "\n";
 
     //self::log('Obteniendo identificadores de los ancestors');
 
@@ -1938,15 +2011,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
         $serials[$object->id]['hasDigitalObject'] = !empty($object->digitalized);
       }
       
-      $digitalizedRight == QubitInformationObject::getById($object->id);
-      if ($serials[$object->id]['hasDigitalObject']==TRUE && QubitInformationObject::getById($object->id)->validCopyright())
-      {
-        $serials[$object->id]['digitalizedRight'] = TRUE;
-      }
-      else 
-      {
-        $serials[$object->id]['digitalizedRight'] = FALSE;
-      }
+      $serials[$object->id]['digitalizedRight'] = $serials[$object->id]['hasDigitalObject'] && QubitInformationObject::getById($object->id)->validCopyright();
     }
 
     /* Dates
@@ -1996,7 +2061,8 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
    /* Places */
     self::log('Obteniendo Places (placeMap)');
-
+//    $placeMap = self::bulkGetRelatedTermsOld($objectIds, QubitTaxonomy::PLACE_ID);
+//    self::log('Obteniendo Places (placeMap) NEW');
     $placeMap = self::bulkGetRelatedTerms($objectIds, QubitTaxonomy::PLACE_ID);
 
     self::log('Obteniendo Places (placeIds)');
@@ -2045,7 +2111,8 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
    /* Subjects */
     self::log('Obteniendo Subjects (subjectMap)');
-
+//    $subjectMap = self::bulkGetRelatedTermsOld($objectIds, QubitTaxonomy::SUBJECT_ID);
+//    self::log('Obteniendo Subjects (subjectMap) NEW');
     $subjectMap = self::bulkGetRelatedTerms($objectIds, QubitTaxonomy::SUBJECT_ID);
 
     self::log('Obteniendo Subjects (subjectIds)');

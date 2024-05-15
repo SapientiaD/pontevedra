@@ -100,7 +100,7 @@ EOF;
       QubitSearch::disable();
     }
 
-    $this->disableNestedSetUpdating = ($options['skip-nested-set-build']) ? true : false;
+    $this->disableNestedSetUpdating = ($options['skip-nested-set-record']) ? true : false;
 
     $operation = $options['replace'] ? "Replace" : "Load";
     $this->logSection('digital-object', sprintf('%s digital objects from %s...', $operation, $arguments['filename']));

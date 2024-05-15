@@ -374,13 +374,14 @@ class QubitInformationObject extends BaseInformationObject
       $this->slug = QubitSlug::slugify($this->__get('title', array('sourceCulture' => true)) . "-" . $this->digitalIdentifier);
     }
 
-    $this->disableNestedSetUpdating = true;
+    //$this->disableNestedSetUpdating = true;
 
     parent::insert($connection);
 
     try
     {
-      $this->updateNestedSetAfterInsert();
+      // XERCODE update nested set sólo cuando es necesario, no en importaciones. Esto es temporal.
+      if (!$this->disableNestedSetUpdating) $this->updateNestedSetAfterInsert();
     }
     catch (Exception $exc)
     {

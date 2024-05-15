@@ -509,6 +509,9 @@ class QubitFlatfileImport
    */
   public function csv($fh, $skipRows = 0)
   {
+    // XERCODE Save created index for post-import
+    $saveToSearchIndex = [];
+
     $this->handleByteOrderMark($fh);
 
     $this->status['skippedRows'] = $skipRows;
@@ -562,7 +565,8 @@ class QubitFlatfileImport
           $timerStarted = true;
         }
 
-        $this->row($item);
+        // XERCODE save object id for reindex after import
+        $saveToSearchIndex[] = $this->row($item);
 
         $this->status['rows']++;
 
@@ -596,6 +600,8 @@ class QubitFlatfileImport
 
     // add ability to define cleanup, etc. logic
     $this->executeClosurePropertyIfSet('completeLogic');
+    // XERCODE Save created index for post-import
+    return $saveToSearchIndex;
   }
 
   /**
@@ -771,6 +777,10 @@ class QubitFlatfileImport
     $this->handleCulture();
     $this->rowProcessingBeforeObjectCreation($row); // Set row status variables that are based on column values
 
+    // XERCODE Disable nested set al importar. Esto es temporal
+    $this->disableNestedSetUpdating = true;
+
+
     if (isset($this->className))
     {
       $skipRowProcessing = $this->fetchOrCreateObjectByClass();
@@ -807,6 +817,9 @@ class QubitFlatfileImport
 
     // reset row-specific status variables
     $this->rowStatusVars = array();
+
+    // XERCODE Patch for reindex after import
+    return $this->object->id;
   }
 
   public function isUpdating()
