@@ -1613,7 +1613,11 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $stmt = self::$conn->prepare($sql);
     $stmt->execute();
 
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $object)
+
+//    $result = $stmt->fetchAll(PDO::FETCH_OBJ); 
+    $recordCount = 0;
+    $iniTime = microtime(true);
+    while ($object = $stmt->fetch(PDO::FETCH_OBJ))
     {
       $update_time = 20;
       $object->id = intval($object->id);
@@ -1636,6 +1640,14 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
         'digitalIdentifier' => $object->digital_identifier,
         'elasticUpdate' => arElasticSearchPluginUtil::convertDate($update_time)
       ];
+      if (++$recordCount % 10000 == 0) {
+        $interval = intval(microtime(true) - $iniTime);
+        print "[$interval]Processing $recordCount record of " . count($objectIds) . "\n";
+      }
+      if ($recordCount == count($objectIds)) {
+        $interval = intval(microtime(true) - $iniTime);
+        print "[$interval]Processing $recordCount record of " . count($objectIds) . "\n";
+      }
     }
 
     /* Children */
@@ -1721,21 +1733,32 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $ancestorIds = call_user_func_array('array_merge', $ancestorsMap);
     self::log('Fin mapa de ancestors');
 
+    $collectionRootCache = [];
     foreach ($serials as $serialId => &$serial)
     {
       $serial['ancestors'] = $ancestorsMap[$serialId];
 
       $collectionRootId = $serial['ancestors'][1];
-      $rootSlug = QubitPdo::fetchColumn('SELECT slug FROM slug WHERE object_id=?', array($collectionRootId));
+      if (!isset($collectionRootCache[$collectionRootId])) {
+        $rootSlug = QubitPdo::fetchColumn('SELECT slug FROM slug WHERE object_id=?', array($collectionRootId));
 
-      $rootSourceCulture = QubitPdo::fetchColumn( 'SELECT source_culture FROM information_object WHERE id=?',
-                                                  array($collectionRootId));
+        $rootSourceCulture = QubitPdo::fetchColumn( 'SELECT source_culture FROM information_object WHERE id=?',
+                                                    array($collectionRootId));
+        $i18nFields = arElasticSearchModelBase::serializeI18ns(
+          $collectionRootId,
+          array('QubitInformationObject'),
+          array('fields' => array('title'))
+        );
+        $collectionRootCache[$collectionRootId]['rootSlug'] = $rootSlug;
+        $collectionRootCache[$collectionRootId]['rootSourceCulture'] = $rootSourceCulture;
+        $collectionRootCache[$collectionRootId]['i18nFields'] = $i18nFields;
+      }
+      else {
+        $rootSlug = $collectionRootCache[$collectionRootId]['rootSlug'];
+        $rootSourceCulture = $collectionRootCache[$collectionRootId]['rootSourceCulture'];
+        $i18nFields = $collectionRootCache[$collectionRootId]['i18nFields'];
+      }
 
-      $i18nFields = arElasticSearchModelBase::serializeI18ns(
-        $collectionRootId,
-        array('QubitInformationObject'),
-        array('fields' => array('title'))
-      );
 
       $serial['partOf']['id'] = $collectionRootId;
       $serial['partOf']['sourceCulture'] = $rootSourceCulture;
@@ -1789,9 +1812,6 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
         $counter++;
       }
-      if ($serialCounter % 100 == 0) {
-        self::log("Creating level of description tree $serialCounter of " . count($serials));
-      }
     }
     $endtime = microtime(true);
     print 'Time in seconds: ' . ($endtime - $initime) . "\n";
@@ -1807,8 +1827,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
       $stmt = self::$conn->prepare($sql);
       $stmt->execute();
-
-      foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+      while ($item = $stmt->fetch(PDO::FETCH_OBJ))
       {
         $ancestorIdentifierMap[$item->id] = $item->identifier;
       }
@@ -1858,7 +1877,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $stmt = self::$conn->prepare($sql);
     $stmt->execute();
 
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    while($item = $stmt->fetch(PDO::FETCH_OBJ))
     {
       $repositoryPrimaryContactMap[$item->actor_id] = $item->id;
     }
@@ -1937,7 +1956,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
     $copyrightStatusIdMap = [];
 
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    while ($item = $stmt->fetch(PDO::FETCH_OBJ))
     {
       if (empty($copyrightStatusIdMap[$item->subject_id]))
       {
@@ -1965,13 +1984,13 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
       }
     }
 
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+   /* foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
     {
       $copyrights[$item->subject_id] = $item->copyright_status_id;
-    }
+    } */
 
     /* MaterialTypeIds */
-    self::log('Obteniendo MaterialTypeIds');
+/*    self::log('Obteniendo MaterialTypeIds');
     $sql = 'SELECT term_id, object_id
             FROM ' . QubitObjectTermRelation::TABLE_NAME . ' otr
             JOIN ' . QubitTerm::TABLE_NAME . ' term
@@ -1985,7 +2004,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     {
       $materialTypeIds[$item->object_id] = $item->term_id;
     }
-
+*/
     /* Media */
     self::log('Obteniendo Medias');
     $digitalObjects = [];
@@ -2231,7 +2250,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $physicalObjectMap = [];
     $physicalObjectIds = [];
 
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    while ($item = $stmt->fetch(PDO::FETCH_OBJ))
     {
       if (empty($physicalObjectMap[$item->object_id]))
       {
@@ -2270,7 +2289,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $generalNotesMap = [];
     $generalNotesIds = [];
 
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    while ($item = $stmt->fetch(PDO::FETCH_OBJ) )
     {
       if (empty($generalNotesMap[$item->object_id]))
       {
@@ -2309,7 +2328,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $archivistsNotesMap = [];
     $archivistsNotesIds = [];
 
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    while ($item = $stmt->fetch(PDO::FETCH_OBJ))
     {
       if (empty($archivistsNotesMap[$item->object_id]))
       {
@@ -2346,7 +2365,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $stmt = self::$conn->prepare($sql);
     $stmt->execute();
 
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    while ($item = $stmt->fetch(PDO::FETCH_OBJ))
     {
       $node = new arElasticSearchActorPdo($item->id);
       $inheritedCreators[$item->object_id] = $node->serialize();
@@ -2388,7 +2407,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $stmt->execute();
 
     $basisRightsMap = [];
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    while ($item = $stmt->fetch(PDO::FETCH_OBJ))
     {
       if (empty($basisRightsMap[$item->subject_id]))
       {
@@ -2445,7 +2464,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
     $actRightsMap = [];
 
-    foreach ($stmt->fetchAll(PDO::FETCH_OBJ) as $item)
+    while ($item = $stmt->fetch(PDO::FETCH_OBJ))
     {
       if (empty($actRightsMap[$item->subject_id]))
       {
@@ -2493,6 +2512,6 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
    else
    {
       return $serials;
-    }
+   }
   }
 }
