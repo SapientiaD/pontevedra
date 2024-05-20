@@ -161,6 +161,7 @@ EOF;
   public function execute($arguments = array(), $options = array())
   {
     parent::execute($arguments, $options);
+    sfContext::createInstance($this->configuration);
 
     $this->validateOptions($options);
 
@@ -1269,13 +1270,14 @@ EOF;
       /* Indexarlos */
       $this->logSection('update-Information-Object', sprintf('Indexing %d documents', count($serializedInformationObjects)));
       $i = 0;
+      $searchInstance = QubitSearch::getInstance();
       foreach ($serializedInformationObjects as $serializedInformationObject)
       {
         // var_dump($serializedInformationObject);
 
-        QubitSearch::getInstance()->addDocument($serializedInformationObject, 'QubitInformationObject');
+        $searchInstance->addDocument($serializedInformationObject, 'QubitInformationObject');
         $i++;
-        if ($i % 1000 == 0) {
+        if ((count($serializedInformationObjects) < 1000 && $i % 10 == 0 ) || $i % 1000 == 0) {
           print "Updating index $i of " . count($serializedInformationObjects) . "\n";
         }
       }
