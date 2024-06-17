@@ -48,7 +48,12 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $childrenMap = [],
     $ancestorMap = [],
     $idParentMap = [],
-    $dateCache = [];
+    $dateCache = [], 
+    $cachedTerms = [], 
+    $collectionRootCache = [], 
+    $collectionRootIdCache = [];
+
+
 
   public function __construct($id, $options = array())
   {
@@ -1193,6 +1198,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
 
       $serialized['digitalizedRight'] = $serialized['hasDigitalObject'] && QubitInformationObject::getById($this->id)->validCopyright();
     }
+    self::sortFields($serialized);
     return $serialized;
   }
 
@@ -1269,15 +1275,14 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     $stmtTerms = self::$conn->prepare($sqlTerms);
 
     $ret = [];
-    $cachedTerms = [];
     foreach ($ids as $id) {
       $stmt->execute([$id, $typeId]);
       $result = $stmt->fetchAll(PDO::FETCH_OBJ);
       foreach ($result as $item)
       {
         $addTerms = [];
-        if (!empty($cachedTerms[$id])) {
-          $addTerms = $cachedTerms[$id];
+        if (!empty(self::$cachedTerms[$id])) {
+          $addTerms = self::$cachedTerms[$id];
         }
         else {
           $stmtTerms->execute([$item->lft, $item->rgt, $typeId]);
@@ -1285,7 +1290,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
           foreach ($resultTerms as $term) {
             $addTerms[] = $term->id;
           }
-          $cachedTerms[$id] = $addTerms;
+          self::$cachedTerms[$id] = $addTerms;
         }
 
         if (empty($ret[$id]))
@@ -1629,13 +1634,13 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
         ),
         'id' => $object->id,
         'slug' => $object->slug,
+        'parentId' => $object->parent_id,
         'identifier' => $object->identifier,
         'levelOfDescriptionId' => $object->level_of_description_id,
         'createdAt' => arElasticSearchPluginUtil::convertDate($object->created_at),
         'updatedAt' => arElasticSearchPluginUtil::convertDate($object->updated_at),
         'sourceCulture' => $object->source_culture,
         'publicationStatusId' => $object->publication_status_id,
-        'parentId' => $object->parent_id,
         'highlight' => (bool) $object->highlight,
         'digitalIdentifier' => $object->digital_identifier,
         'elasticUpdate' => arElasticSearchPluginUtil::convertDate($update_time)
@@ -1739,7 +1744,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
       $serial['ancestors'] = $ancestorsMap[$serialId];
 
       $collectionRootId = $serial['ancestors'][1];
-      if (!isset($collectionRootCache[$collectionRootId])) {
+      if (!isset(self::$collectionRootCache[$collectionRootId])) {
         $rootSlug = QubitPdo::fetchColumn('SELECT slug FROM slug WHERE object_id=?', array($collectionRootId));
 
         $rootSourceCulture = QubitPdo::fetchColumn( 'SELECT source_culture FROM information_object WHERE id=?',
@@ -1749,14 +1754,14 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
           array('QubitInformationObject'),
           array('fields' => array('title'))
         );
-        $collectionRootCache[$collectionRootId]['rootSlug'] = $rootSlug;
-        $collectionRootCache[$collectionRootId]['rootSourceCulture'] = $rootSourceCulture;
-        $collectionRootCache[$collectionRootId]['i18nFields'] = $i18nFields;
+        self::$collectionRootCache[$collectionRootId]['rootSlug'] = $rootSlug;
+        self::$collectionRootCache[$collectionRootId]['rootSourceCulture'] = $rootSourceCulture;
+        self::$collectionRootCache[$collectionRootId]['i18nFields'] = $i18nFields;
       }
       else {
-        $rootSlug = $collectionRootCache[$collectionRootId]['rootSlug'];
-        $rootSourceCulture = $collectionRootCache[$collectionRootId]['rootSourceCulture'];
-        $i18nFields = $collectionRootCache[$collectionRootId]['i18nFields'];
+        $rootSlug = self::$collectionRootCache[$collectionRootId]['rootSlug'];
+        $rootSourceCulture = self::$collectionRootCache[$collectionRootId]['rootSourceCulture'];
+        $i18nFields = self::$collectionRootCache[$collectionRootId]['i18nFields'];
       }
 
 
@@ -1770,7 +1775,6 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     Creando el árbol del nivel de descripción. 
     */
     $initime = microtime(true);
-    $collectionRootIdCache = [];
     $serialCounter = 0;
     foreach ($serials as $serialId => &$serial)
     {
@@ -1781,7 +1785,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
       $length = sizeof($serial['ancestors']);
       while ($counter < $length){
         $collectionRootId = $serial['ancestors'][$counter];
-        if (!isset($collectionRootIdCache[$collectionRootId])){
+        if (!isset(self::$collectionRootIdCache[$collectionRootId])){
           $rootSlug = QubitPdo::fetchColumn('SELECT slug FROM slug WHERE object_id=?', array($collectionRootId));
           $rootLevelOfDescriptionId = QubitPdo::fetchColumn('SELECT level_of_description_id FROM information_object WHERE id=?', array($collectionRootId));
           $rootSourceCulture = QubitPdo::fetchColumn( 'SELECT source_culture FROM information_object WHERE id=?', array($collectionRootId));
@@ -1791,16 +1795,16 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
             array('fields' => array('title'))
           );
  
-          $collectionRootIdCache[$collectionRootId]['rootSlug'] = $rootSlug;
-          $collectionRootIdCache[$collectionRootId]['rootLevelOfDescriptionId'] = $rootLevelOfDescriptionId;
-          $collectionRootIdCache[$collectionRootId]['rootSourceCulture'] = $rootSourceCulture;
-          $collectionRootIdCache[$collectionRootId]['i18nFields'] = $i18nFields;
+          self::$collectionRootIdCache[$collectionRootId]['rootSlug'] = $rootSlug;
+          self::$collectionRootIdCache[$collectionRootId]['rootLevelOfDescriptionId'] = $rootLevelOfDescriptionId;
+          self::$collectionRootIdCache[$collectionRootId]['rootSourceCulture'] = $rootSourceCulture;
+          self::$collectionRootIdCache[$collectionRootId]['i18nFields'] = $i18nFields;
         }
         else {
-          $rootSlug = $collectionRootIdCache[$collectionRootId]['rootSlug'];
-          $rootLevelOfDescriptionId = $collectionRootIdCache[$collectionRootId]['rootLevelOfDescriptionId'];
-          $rootSourceCulture = $collectionRootIdCache[$collectionRootId]['rootSourceCulture'];
-          $i18nFields = $collectionRootIdCache[$collectionRootId]['i18nFields'];
+          $rootSlug = self::$collectionRootIdCache[$collectionRootId]['rootSlug'];
+          $rootLevelOfDescriptionId = self::$collectionRootIdCache[$collectionRootId]['rootLevelOfDescriptionId'];
+          $rootSourceCulture = self::$collectionRootIdCache[$collectionRootId]['rootSourceCulture'];
+          $i18nFields = self::$collectionRootIdCache[$collectionRootId]['i18nFields'];
         }
 
 
@@ -2477,18 +2481,20 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
     {
       $thisActRights = [];
       $i = 0;
-      foreach ($actRightsMap[$serialId] as $actRight)
-      {
-        if ($actRight->act_id)
+      if (isset($actRightsMap[$serialId])) {
+        foreach ($actRightsMap[$serialId] as $actRight)
         {
-          $thisActRights[$i]['act'] =  QubitTerm::getById($actRight->act_id)->getName();
+          if ($actRight->act_id)
+          {
+            $thisActRights[$i]['act'] =  QubitTerm::getById($actRight->act_id)->getName();
+          }
+
+          $thisActRights[$i]['restriction'] = QubitGrantedRight::getRestrictionString($actRight->restriction);
+          $thisActRights[$i]['startDate'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($actRight->start_date, true);
+          $thisActRights[$i]['endDate'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($actRight->end_date, true);
+
+          $i++;
         }
-
-        $thisActRights[$i]['restriction'] = QubitGrantedRight::getRestrictionString($actRight->restriction);
-        $thisActRights[$i]['startDate'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($actRight->start_date, true);
-        $thisActRights[$i]['endDate'] = arElasticSearchPluginUtil::normalizeDateWithoutMonthOrDay($actRight->end_date, true);
-
-        $i++;
       }
 
       $serial['actRights'] = $thisActRights;
@@ -2504,6 +2510,12 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
       $serial['i18n'] = $i18ns[$id];
    }
 
+   // Xercode -> the fields in each object must be in the same order of single serialize
+
+   foreach ($serials as &$serial ) {
+    self::sortFields($serial);
+   }
+
    if ($cache)
    {
       self::bulkSerializePopulateCache($serials);
@@ -2513,5 +2525,13 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
    {
       return $serials;
    }
+  }
+
+  protected static function sortFields(&$object) {
+    if (!is_array($object)) return;
+    ksort($object);
+    foreach ($object as &$obj) {
+        self::sortFields($obj);
+    }
   }
 }
