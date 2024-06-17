@@ -105,6 +105,8 @@ class QubitCsvImport
 
     // Figure out whether indexing flag should be added to command.
     $commandIndexFlag = ($taskClassName != 'csv:event-import' && $this->indexDuringImport) ? '--index' : '';
+    // XERCODE -> Esto es temporal para la Depo, no hacemos nested en la importación por cada registro
+    $commandIndexFlag = ($taskClassName == 'csv:import') ? '--index' : $commandIndexFlag;
 
     // Figure out whether user option should be added to command
     $commandUser = ($taskClassName == 'csv:import') ? sprintf('--user-id="%s"', sfContext::getInstance()->getUser()->getUserId()) : '';
@@ -134,7 +136,7 @@ class QubitCsvImport
     if (isset($this->parent))
     {
       // Example: php symfony csv:import --default-parent-slug="$sourceName" /tmp/foobar
-      $command = sprintf('php %s %s %s %s %s %s %s %s --quiet --source-name=%s --default-parent-slug=%s %s',
+      $command = sprintf('php -d memory_limit=-1 %s %s %s %s %s %s %s %s --skip-nested-set-record --quiet --source-name=%s --default-parent-slug=%s %s',
         escapeshellarg(sfConfig::get('sf_root_dir').DIRECTORY_SEPARATOR.'symfony'),
         escapeshellarg($taskClassName),
         $commandIndexFlag,
@@ -150,7 +152,7 @@ class QubitCsvImport
     else
     {
       // Example: php symfony csv:import /tmp/foobar
-      $commandTemplate = 'php %s %s %s %s %s %s %s --quiet %s ';
+      $commandTemplate = 'php -d memory_limit=-1 %s %s %s %s %s %s %s --skip-nested-set-record --quiet %s ';
       $commandTemplate .= $sourceNameAllowed ? sprintf('--source-name=%s ', escapeshellarg($csvOrigFileName)) : '';
       $commandTemplate .= ' %s';
 

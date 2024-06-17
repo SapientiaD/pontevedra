@@ -67,6 +67,12 @@ EOF;
         "Don't build the nested set upon import completion."
       ),
       new sfCommandOption(
+        'skip-nested-set-record',
+        null,
+        sfCommandOption::PARAMETER_NONE,
+        "Don't build the nested set for each record."
+      ),
+      new sfCommandOption(
         'index',
         null,
         sfCommandOption::PARAMETER_NONE,
@@ -155,6 +161,7 @@ EOF;
   public function execute($arguments = array(), $options = array())
   {
     parent::execute($arguments, $options);
+    sfContext::createInstance($this->configuration);
 
     $this->validateOptions($options);
 
@@ -1026,13 +1033,32 @@ EOF;
       }
     });
 
-    $import->csv($fh, $skipRows);
+    // XERCODE Save created index for post-import
+    $saveToSearchIndex = $import->csv($fh, $skipRows);
+    $repositoriesToNested = [];
+    foreach ($saveToSearchIndex as $record) {
+      print "Insert record: " . $record . "\n";
+      $informationObject = QubitInformationObject::getById($record);
+      if (!in_array($informationObject->repositoryId, $repositoriesToNested)) {
+        $repositoriesToNested[] = $informationObject->repositoryId;
+      }
+    }
 
     // Rebuild entire nested set for IOs
-    if (!$options['skip-nested-set-build'])
+    if (!$options['skip-nested-set-build'] && count($repositoriesToNested) > 0)
     {
-      $this->updateIosNestedSet();
+      print "Updating nested set\n";
+     // $this->updateIosNestedSet();
+      $this->buildNestedRepository($repositoriesToNested);
     }
+
+    // Create index for import records
+    if (count($repositoriesToNested) > 0) {
+      print "Updating search index\n";
+      $this->indexUpdate($repositoriesToNested);
+    }
+
+
   }
 
   /**
@@ -1093,6 +1119,174 @@ EOF;
       throw $e;
     }
   }
+
+  public function buildNestedRepository($repositories)
+  {
+    $databaseManager = new sfDatabaseManager($this->configuration);
+    $conn = $databaseManager->getDatabase('propel')->getConnection();
+
+    
+    $tree = $children = array();
+
+    foreach ($repositories as $repository)
+    {
+      $tree[$repository] =  array(
+       'id' => 1,
+       'lft' => 1,
+       'rgt' => null,
+       'children' => array()
+      );
+      $this->logSection('depo:build-nested-set', 'Build nested set for repository id: '.$repository.'...');
+
+      $sql = 'SELECT id, parent_id';
+      $sql .= ' FROM information_object';
+      $sql .= ' WHERE repository_id = '.$repository;
+      $sql .= ' ORDER BY parent_id ASC, lft ASC';
+
+      $this->logSection('depo:build-nested-set', 'SQL=>'.$sql);
+
+      foreach ($conn->query($sql, PDO::FETCH_ASSOC) as $item)
+      {
+        // build hash of child rows keyed on parent_id
+        if (isset($children[$repository][$item['parent_id']]))
+        {
+          array_push($children[$repository][$item['parent_id']], $item['id']);
+        }
+        else
+        {
+          $children[$repository][$item['parent_id']] = array($item['id']);
+        }
+
+      }
+
+    // Recursively add child nodes
+      self::addChildren($tree[$repository], $children[$repository], 1);
+    }
+
+    // Crawl tree and build sql statement to update nested set columns
+
+    foreach ($tree as $repoTree)
+    {
+      self::getNsUpdateRows($repoTree);
+    }
+    // Update database
+    $conn->beginTransaction();
+    try
+    {
+      // There seems to be some limit on how many rows we can update with one
+      // exec() statement, so chunk the update rows
+      $incr = 4000;
+      for ($i=0; $i <= count($this->rows); $i+=$incr)
+      {
+        $sql = implode("\n", array_slice($this->rows, $i, $incr));
+        $conn->exec($sql);
+        print "Updating nestedset $i of " . count($this->rows) . "\n";
+      }
+      
+      $sql  = ' SET @maxrgt = (SELECT max(rgt) FROM information_object) + 1 ;';
+      $sql .= ' UPDATE information_object SET lft = 1, rgt = @maxrgt WHERE id = 1';
+      $conn->exec($sql);
+      $conn->commit();
+    }
+    catch (PDOException $e)
+    {
+      $conn->rollback();
+      throw new sfException($e);
+    }
+
+     // endforeach
+
+    $this->logSection('depo:build-nested-set', 'Done!');
+  }
+    
+    
+  protected function addChildren(&$node, $children, $lft)
+  {
+    $width = 2;
+
+    if (isset($children[$node['id']]))
+    {
+      $lft++;
+      foreach ($children[$node['id']] as $id)
+      {
+        $child = array('id' => $id, 'lft' => $lft, 'rgt' => null, 'children' => array());
+
+        $w0 = self::addChildren($child, $children, $lft);
+        $lft += $w0;
+        $width += $w0;
+
+        array_push($node['children'], $child);
+      }
+    }
+
+    $node['rgt'] = $node['lft'] + $width - 1;
+
+    return $width;
+  }
+
+  protected function getNsUpdateRows($node)
+  {
+    $str  = 'UPDATE information_object';
+    $str .= ' SET lft = '.$node['lft'];
+    $str .= ', rgt = '.$node['rgt'];
+    $str .= ' WHERE id = '.$node['id'].";";
+    $this->rows[$str] = $str;
+
+    if (0 < count($node['children']))
+    {
+      foreach ($node['children'] as $child)
+      {
+        self::getNsUpdateRows($child);
+      }
+    }
+  }
+
+
+  protected function indexUpdate($repositories) {
+
+    $databaseManager = new sfDatabaseManager($this->configuration);
+    $conn = $databaseManager->getDatabase('propel')->getConnection();
+
+    foreach ($repositories as $repository) {
+      $sql = 'SELECT id';
+      $sql .= ' FROM information_object';
+      $sql .= ' WHERE repository_id = '. $repository;
+      $sql .= ' ORDER BY parent_id ASC, lft ASC';
+      $this->logSection('propel-depo', 'SQL=>'.$sql);
+
+
+      /* Obtener todos los informationObject */
+      $informationObjectIds = [];
+      $this->logSection('update-Information-Object', 'Getting document IDs');
+      foreach ($conn->query($sql, PDO::FETCH_ASSOC) as $item)
+      {
+        $informationObjectIds[] = $item['id'];
+      }
+
+      /* Serializarlos */
+      $this->logSection('update-Information-Object', sprintf('Serializing %d documents', count($informationObjectIds)));
+      $serializedInformationObjects = arElasticSearchInformationObjectPdo::bulkSerialize($informationObjectIds);
+
+      /* Indexarlos */
+      $this->logSection('update-Information-Object', sprintf('Indexing %d documents', count($serializedInformationObjects)));
+      $i = 0;
+      $searchInstance = QubitSearch::getInstance();
+      foreach ($serializedInformationObjects as $serializedInformationObject)
+      {
+        // var_dump($serializedInformationObject);
+
+        $searchInstance->addDocument($serializedInformationObject, 'QubitInformationObject');
+        $i++;
+        if ((count($serializedInformationObjects) < 1000 && $i % 10 == 0 ) || $i % 1000 == 0) {
+          print "Updating index $i of " . count($serializedInformationObjects) . "\n";
+        }
+      }
+    }
+  }
+
+
+
+
 }
 
 function array_search_case_insensitive($search, $array)

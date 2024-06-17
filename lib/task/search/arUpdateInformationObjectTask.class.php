@@ -118,14 +118,16 @@ EOF;
 
         /* Indexarlos */
         $this->logSection('update-Information-Object', sprintf('Indexing %d documents', count($serializedInformationObjects)));
+        $searchInstance = QubitSearch::getInstance();
         foreach ($serializedInformationObjects as $serializedInformationObject)
         {
           // var_dump($serializedInformationObject);
-
-          QubitSearch::getInstance()->addDocument($serializedInformationObject, 'QubitInformationObject');
+          $searchInstance->addDocument($serializedInformationObject, 'QubitInformationObject');
           $this->logSection('update-Information-Object', $serializedInformationObject['identifier'].' ['.$serializedInformationObject['id']. '] has been updated ('.$timer->elapsed().' seg - '.$i.'/'.$total.')');
+  
           $i++;
         }
+        $this->logSection('update-Information-Object', 'End of index');
     }
 
     if ($options['parent-slug'] || $options['parent-id'])
