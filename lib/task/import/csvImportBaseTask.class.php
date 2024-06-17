@@ -26,6 +26,8 @@
  */
 abstract class csvImportBaseTask extends arBaseTask
 {
+
+  protected static $physicalObjectCache = [];
   /**
    * @see sfTask
    */
@@ -367,10 +369,19 @@ abstract class csvImportBaseTask extends arBaseTask
           $physicalObjectTypeId = $newTerm->id;
         }
 
-        $container = $self->createOrFetchPhysicalObject($name, $location, $physicalObjectTypeId);
+        $physicalObjectKey = implode('--', [$name, $location, $physicalObjectTypeId]);
+        $containerId = 0;
+        if (isset(self::$physicalObjectCache[$physicalObjectKey])) {
+          $containerId = self::$physicalObjectCache[$physicalObjectKey];
+        }
+        else {
+          $container = $self->createOrFetchPhysicalObject($name, $location, $physicalObjectTypeId);
+          $containerId = $container->id;
+          self::$physicalObjectCache[$physicalObjectKey] = $containerId;
+        }
 
         // Associate container with information object
-        $self->createRelation($container->id, $self->object->id, QubitTerm::HAS_PHYSICAL_OBJECT_ID);
+        $self->createRelation($containerId, $self->object->id, QubitTerm::HAS_PHYSICAL_OBJECT_ID);
       }
     }
   }

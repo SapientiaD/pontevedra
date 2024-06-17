@@ -76,7 +76,13 @@ EOF;
         'index',
         null,
         sfCommandOption::PARAMETER_NONE,
-        "Index for search during import."
+        "Index for search when import finished."
+      ),
+      new sfCommandOption(
+        'index-record',
+        null,
+        sfCommandOption::PARAMETER_NONE,
+        "Index each record for search during import."
       ),
       new sfCommandOption(
         'update',
@@ -986,7 +992,7 @@ EOF;
       }
     ));
 
-    $import->searchIndexingDisabled = ($options['index']) ? false : true;
+    $import->searchIndexingDisabled = ($options['index-record']) ? false : true;
 
     // Disable nested set update per row
     $import->disableNestedSetUpdating = true;
@@ -1263,6 +1269,7 @@ EOF;
         $informationObjectIds[] = $item['id'];
       }
 
+
       /* Serializarlos */
       $this->logSection('update-Information-Object', sprintf('Serializing %d documents', count($informationObjectIds)));
       $serializedInformationObjects = arElasticSearchInformationObjectPdo::bulkSerialize($informationObjectIds);
@@ -1275,19 +1282,53 @@ EOF;
       {
         // var_dump($serializedInformationObject);
 
-        $searchInstance->addDocument($serializedInformationObject, 'QubitInformationObject');
         $i++;
+        if ($i == count($serializedInformationObjects)) {
+          $node = new arElasticSearchInformationObjectPdo($serializedInformationObject['id']);
+          QubitSearch::getInstance()->addDocument($node->serialize(), 'QubitInformationObject');
+          $f = fopen('resultbulk.txt', 'w');
+          fprintf($f, '%s', print_r($serializedInformationObject, true));
+          fclose($f);
+          $f = fopen('resultsingle.txt', 'w');
+          $ns = $node->serialize();
+          fprintf($f, '%s', print_r($ns, true));
+          fclose($f);
+
+          $f = fopen('resultstruct.txt', 'w');
+          fprintf($f, '%s', self::getStruct($ns));
+          fclose($f);
+
+
+        }
+
+        $searchInstance->addDocument($serializedInformationObject, 'QubitInformationObject');
+
         if ((count($serializedInformationObjects) < 1000 && $i % 10 == 0 ) || $i % 1000 == 0) {
           print "Updating index $i of " . count($serializedInformationObjects) . "\n";
         }
       }
+      $searchInstance->flushBatch();
     }
   }
 
-
-
+  protected static function getStruct($ns) {
+    $result = '';
+    foreach ($ns as $k => $v) {
+      if (is_array($v)) {
+        $result .= "'$k'" . ' => [' . self::getStruct($v) . '],';
+      }
+      else {
+        $result .= "'$k'" . ',';
+      }
+    }
+    return $result;
+  }
+  
 
 }
+
+
+
 
 function array_search_case_insensitive($search, $array)
 {

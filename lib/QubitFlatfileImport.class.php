@@ -548,8 +548,11 @@ class QubitFlatfileImport
     $timerStarted = false;
 
     // import each row
+    $i = 1;
     while ($item = fgetcsv($fh, 60000))
     {
+      print("===================> Import element $i\n");
+      $i++;
       if ($this->status['rows'] >= $skipRows)
       {
         // Skip blank rows, but keep track of rows parsed
