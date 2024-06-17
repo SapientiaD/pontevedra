@@ -27,8 +27,9 @@ class depoCheckDigitalizedObjectsSoapTask extends sfBaseTask
       new sfCommandOption('update', null, sfCommandOption::PARAMETER_OPTIONAL, 'Check in digitalized table objects allready are digitalized'),
       new sfCommandOption('total', null, sfCommandOption::PARAMETER_OPTIONAL, 'Total of information objects queried'),
       new sfCommandOption('fromId', null, sfCommandOption::PARAMETER_OPTIONAL, 'Search from the ID'),
-      new sfCommandOption('slug', null, sfCommandOption::PARAMETER_OPTIONAL, 'Check one specific object form slug'), 
-      new sfCommandOption('search', null, sfCommandOption::PARAMETER_OPTIONAL, 'Check the objects in search index'),
+      new sfCommandOption('parent-slug', null, sfCommandOption::PARAMETER_OPTIONAL, 'Update all records with parent with slug'), 
+      new sfCommandOption('repository-slug', null, sfCommandOption::PARAMETER_OPTIONAL, 'Update all records in the repository'), 
+      new sfCommandOption('slug', null, sfCommandOption::PARAMETER_OPTIONAL, 'Check one specific object form slug'), new sfCommandOption('search', null, sfCommandOption::PARAMETER_OPTIONAL, 'Check the objects in search index'),
     ));
 
     $this->namespace = 'depo';
@@ -86,7 +87,124 @@ EOF;
         return 1;
     }
 
-    if ($options['update']){
+
+    if ($options['repository-slug']) {
+        $databaseManager = new sfDatabaseManager($this->configuration);
+        $conn = $databaseManager->getDatabase('propel')->getConnection();
+
+        $this->logSection('depo-check-digitalized-objects', "Search for repository: " . $options['repository-slug']);
+        $sql = "select id from repository where id = (select object_id from slug where slug = ?)";
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([$options['repository-slug']]);
+        $repository = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$repository) {
+            $this->logSection('depo-check-digitalized-objects', "Repository don't exists");
+            return;
+        }
+
+        
+        $this->logSection('depo-check-digitalized-objects', "Updating: " . $repository['id']);
+        $sqlCount = 'select count(*) as total from information_object where repository_id = ?';
+        $stmt = $conn->prepare($sqlCount);
+        $stmt->execute([
+            $repository['id']
+        ]);
+        $total = ($result = $stmt->fetch(PDO::FETCH_ASSOC)) ? $result['total'] : 0;
+        if ($total == 0) {
+            $this->logSection('depo-check-digitalized-objects', "No records found");
+            return;
+        }
+        
+        $this->logSection('depo-check-digitalized-objects', "Check digitalized for $total records");
+        $sql = 'select id, digital_identifier from information_object where repository_id = ? ';
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([
+            $repository['id']
+        ]);
+
+        $count = 0;
+        while ($io = $stmt->fetch(PDO::FETCH_OBJ)) {
+            $count++;
+            if (strlen($io->digital_identifier) == 0) continue;
+            $digitalized = $this->identifierDigitalized($io->digital_identifier);
+           
+            $this->logSection('depo-check-digitalized-objects', 
+                "[$count / $total] Object " . $io->id . ' (' . $io->digital_identifier . ')' .
+                ' => ' . ($digitalized ? 'digitalized' : 'not digitalized')
+            );
+
+            $iobj = QubitInformationObject::getById($io->id);
+            if ($iobj != null) {
+                if ($digitalized) 
+                    $this->insertDigitalized($iobj);
+                else
+                    $this->deleteDigitalized($iobj);
+            }
+        }
+
+        $this->logSection('depo-check-digitalized-objects', 'Done!');
+    }
+    else if ($options['parent-slug']) {
+        $databaseManager = new sfDatabaseManager($this->configuration);
+        $conn = $databaseManager->getDatabase('propel')->getConnection();
+
+        $this->logSection('depo-check-digitalized-objects', "Search for object: " . $options['parent-slug']);
+        $sql = "select id, repository_id, lft, rgt from information_object where id = (select object_id from slug where slug = ?)";
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([$options['parent-slug']]);
+        $parent = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$parent) {
+            $this->logSection('depo-check-digitalized-objects', "Parent don't exists");
+            return;
+        }
+
+        
+        $this->logSection('depo-check-digitalized-objects', "Updating: " . $parent['id']);
+        $sqlCount = 'select count(*) as total from information_object where repository_id = ? and lft >= ? and rgt <= ?';
+        $stmt = $conn->prepare($sqlCount);
+        $stmt->execute([
+            $parent['repository_id'],
+            $parent['lft'],
+            $parent['rgt']
+        ]);
+        $total = ($result = $stmt->fetch(PDO::FETCH_ASSOC)) ? $result['total'] : 0;
+        if ($total == 0) {
+            $this->logSection('depo-check-digitalized-objects', "No records found");
+            return;
+        }
+        
+        $this->logSection('depo-check-digitalized-objects', "Check digitalized for $total records");
+        $sql = 'select id, digital_identifier from information_object where repository_id = ? and lft >= ? and rgt <= ?';
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([
+            $parent['repository_id'],
+            $parent['lft'],
+            $parent['rgt']
+        ]);
+
+        $count = 0;
+        while ($io = $stmt->fetch(PDO::FETCH_OBJ)) {
+            $count++;
+            if (strlen($io->digital_identifier) == 0) continue;
+            $digitalized = $this->identifierDigitalized($io->digital_identifier);
+           
+            $this->logSection('depo-check-digitalized-objects', 
+                "[$count / $total] Object " . $io->id . ' (' . $io->digital_identifier . ')' .
+                ' => ' . ($digitalized ? 'digitalized' : 'not digitalized')
+            );
+
+            $iobj = QubitInformationObject::getById($io->id);
+            if ($iobj != null) {
+                if ($digitalized) 
+                    $this->insertDigitalized($iobj);
+                else
+                    $this->deleteDigitalized($iobj);
+            }
+        }
+
+        $this->logSection('depo-check-digitalized-objects', 'Done!');
+    }
+    else if ($options['update']){
     // Comprueba los documentos que constaban como digitalizados
 
         $sql = "SELECT id FROM digitalized ";
@@ -124,7 +242,7 @@ EOF;
            $total = 100;
         }
 
-            $sql = "SELECT id, digital_identifier FROM information_object WHERE";
+            $sql = "SELECT id, digital_identifier FROM information_object io WHERE 1 ";
 
         if ($options['fromId'])
         {
@@ -184,41 +302,46 @@ EOF;
   public function identifierDigitalized($identifier)
   {
    $sClient = new SoapClientDepo();
-   $params = array(
-                    'arg0' => $identifier,
-                    'arg1' => 'Miniatura'
-        );
-
-
     try {
-        $response = $sClient->leerFondo($params);
+        $response = $sClient->leerFondo($identifier);
     } catch (Exception $ex) {
         $this->logSection('depo-check-digitalized-objects', $ex);
         return false;
     }
-
-    if (isset($response->return))
-    {
-        return true;
-    } else {
-        return false;
-    }
-
+    return isset($response->return);
   }
 
     public function deleteDigitalized($informationObject)
     {
-        $sql = "DELETE FROM digitalized where id=" . $informationObject->id;
-        $this->logSection('depo-check-digitalized-objects', 'Deleted [' . $informationObject->digitalIdentifier . '] id=>' . $informationObject->id);
-        $this->conn->exec($sql);
-        arElasticSearchInformationObject::update($informationObject);
+        $databaseManager = new sfDatabaseManager($this->configuration);
+        $conn = $databaseManager->getDatabase('propel')->getConnection();
+
+        $sql = "select id from digitalized where id = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([$informationObject->id]);
+        if ($stmt->fetch(PDO::FETCH_ASSOC)) {
+            $sql = 'DELETE FROM digitalized where id = ?';
+            $this->logSection('depo-check-digitalized-objects', 'Deleted [' . $informationObject->digitalIdentifier . '] id=>' . $informationObject->id);
+            $stmt = $conn->prepare($sql);
+            $stmt->execute([$informationObject->id]);
+            arElasticSearchInformationObject::update($informationObject);
+        }
     }
 
     public function insertDigitalized($informationObject)
     {
-        $sql = "INSERT INTO digitalized (id) VALUES (" . $informationObject->id . ")";
-        $this->logSection('depo-check-digitalized-objects', 'Saved [' . $informationObject->digitalIdentifier . '] id=>' . $informationObject->id);
-        $this->conn->exec($sql);
-        arElasticSearchInformationObject::update($informationObject);
+        $databaseManager = new sfDatabaseManager($this->configuration);
+        $conn = $databaseManager->getDatabase('propel')->getConnection();
+
+        $sql = "select id from digitalized where id = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([$informationObject->id]);
+        if (!$stmt->fetch(PDO::FETCH_ASSOC)) {
+            $sql = 'INSERT INTO digitalized (id) VALUES (?)';
+            $this->logSection('depo-check-digitalized-objects', 'Saved [' . $informationObject->digitalIdentifier . '] id=>' . $informationObject->id);
+            $stmt = $conn->prepare($sql);
+            $stmt->execute([$informationObject->id]);
+            arElasticSearchInformationObject::update($informationObject);
+        }
     }
 }
