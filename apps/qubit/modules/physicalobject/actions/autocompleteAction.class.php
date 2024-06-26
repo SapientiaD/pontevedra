@@ -32,7 +32,7 @@ class PhysicalObjectAutocompleteAction extends sfAction
     }
 
     $criteria = new Criteria;
-    $criteria->addJoin(QubitPhysicalObject::ID, QubitPhysicalObjectI18n::ID);
+   /* $criteria->addJoin(QubitPhysicalObject::ID, QubitPhysicalObjectI18n::ID);
     $criteria->add(QubitPhysicalObjectI18n::CULTURE, $this->context->user->getCulture());
 
     if (sfConfig::get('app_markdown_enabled', true))
@@ -45,9 +45,9 @@ class PhysicalObjectAutocompleteAction extends sfAction
     }
 
     $criteria->addAscendingOrderByColumn('LENGTH('.QubitPhysicalObjectI18n::NAME.')');
-    $criteria->addAscendingOrderByColumn(QubitPhysicalObjectI18n::NAME);
+    $criteria->addAscendingOrderByColumn(QubitPhysicalObjectI18n::NAME);*/
 
-
+    $criteria->add(QubitPhysicalObject::PHYSICAL_IDENTIFIER, "%$request->query%", Criteria::LIKE);
     $this->pager = new QubitPager('QubitPhysicalObject');
     $this->pager->setCriteria($criteria);
     $this->pager->setMaxPerPage($request->limit);

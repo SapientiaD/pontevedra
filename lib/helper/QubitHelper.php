@@ -333,7 +333,7 @@ function render_treeview_node($item, array $classes = array(), array $options = 
     }
     else if ($rawItem instanceof QubitPhysicalObject)
     {
-      $node .= link_to(render_title($item . " - " . $item->type), array($item, 'module' => 'physicalobject', 'action' => 'index'));
+      $node .= link_to(render_title($item->type . " - " . $item), array($item, 'module' => 'physicalobject', 'action' => 'index'));
     }
 
     else if ($rawItem instanceof QubitTerm)
