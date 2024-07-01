@@ -24,6 +24,8 @@
  */
 class arUpdateInformationObjectTask extends sfBaseTask
 {
+  const
+    MAX_BULK_SERIALIZE_RECORDS = 5000;
   protected function configure()
   {
     $this->addOptions(array(
@@ -43,6 +45,27 @@ class arUpdateInformationObjectTask extends sfBaseTask
     $this->detailedDescription = <<<EOF
 Updates the search index of one information object document"
 EOF;
+  }
+
+  protected function serializeRecords($informationObjectIds, $current, $total, $timer) {
+        /* Serializarlos */
+      $this->logSection('update-Information-Object', sprintf('Serializing %d documents', count($informationObjectIds)));
+      $serializedInformationObjects = arElasticSearchInformationObjectPdo::bulkSerialize($informationObjectIds);
+
+      /* Indexarlos */
+      $this->logSection('update-Information-Object', sprintf('Indexing %d documents', count($serializedInformationObjects)));
+      $searchInstance = QubitSearch::getInstance();
+      foreach ($serializedInformationObjects as $serializedInformationObject)
+      {
+        // var_dump($serializedInformationObject);
+        $searchInstance->addDocument($serializedInformationObject, 'QubitInformationObject');
+        $this->logSection('update-Information-Object', $serializedInformationObject['identifier'].' ['.$serializedInformationObject['id']. '] has been updated ('.$timer->elapsed().' seg - '.$current.'/'.$total.')');
+
+        $current++;
+      }
+
+      return $current;
+        
   }
 
   public function execute($arguments = array(), $options = array())
@@ -102,31 +125,21 @@ EOF;
         $sql2 .= ' WHERE repository_id = ?';
 
         $total = QubitPdo::fetchColumn($sql2, array($result['id']));
-        $i=1;
+        $current = 1;
 
         /* Obtener todos los informationObject */
         $informationObjectIds = [];
         $this->logSection('update-Information-Object', 'Getting document IDs');
+        $bulkCount = 1;
         foreach ($conn->query($sql, PDO::FETCH_ASSOC) as $item)
         {
           $informationObjectIds[] = $item['id'];
+          if ($bulkCount++ % self::MAX_BULK_SERIALIZE_RECORDS == 0) {
+            $current = $this->serializeRecords($informationObjectIds, $current, $total, $timer);    
+            $informationObjectIds = [];
+          }
         }
-
-        /* Serializarlos */
-        $this->logSection('update-Information-Object', sprintf('Serializing %d documents', count($informationObjectIds)));
-        $serializedInformationObjects = arElasticSearchInformationObjectPdo::bulkSerialize($informationObjectIds);
-
-        /* Indexarlos */
-        $this->logSection('update-Information-Object', sprintf('Indexing %d documents', count($serializedInformationObjects)));
-        $searchInstance = QubitSearch::getInstance();
-        foreach ($serializedInformationObjects as $serializedInformationObject)
-        {
-          // var_dump($serializedInformationObject);
-          $searchInstance->addDocument($serializedInformationObject, 'QubitInformationObject');
-          $this->logSection('update-Information-Object', $serializedInformationObject['identifier'].' ['.$serializedInformationObject['id']. '] has been updated ('.$timer->elapsed().' seg - '.$i.'/'.$total.')');
-  
-          $i++;
-        }
+        $current = $this->serializeRecords($informationObjectIds, $current, $total, $timer);
         $this->logSection('update-Information-Object', 'End of index');
     }
 
