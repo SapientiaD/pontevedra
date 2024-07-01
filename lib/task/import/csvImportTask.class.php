@@ -26,6 +26,9 @@
  */
 class csvImportTask extends csvImportBaseTask
 {
+    const 
+    MAX_BULK_SERIALIZE_RECORDS = 20000;
+  
     protected $namespace        = 'csv';
     protected $name             = 'import';
     protected $briefDescription = 'Import csv information object data';
@@ -1248,28 +1251,7 @@ EOF;
   }
 
 
-  protected function indexUpdate($repositories) {
-
-    $databaseManager = new sfDatabaseManager($this->configuration);
-    $conn = $databaseManager->getDatabase('propel')->getConnection();
-
-    foreach ($repositories as $repository) {
-      $sql = 'SELECT id';
-      $sql .= ' FROM information_object';
-      $sql .= ' WHERE repository_id = '. $repository;
-      $sql .= ' ORDER BY parent_id ASC, lft ASC';
-      $this->logSection('propel-depo', 'SQL=>'.$sql);
-
-
-      /* Obtener todos los informationObject */
-      $informationObjectIds = [];
-      $this->logSection('update-Information-Object', 'Getting document IDs');
-      foreach ($conn->query($sql, PDO::FETCH_ASSOC) as $item)
-      {
-        $informationObjectIds[] = $item['id'];
-      }
-
-
+  protected function serializeRecords($informationObjectIds, $current) {
       /* Serializarlos */
       $this->logSection('update-Information-Object', sprintf('Serializing %d documents', count($informationObjectIds)));
       $serializedInformationObjects = arElasticSearchInformationObjectPdo::bulkSerialize($informationObjectIds);
@@ -1308,6 +1290,43 @@ EOF;
         }
       }
       $searchInstance->flushBatch();
+
+    return $current + $i;
+      
+  }
+
+
+  protected function indexUpdate($repositories) {
+
+    $databaseManager = new sfDatabaseManager($this->configuration);
+    $conn = $databaseManager->getDatabase('propel')->getConnection();
+
+    foreach ($repositories as $repository) {
+      $sql = 'SELECT id';
+      $sql .= ' FROM information_object';
+      $sql .= ' WHERE repository_id = '. $repository;
+      $sql .= ' ORDER BY parent_id ASC, lft ASC';
+      $this->logSection('propel-depo', 'SQL=>'.$sql);
+
+
+      /* Obtener todos los informationObject */
+
+      $current = 1;
+
+      /* Obtener todos los informationObject */
+      $informationObjectIds = [];
+      $this->logSection('update-Information-Object', 'Getting document IDs');
+      $bulkCount = 1;
+      foreach ($conn->query($sql, PDO::FETCH_ASSOC) as $item)
+      {
+        $informationObjectIds[] = $item['id'];
+        if ($bulkCount++ % self::MAX_BULK_SERIALIZE_RECORDS == 0) {
+          $current = $this->serializeRecords($informationObjectIds, $current);    
+          $informationObjectIds = [];
+        }
+      }
+      $current = $this->serializeRecords($informationObjectIds, $current);
+
     }
   }
 
