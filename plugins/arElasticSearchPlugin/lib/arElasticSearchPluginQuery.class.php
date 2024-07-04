@@ -302,9 +302,12 @@ class arElasticSearchPluginQuery
 
         break;
 
-      case 'title':
-      case 'scopeAndContent':
-      case 'extentAndMedium':
+      case 'physical_identifier':
+        $fields = array($field => 1);
+
+        break;
+  
+
       case 'authorizedFormOfName':
         if ($archivalStandard == 'loan')
         {
@@ -312,16 +315,7 @@ class arElasticSearchPluginQuery
 
           break;
         }
-      case 'physical_identifier':
-        $fields = array($field => 1);
 
-        break;
-
-      case 'datesOfExistence':
-      case 'history':
-      case 'legalStatus':
-      case 'generalContext':
-      case 'institutionResponsibleIdentifier':
       case 'digitalIdentifier':
         if ($archivalStandard == 'loan')
         {
@@ -329,6 +323,15 @@ class arElasticSearchPluginQuery
 
           break;
         }
+
+      case 'datesOfExistence':
+      case 'history':
+      case 'legalStatus':
+      case 'generalContext':
+      case 'institutionResponsibleIdentifier':
+      case 'title':
+      case 'scopeAndContent':
+      case 'extentAndMedium':
       case 'sources':
       case 'places':
         $fields = array('i18n.%s.'.$field => 1);
