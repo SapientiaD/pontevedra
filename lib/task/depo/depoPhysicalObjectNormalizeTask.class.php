@@ -305,7 +305,7 @@ EOF;
   }
 
   private function FixTerms() {
-    $storages = ['Depósito', 'Edificio', 'Planta', 'Compacto', 'Estante', 'Uno nuevo'];
+    $storages = ['Depósito', 'Edificio', 'Planta', 'Compacto', 'Estante'];
 
     foreach ($storages as $storage) {
       $sql = "select term.id from term left join term_i18n tin on tin.id = term.id  where term.taxonomy_id  = ? and tin.culture = ? and tin.name = ?";
