@@ -792,6 +792,9 @@ class QubitFlatfileImport
       {
         $this->object->disableNestedSetUpdating = $this->disableNestedSetUpdating;
       }
+      if (property_exists(get_class($this->object), 'disableNestedSetOnImport')) {
+        $this->object->disableNestedSetOnImport = $this->disableNestedSetUpdating;
+      }
     }
     else
     {

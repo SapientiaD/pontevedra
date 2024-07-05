@@ -1647,11 +1647,11 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
       ];
       if (++$recordCount % 10000 == 0) {
         $interval = intval(microtime(true) - $iniTime);
-        print "[$interval]Processing $recordCount record of " . count($objectIds) . "\n";
+        //print "[$interval]Processing $recordCount record of " . count($objectIds) . "\n";
       }
       if ($recordCount == count($objectIds)) {
         $interval = intval(microtime(true) - $iniTime);
-        print "[$interval]Processing $recordCount record of " . count($objectIds) . "\n";
+       // print "[$interval]Processing $recordCount record of " . count($objectIds) . "\n";
       }
     }
 

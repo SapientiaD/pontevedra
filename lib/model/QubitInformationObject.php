@@ -36,6 +36,8 @@ class QubitInformationObject extends BaseInformationObject
   public
     // Allow per-object disabling of nested set updating during bulk imports
     $disableNestedSetUpdating = false,
+    // Allow per-object disabling of nested set when import records
+    $disableNestedSetOnImport = false,
     // Flag for updating search index on save
     $indexOnSave = true;
 
@@ -374,14 +376,14 @@ class QubitInformationObject extends BaseInformationObject
       $this->slug = QubitSlug::slugify($this->__get('title', array('sourceCulture' => true)) . "-" . $this->digitalIdentifier);
     }
 
-    //$this->disableNestedSetUpdating = true;
+    $this->disableNestedSetUpdating = true;
 
     parent::insert($connection);
 
     try
     {
-      // XERCODE update nested set sólo cuando es necesario, no en importaciones. Esto es temporal.
-      if (!$this->disableNestedSetUpdating) $this->updateNestedSetAfterInsert();
+      // XERCODE update nested set sólo cuando es necesario, no en importaciones, que se hace al final. Esto es temporal.
+      if (!$this->disableNestedSetOnImport) $this->updateNestedSetAfterInsert();
     }
     catch (Exception $exc)
     {

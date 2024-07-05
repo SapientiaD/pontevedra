@@ -102,6 +102,7 @@ abstract class arElasticSearchModelBase
 
   protected static function log($message)
   {
+    if (in_array(php_sapi_name(), ['cgi-fcgi', 'cli-server', 'fpm-fcgi'], true)) return;
     if (!empty($this))
     {
       return $this->instanceLog($message);
