@@ -379,15 +379,15 @@ class PhysicalObjectEditAction extends DefaultEditAction
 
         if ($value == 0)
         {
-          $termId = 15043640;
+          $termId = QubitTerm::PHYSICAL_PRESERVATION_IN_PROGRESS; // In preservation process
         }
         elseif ($value == 1)
         {
-          $termId = 15043639;
+          $termId = QubitTerm::PHYSICAL_PRESERVATION_NOT_PRESERVED; // Not preserved
         }
         elseif ($value == 2)
         {
-          $termId = 15043641;
+          $termId = QubitTerm::PHYSICAL_PRESERVATION_PRESERVED; // Preserved
         }
 
         $this->resource->physicalPreservationStatusId = $termId;
@@ -400,15 +400,15 @@ class PhysicalObjectEditAction extends DefaultEditAction
 
         if ($value == 0)
         {
-          $termId = 15043643;
+          $termId = QubitTerm::DIGITAL_PRESERVATION_IN_PROGRESS; // In preservation process
         }
         elseif ($value == 1)
         {
-          $termId = 15043642;
+          $termId = QubitTerm::DIGITAL_PRESERVATION_NOT_PRESERVED; // Not preserved
         }
         elseif ($value == 2)
         {
-          $termId = 15043644;
+          $termId = QubitTerm::DIGITAL_PRESERVATION_PRESERVED; // Preserved
         }
 
         $this->resource->digitalPreservationStatusId = $termId;
@@ -421,15 +421,15 @@ class PhysicalObjectEditAction extends DefaultEditAction
 
         if ($value == 0)
         {
-          $termId = 15043647;
+          $termId = QubitTerm::DIGITAL_STATUS_DIGITALIZED; // Digitalized
         }
         elseif ($value == 1)
         {
-          $termId = 15043646;
+          $termId = QubitTerm::DIGITAL_STATUS_IN_PROGRESS; // In Digitalized process
         }
         elseif ($value == 2)
         {
-          $termId = 15043645;
+          $termId = QubitTerm::DIGITAL_STATUS_NOT_DIGITALIZED; // Not digitalized
         }
 
         $this->resource->digitalStatusId = $termId;

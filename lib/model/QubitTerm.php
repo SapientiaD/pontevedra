@@ -208,7 +208,20 @@ class QubitTerm extends BaseTerm
     // Job statuses
     JOB_STATUS_IN_PROGRESS_ID = 12596943,
     JOB_STATUS_COMPLETED_ID = 12596944,
-    JOB_STATUS_ERROR_ID = 12596945;
+    JOB_STATUS_ERROR_ID = 12596945, 
+    
+    // Preservation statuses
+    DIGITAL_PRESERVATION_IN_PROGRESS = 15043643, // In preservation process
+    DIGITAL_PRESERVATION_NOT_PRESERVED =15043642, // Not preserved
+    DIGITAL_PRESERVATION_PRESERVED = 15043644,
+    PHYSICAL_PRESERVATION_IN_PROGRESS = 15043640, // In preservation process
+    PHYSICAL_PRESERVATION_NOT_PRESERVED = 15043639, // Not preserved
+    PHYSICAL_PRESERVATION_PRESERVED = 15043641, // Preserved
+    DIGITAL_STATUS_DIGITALIZED = 15043647, // Digitalized
+    DIGITAL_STATUS_IN_PROGRESS = 15043646, // In Digitalized process
+    DIGITAL_STATUS_NOT_DIGITALIZED = 15043645 // Not digitalized
+
+    ;
 
   public static function isProtected($id)
   {
