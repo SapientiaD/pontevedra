@@ -24,6 +24,7 @@ class QubitPhysicalObject extends BasePhysicalObject
 
   public
     $disableNestedSetUpdating = false,
+    $disableNestedSetOnImport = false,
     $indexOnSave              = false;
 
   /**
@@ -49,13 +50,153 @@ class QubitPhysicalObject extends BasePhysicalObject
       $this->physicalIdentifier = self::generatePhysicalIdentifier($incrementCounter = true, $repositoryId = $this->repository->id);
     }
 
+    if (!$this->repositoryId)
+    {
+      $this->repositoryId = $this->getRepositoryIdByParent();
+    }
+
     if (!isset($this->slug))
     {
       $this->slug = QubitSlug::slugify($this->__get('name', array('sourceCulture' => true)));
     }
 
-    return parent::insert($connection);
+    $this->disableNestedSetUpdating = true;
+    parent::insert($connection);
+
+    try
+    {
+      // XERCODE update nested set sólo cuando es necesario, no en importaciones, que se hace al final. Esto es temporal.
+      if (!$this->disableNestedSetOnImport) $this->updateNestedSetAfterInsert();
+    }
+    catch (Exception $exc)
+    {
+      throw new sfException("ERROR AL ACTUALIZAR NESTED SET DE ID:" . $this->id . "\n" . $exc);
+    }
+
+    return $this;
   }
+
+  /************************/
+  /* Update nested set always after insert a children as the last right sibling */
+  private function updateNestedSetAfterInsert()
+  {
+    $conn = Propel::getConnection();
+
+    if ($this->id != QubitPhysicalObject::ROOT_ID)
+    {
+      $parent = QubitPhysicalObject::getById($this->parentId);
+
+      $conn->beginTransaction();
+
+      try
+      {
+        $sql  = ' UPDATE physical_object ';
+        $sql .= ' SET lft = lft + 2';
+        $sql .= ' WHERE lft >= ' . $parent->rgt;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE physical_object ';
+        $sql .= ' SET rgt = rgt + 2';
+        $sql .= ' WHERE rgt >= ' . $parent->rgt;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE physical_object ';
+        $sql .= ' SET lft = ' . $parent->rgt;
+        $sql .= ' , rgt = lft + 1 ';
+        $sql .= ' WHERE id = '.$this->id;
+        $conn->exec($sql);
+
+        /**
+         * maxrgt es el máximo valor de rgt + 1, el id = 1 es padre de todos
+         * maxrgt_repo es el máximo valor de rgt +1, dentro del repositorio donde se está actualizando
+         * actual_maxrgt es el valor rgt del padre de todos (id = 1)
+         * Sólo es necesario actualizar cuando el maxrgt_repo sea mayor o igual que actual_maxrgt
+         */
+        $sql  = ' SET @maxrgt_po = (SELECT max(rgt) FROM physical_object WHERE id <> 1) + 1 ;';
+        $sql .= ' SET @maxrgt_repo_po = (SELECT max(rgt) FROM physical_object WHERE id <> 1 AND repository_id = ' . $this->repositoryId . ' );';
+        $sql .= ' SET @actual_maxrgt_po = (SELECT rgt FROM physical_object WHERE id=1);';
+        $sql .= ' UPDATE physical_object SET rgt = @maxrgt_po WHERE id = 1 AND @actual_maxrgt_po <= @maxrgt_repo_po';
+
+        $conn->exec($sql);
+        $conn->commit();
+      }
+      catch (PDOException $e)
+      {
+        $conn->rollback();
+        throw new sfException($e);
+      }
+
+    }
+    else
+    {// Insert the root element
+      $conn->beginTransaction();
+      try
+      {
+        $sql  = ' UPDATE physical_object ';
+        $sql .= ' SET lft = 1, rgt = 2';
+        $sql .= ' WHERE id = 1';
+
+        $conn->exec($sql);
+        $conn->commit();
+      }
+      catch (PDOException $ex)
+      {
+        $conn->rollBack();
+        throw new Exception($ex);
+      }
+
+    }
+
+    return $this;
+  }
+
+
+
+
+ /**
+   * Gets repositoryId by inheritance.
+   *
+   * If parentId is not defined, or don't exist record with this id,
+   * return QubitRepository::ROOT_ID. RepositoryId is needed to ensure the
+   * scopes in nested set don't break
+   *
+   *
+   */
+  public function getRepositoryIdByParent()
+  {
+    if ($this->id == QubitPhysicalObject::ROOT_ID)
+    {
+      return NULL;
+    }
+    if ($this->parentId)
+    {
+      $parent = QubitPhysicalObject::getById($this->parentId);
+
+      if (($parent instanceof QubitPhysicalObject) && ($parent->id != QubitPhysicalObject::ROOT_ID))
+      {
+        return $parent->repositoryId;
+      }
+      else
+      {
+       return QubitRepository::ROOT_ID;
+      }
+    }
+    else
+    {
+     return QubitRepository::ROOT_ID;
+    }
+  }
+
+  protected function updateNestedSet($connection = null)
+  {
+    if (!$this->disableNestedSetUpdating && !$this->disableNestedSetOnImport)
+    {
+      return parent::updateNestedSet($connection);
+    }
+  }
+
 
   public function getLabel()
   {
@@ -585,12 +726,12 @@ SQL;
 
           if ('next' == $position)
           {
-            $criteria->add(QubitPhysicalObject::LFT, $current->lft, Criteria::GREATER_THAN);
+            $criteria->add(QubitPhysicalObject::LFT, $current->lft ?? PHP_INT_MAX, Criteria::GREATER_THAN);
             $criteria->addAscendingOrderByColumn(QubitPhysicalObject::LFT);
           }
           else // 'previous'
           {
-            $criteria->add(QubitPhysicalObject::LFT, $current->lft, Criteria::LESS_THAN);
+            $criteria->add(QubitPhysicalObject::LFT, $current->lft ?? 0, Criteria::LESS_THAN);
             $criteria->addDescendingOrderByColumn(QubitPhysicalObject::LFT);
           }
       }
@@ -831,6 +972,216 @@ SQL;
 
     return QubitPhysicalObject::get($c);
   }
+
+  protected function update($connection = null)
+  {
+    $flagUpdateNestedSetAfterUpdate = false;
+
+    // Update nested set keys only if parent id has changed
+    if (isset($this->values['parentId']))
+    {
+      // Get the "original" parentId before any updates
+      $offset = 0;
+      $originalParentId = null;
+      foreach ($this->tables as $table)
+      {
+        foreach ($table->getColumns() as $column)
+        {
+          if ('parentId' == $column->getPhpName())
+          {
+            $originalParentId = $this->row[$offset];
+
+            break;
+          }
+          $offset++;
+        }
+      }
+
+      // If updated value of parentId is different then original value,
+      // update the nested set
+      if ($originalParentId != $this->values['parentId'])
+      {
+        $this->disableNestedSetUpdating = true;
+        $flagUpdateNestedSetAfterUpdate = true;
+      }
+    }
+
+    parent::update($connection);
+
+    if ($flagUpdateNestedSetAfterUpdate)
+    {
+      if (!$this->disableNestedSetOnImport) $this->updateNestedSetAfterMove();
+    }
+    return $this;
+  }
+
+  /************************/
+
+  protected function updateNestedSetAfterMove()
+  {
+    $conn = Propel::getConnection();
+
+    if ($this->id != QubitPhysicalObject::ROOT_ID)
+    {
+      $parent = QubitPhysicalObject::getById($this->parentId);
+
+      $newpos   = $parent->rgt;
+      $width    = $this->rgt - $this->lft + 1;
+      $distance = $parent->rgt - $this->lft;
+      $tmppos   = $this->lft;
+
+      $conn->beginTransaction();
+      try
+      {
+        if ($distance < 0)
+        {
+          $distance -= $width;
+          $tmppos += $width;
+        }
+
+        $sql  = ' UPDATE physical_object ';
+        $sql .= ' SET lft = lft + ' . $width;
+        $sql .= ' WHERE lft >= ' . $newpos;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE physical_object ';
+        $sql .= ' SET rgt = rgt + ' . $width;
+        $sql .= ' WHERE rgt >= ' . $newpos;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE physical_object ';
+        $sql .= ' SET lft = lft + ' . $distance;
+        $sql .= ' , rgt = rgt + ' . $distance;
+        $sql .= ' WHERE lft >= ' . $tmppos;
+        $sql .= '   AND rgt < (' . $tmppos . ' + ' . $width . ')';
+        $sql .= '   AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE physical_object ';
+        $sql .= ' SET lft = lft - ' . $width;
+        $sql .= ' WHERE lft > ' . $this->rgt;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+
+        $sql  = ' UPDATE physical_object ';
+        $sql .= ' SET rgt = rgt - ' . $width;
+        $sql .= ' WHERE rgt > ' . $this->rgt;
+        $sql .= ' AND repository_id = ' . $this->repositoryId;
+        $conn->exec($sql);
+        $conn->commit();
+      }
+      catch (PDOException $e)
+      {
+        $conn->rollback();
+        throw new sfException($e);
+      }
+
+    }
+
+    return $this;
+  }
+
+  public function __get($name)
+  {
+    $args = func_get_args();
+
+    $options = array();
+    if (1 < count($args))
+    {
+      $options = $args[1];
+    }
+
+    switch ($name)
+    {
+      case 'ancestors':
+
+        if (!isset($this->values['ancestors']))
+        {
+          if ($this->new)
+          {
+            $this->values['ancestors'] = QubitQuery::create(array('self' => $this) + $options);
+          }
+          else
+          {
+            $criteria = new Criteria;
+
+            $crit0 = $criteria->getNewCriterion(QubitPhysicalObject::LFT, $this->lft, Criteria::LESS_THAN);
+            $crit1 = $criteria->getNewCriterion(QubitPhysicalObject::RGT, $this->rgt, Criteria::GREATER_THAN);
+            $crit2 = $criteria->getNewCriterion(QubitPhysicalObject::REPOSITORY_ID, $this->repositoryId);
+
+            $crit0->addAnd($crit1);
+            $crit0->addAnd($crit2);
+            $crit3 = $criteria->getNewCriterion(QubitPhysicalObject::ID, QubitPhysicalObject::ROOT_ID);
+
+            $crit0->addOr($crit3);
+
+            $criteria->add($crit0);
+
+            $this->addOrderByPreorder($criteria);
+            $this->values['ancestors'] = parent::get($criteria, array('self' => $this) + $options);
+          }
+        }
+
+        return $this->values['ancestors'];
+
+      case 'descendants':
+
+        if (!isset($this->values['descendants']))
+        {
+          if ($this->new)
+          {
+            $this->values['descendants'] = QubitQuery::create(array('self' => $this) + $options);
+          }
+          else
+          {
+            $criteria = new Criteria;
+            $criteria->add(QubitPhysicalObject::LFT, $this->lft, Criteria::GREATER_THAN)
+              ->add(QubitPhysicalObject::RGT, $this->rgt, Criteria::LESS_THAN)
+              ->add(QubitPhysicalObject::REPOSITORY_ID, $this->repositoryId);
+
+            $this->addOrderByPreorder($criteria);
+            $this->values['descendants'] = self::get($criteria, array('self' => $this) + $options);
+          }
+        }
+
+        return $this->values['descendants'];
+
+      case 'referenceCode':
+        $location = $this->getName();
+
+        if (sfConfig::get('app_inherit_code_informationobject'))
+        {
+
+            $identifier = "";
+            // primero nos quedamos con el identificador del repositorio
+            $repository = QubitRepository::getById($this->repositoryId);
+            $identifier = $repository->identifier;
+
+            $ancestors = $this->ancestors->andSelf()->orderBy('lft');
+
+            foreach ($ancestors as $item)
+            {
+              if (strlen($item->getName()))
+              {
+                $identifier .= '-' . $item->getName();
+              }
+            }
+
+            return $identifier;
+
+        }
+
+        return strlen($this->getName());
+
+
+      default:
+
+        return call_user_func_array(array($this, 'BasePhysicalObject::__get'), $args);
+    }
+  }
+
 
 
 }

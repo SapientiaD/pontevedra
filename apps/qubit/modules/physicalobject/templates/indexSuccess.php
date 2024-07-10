@@ -20,6 +20,8 @@
 
 <?php echo render_show(__('Type'), render_value($resource->type)) ?>
 
+<?php echo render_show(__('Reference code'), render_value($resource->referenceCode)) ?>
+
 <?php echo render_show(__('Identifier'), render_value($resource->physicalIdentifier)) ?>
 
 <?php echo render_show(__('Location'), render_value($resource->getLocation(array('cultureFallback' => true)))) ?>
