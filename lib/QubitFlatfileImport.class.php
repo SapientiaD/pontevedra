@@ -34,6 +34,7 @@ class QubitFlatfileImport
 
   public $searchIndexingDisabled   = true;  // disable per-object search indexing by default
   public $disableNestedSetUpdating = false; // update nested set on object creation
+  public $disableNestedSetOnImport = false; // update nested set on object creation
   public $matchAndUpdate           = false; // match existing records & update them
   public $deleteAndReplace         = false; // delete matching records & replace them
   public $skipMatched              = false; // skip creating new record if matching one is found
@@ -551,7 +552,7 @@ class QubitFlatfileImport
     $i = 1;
     while ($item = fgetcsv($fh, 60000))
     {
-      print("===================> Import element $i\n");
+      //print("===================> Import element $i\n");
       $i++;
       if ($this->status['rows'] >= $skipRows)
       {
@@ -793,7 +794,7 @@ class QubitFlatfileImport
         $this->object->disableNestedSetUpdating = $this->disableNestedSetUpdating;
       }
       if (property_exists(get_class($this->object), 'disableNestedSetOnImport')) {
-        $this->object->disableNestedSetOnImport = $this->disableNestedSetUpdating;
+        $this->object->disableNestedSetOnImport = $this->disableNestedSetOnImport;
       }
     }
     else

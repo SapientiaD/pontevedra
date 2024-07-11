@@ -999,6 +999,7 @@ EOF;
 
     // Disable nested set update per row
     $import->disableNestedSetUpdating = true;
+    $import->disableNestedSetOnImport = $options['skip-nested-set-record'];
 
     $import->setUpdateOptions($options);
 
