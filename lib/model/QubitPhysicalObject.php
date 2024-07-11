@@ -70,7 +70,7 @@ class QubitPhysicalObject extends BasePhysicalObject
     }
     catch (Exception $exc)
     {
-      throw new sfException("ERROR AL ACTUALIZAR NESTED SET DE ID:" . $this->id . "\n" . $exc);
+      throw new sfException("ERROR AL ACTUALIZAR NESTED SET DE PHYSICAL ID:" . $this->id . "\n" . $exc);
     }
 
     return $this;
