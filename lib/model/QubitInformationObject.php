@@ -3100,6 +3100,8 @@ class QubitInformationObject extends BaseInformationObject
     else
     {
       $newPhysicalObject = new QubitPhysicalObject;
+      $newPhysicalObject->disableNestedSetOnImport = $this->disableNestedSetOnImport;
+      $newPhysicalObject->disableNestedSetUpdating = $this->disableNestedSetUpdating;
       $newPhysicalObject->setName($physicalObjectName);
 
       // see if physical object type already exists, otherwise create a new one

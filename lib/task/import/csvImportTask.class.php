@@ -1060,6 +1060,13 @@ EOF;
       print "Updating nested set\n";
      // $this->updateIosNestedSet();
       $this->buildNestedRepository($repositoriesToNested);
+      foreach ($repositoriesToNested as $repository) {
+        $slugObj = QubitSlug::getByObjectId($repository);
+        if ($slugObj) {
+          exec("php symfony depo:build-physical-nested-set --slug={$slugObj->slug}");
+        }
+        
+      }
     }
 
     // Create index for import records
@@ -1110,7 +1117,7 @@ EOF;
     return $parentId;
   }
 
-  private function updateIosNestedSet($retryCount = 0)
+/*  private function updateIosNestedSet($retryCount = 0)
   {
     try
     {
@@ -1128,7 +1135,7 @@ EOF;
 
       throw $e;
     }
-  }
+  }*/
 
   public function buildNestedRepository($repositories)
   {
@@ -1266,7 +1273,7 @@ EOF;
         // var_dump($serializedInformationObject);
 
         $i++;
-        if ($i == count($serializedInformationObjects)) {
+        /*if ($i == count($serializedInformationObjects)) {
           $node = new arElasticSearchInformationObjectPdo($serializedInformationObject['id']);
           QubitSearch::getInstance()->addDocument($node->serialize(), 'QubitInformationObject');
           $f = fopen('resultbulk.txt', 'w');
@@ -1282,7 +1289,7 @@ EOF;
           fclose($f);
 
 
-        }
+        }*/
 
         $searchInstance->addDocument($serializedInformationObject, 'QubitInformationObject');
 
