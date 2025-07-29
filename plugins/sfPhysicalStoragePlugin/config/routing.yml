@@ -1,0 +1,48 @@
+# Routing definitions for the Physical Storage plugin
+#
+# Estas rutas proporcionan una API REST‑like para gestionar
+# ubicaciones de almacenamiento físico, así como acciones de
+# administración. Los nombres de rutas siguen la convención de
+# Symfony 1.4 y pueden ser personalizadas en el futuro.
+
+physical_storage_index:
+  url:   /physical-storage
+  param: { module: physicalStorage, action: index }
+  requirements: { sf_method: GET }
+
+physical_storage_show:
+  url:   /physical-storage/:id
+  param: { module: physicalStorage, action: show }
+  requirements:
+    id: \d+
+    sf_method: GET
+
+physical_storage_create:
+  url:   /physical-storage
+  param: { module: physicalStorage, action: create }
+  requirements: { sf_method: POST }
+
+physical_storage_update:
+  url:   /physical-storage/:id
+  param: { module: physicalStorage, action: update }
+  requirements:
+    id: \d+
+    sf_method: PUT|PATCH
+
+physical_storage_delete:
+  url:   /physical-storage/:id
+  param: { module: physicalStorage, action: delete }
+  requirements:
+    id: \d+
+    sf_method: DELETE
+
+# Rutas adicionales para funcionalidades de búsqueda y reportes
+physical_storage_search:
+  url:   /physical-storage/search
+  param: { module: physicalStorage, action: search }
+  requirements: { sf_method: GET }
+
+physical_storage_report:
+  url:   /physical-storage/report
+  param: { module: physicalStorage, action: report }
+  requirements: { sf_method: GET }

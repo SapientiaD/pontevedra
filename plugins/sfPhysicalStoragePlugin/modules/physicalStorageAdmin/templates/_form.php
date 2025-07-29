@@ -1,0 +1,1 @@
+<?php include_partial('physicalStorage/form', array('form' => $form)) ?>

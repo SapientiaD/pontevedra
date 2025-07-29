@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2">
+  <file source-language="en" target-language="es" datatype="plaintext" original="messages">
+    <body>
+      <trans-unit id="physical_storage_list" xml:space="preserve">
+        <source>Physical Storage List</source>
+        <target>Listado de almacenamiento físico</target>
+      </trans-unit>
+      <trans-unit id="new_physical_storage" xml:space="preserve">
+        <source>New Physical Storage</source>
+        <target>Nuevo almacenamiento físico</target>
+      </trans-unit>
+      <trans-unit id="edit_physical_storage" xml:space="preserve">
+        <source>Edit Physical Storage</source>
+        <target>Editar almacenamiento físico</target>
+      </trans-unit>
+      <trans-unit id="save" xml:space="preserve">
+        <source>Save</source>
+        <target>Guardar</target>
+      </trans-unit>
+      <trans-unit id="delete" xml:space="preserve">
+        <source>Delete</source>
+        <target>Eliminar</target>
+      </trans-unit>
+      <trans-unit id="are_you_sure" xml:space="preserve">
+        <source>Are you sure?</source>
+        <target>¿Está seguro?</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

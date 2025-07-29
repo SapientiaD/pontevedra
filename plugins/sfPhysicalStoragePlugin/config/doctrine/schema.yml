@@ -1,0 +1,96 @@
+# Doctrine schema for the Physical Storage module
+#
+# Este esquema define las tablas y campos necesarios para gestionar
+# información de almacenamiento físico conforme al pliego de la
+# Diputación de Pontevedra. Los campos están alineados con los
+# requisitos mínimos descritos en el pliego de prescripciones
+# técnicas【989512024530743†L615-L633】 y se adaptan a la estructura
+# existente de AtoM.
+
+PhysicalStorage:
+  tableName: physical_storage
+  actAs:
+    Timestampable: ~
+    I18n:
+      fields: [notes, location_details, title]
+  columns:
+    id:
+      type: integer
+      primary: true
+      autoincrement: true
+    information_object_id:
+      type: integer
+      notnull: true
+    storage_type_id:
+      type: integer
+    serial_identifier:
+      type: string(100)
+      unique: true
+    # Campos de referencia físico
+    book_reference: { type: string(100) }
+    box_reference: { type: string(100) }
+    shelf_reference: { type: string(100) }
+    compact_reference: { type: string(100) }
+    repository_reference: { type: string(100) }
+    basement_reference: { type: string(100) }
+    building_reference: { type: string(100) }
+    # Campos obligatorios del pliego【989512024530743†L615-L633】
+    title: { type: string(255), notnull: true }
+    mobile_storage_type: { type: string(100) }
+    physical_preservation_status: { type: integer }
+    static_storage_type: { type: string(100) }
+    owner_institution_id: { type: integer }
+    location: { type: string(255) }
+    creation_date: { type: date }
+    update_date: { type: date }
+    disposal_date: { type: date }
+    # Estados adicionales
+    digital_preservation_status: { type: integer }
+    digitization_status: { type: integer }
+    availability_status: { type: integer, default: 1 }
+    automated_suggestion: { type: string(255) }
+    last_movement_date: { type: date }
+    movement_history: { type: clob }
+    responsible_institution_id: { type: integer }
+    custodian_institution_id: { type: integer }
+  relations:
+    InformationObject:
+      type: one
+      local: information_object_id
+      foreign: id
+      onDelete: CASCADE
+    StorageType:
+      type: one
+      local: storage_type_id
+      foreign: id
+      class: QubitTerm
+    OwnerInstitution:
+      type: one
+      local: owner_institution_id
+      foreign: id
+      class: QubitActor
+    ResponsibleInstitution:
+      type: one
+      local: responsible_institution_id
+      foreign: id
+      class: QubitActor
+    CustodianInstitution:
+      type: one
+      local: custodian_institution_id
+      foreign: id
+      class: QubitActor
+  indexes:
+    physical_storage_io_idx:
+      fields: [information_object_id]
+    physical_storage_serial_idx:
+      fields: [serial_identifier]
+    physical_storage_location_idx:
+      fields: [book_reference, box_reference, shelf_reference]
+
+PhysicalStorageI18n:
+  tableName: physical_storage_i18n
+  columns:
+    title: string(255)
+    notes: clob
+    location_details: string(500)
+    access_conditions: clob
