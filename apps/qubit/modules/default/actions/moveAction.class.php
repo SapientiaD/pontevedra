@@ -60,6 +60,7 @@ class DefaultMoveAction extends sfAction
     $criteria = new Criteria;
     $criteria->add(QubitClipboardSave::USER_ID, $this->context->user->getUserId());
     $criteria->addDescendingOrderByColumn(id);
+    $criteria->setlimit(10);
     $clipboard  = QubitClipboardSave::get($criteria);
 
     $choices = array();

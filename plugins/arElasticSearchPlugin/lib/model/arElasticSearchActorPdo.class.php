@@ -454,7 +454,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
     $objects = [];
 
     /* Actors */
-    self::log('Obteniendo Actors');
+    //self::log('Obteniendo Actors');
 
     $sql = 'SELECT node.*, slug.slug, object.created_at, object.updated_at
             FROM ' . QubitActor::TABLE_NAME . ' node
@@ -483,7 +483,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
     }
 
     /* OtherNames */
-    self::log('Obteniendo OtherNames');
+    //self::log('Obteniendo OtherNames');
 
     $sql = 'SELECT id, object_id FROM '.QubitOtherName::TABLE_NAME.'
             WHERE object_id IN ('.implode(',', $objectIds).')
@@ -521,7 +521,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
     }
 
     /* ParallelNames */
-    self::log('Obteniendo ParallelNames');
+    //self::log('Obteniendo ParallelNames');
     $sql = 'SELECT id, object_id FROM '.QubitOtherName::TABLE_NAME.'
             WHERE object_id IN ('.implode(',', $objectIds).')
             AND type_id = ? ';
@@ -559,7 +559,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
     }
 
     /* standarizedNames */
-    self::log('Obteniendo StandardizedNames');
+    //self::log('Obteniendo StandardizedNames');
     $sql = 'SELECT id, object_id FROM '.QubitOtherName::TABLE_NAME.'
             WHERE object_id IN ('.implode(',', $objectIds).')
             AND type_id = ? ';
@@ -671,7 +671,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
     }
 
     /* i18n */
-    self::log('Obteniendo i18ns');
+    //self::log('Obteniendo i18ns');
 
     $i18ns = arElasticSearchModelBase::bulkSerializeI18nsSql($objectIds, array('QubitActor'));
 

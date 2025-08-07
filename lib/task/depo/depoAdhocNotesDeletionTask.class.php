@@ -44,12 +44,13 @@ class depoAdhocNotesDeletionTask extends sfBaseTask
         self::$conn = $databaseManager->getDatabase('propel')->getConnection();
         $sql = 'SELECT id FROM note_i18n WHERE content LIKE :content';
         $stmt = self::$conn->prepare($sql);
-        $stmt->bindValue('content', '%realizada polo persoal%arquiveiro Miguel A. Pereira Figueroa%');
+        $stmt->bindValue('content', '%4177/08 interpuesto por María Luisa Garrido Garrido%');
         $stmt->execute();
         $count = 0;
         while (($row = $stmt->fetch())) {
           $this->logSection('adhoc-notes-deletion', 'Eliminando nota #'.$row[0]);
           $note = QubitNote::getById($row[0]);
+	  //$this->logSection('adhoc-notes-deletion', $note->content);
           $note->delete();
           $count++;
         }

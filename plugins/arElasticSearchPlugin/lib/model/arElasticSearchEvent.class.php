@@ -72,7 +72,7 @@ class arElasticSearchEvent extends arElasticSearchModelBase
     $objects = [];
 
     /* Events */
-    self::log('Obteniendo Events');
+    //self::log('Obteniendo Events');
     $sql = 'SELECT *
             FROM ' . QubitEvent::TABLE_NAME . ' node
             WHERE node.id IN (' . implode(',', $objectIds) . ')';
@@ -80,7 +80,7 @@ class arElasticSearchEvent extends arElasticSearchModelBase
     $stmt = self::$conn->prepare($sql);
     $stmt->execute();
 
-    self::log('Obteniendo InformationObjects');
+    //self::log('Obteniendo InformationObjects');
     $i = 1;
     $j = 1;
     $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
@@ -88,7 +88,7 @@ class arElasticSearchEvent extends arElasticSearchModelBase
     {
       if ($j > 1000)
       {
-        self::log('Procesados ' . $i);
+        //self::log('Procesados ' . $i);
         $j = 0;
       }
       $object->id = intval($object->id);
@@ -118,7 +118,7 @@ class arElasticSearchEvent extends arElasticSearchModelBase
       $j++;
     }
 
-    self::log('Obteniendo i18ns');
+    //self::log('Obteniendo i18ns');
     $i18ns = self::bulkSerializeI18nsSql($objectIds, array('QubitEvent'));
     foreach ($serials as $id => &$serial)
     {

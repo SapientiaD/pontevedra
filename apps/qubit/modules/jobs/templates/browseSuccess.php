@@ -112,8 +112,8 @@
           array('class' => 'c-btn')) ?>
       </li>
       <li>
-        <?php echo link_to(__('Clear inactive jobs'), array('module' => 'jobs', 'action' => 'delete'),
-          array('class' => 'c-btn c-btn-delete')) ?>
+        <!-- <?php echo link_to(__('Clear inactive jobs'), array('module' => 'jobs', 'action' => 'delete'),
+          array('class' => 'c-btn c-btn-delete')) ?> -->
       </li>
     <?php endif; ?>
   </ul>

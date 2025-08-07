@@ -1,0 +1,42 @@
+diff --git a/apps/qubit/modules/informationobject/templates/_actionIcons.php b/apps/qubit/modules/informationobject/templates/_actionIcons.php
+index 12fb6f44..c38679e9 100644
+--- a/apps/qubit/modules/informationobject/templates/_actionIcons.php
++++ b/apps/qubit/modules/informationobject/templates/_actionIcons.php
+@@ -106,6 +106,6 @@
+ 
+     <!-- <?php echo get_component('informationobject', 'findingAid', array('resource' => $resource)) ?> -->
+ 
+-    <!-- <?php echo get_component('informationobject', 'calculateDatesLink', array('resource' => $resource)) ?> -->
++    <?php echo get_component('informationobject', 'calculateDatesLink', array('resource' => $resource)) ?>
+   </ul>
+ </section>
+diff --git a/apps/qubit/modules/jobs/templates/browseSuccess.php b/apps/qubit/modules/jobs/templates/browseSuccess.php
+index c1850eb8..68ea37e9 100644
+--- a/apps/qubit/modules/jobs/templates/browseSuccess.php
++++ b/apps/qubit/modules/jobs/templates/browseSuccess.php
+@@ -112,8 +112,8 @@
+           array('class' => 'c-btn')) ?>
+       </li>
+       <li>
+-        <?php echo link_to(__('Clear inactive jobs'), array('module' => 'jobs', 'action' => 'delete'),
+-          array('class' => 'c-btn c-btn-delete')) ?>
++        <!-- <?php echo link_to(__('Clear inactive jobs'), array('module' => 'jobs', 'action' => 'delete'),
++          array('class' => 'c-btn c-btn-delete')) ?> -->
+       </li>
+     <?php endif; ?>
+   </ul>
+diff --git a/plugins/xeDepoPlugin/lib/SoapClientDepo.php b/plugins/xeDepoPlugin/lib/SoapClientDepo.php
+index acd6f4d8..a5571484 100644
+--- a/plugins/xeDepoPlugin/lib/SoapClientDepo.php
++++ b/plugins/xeDepoPlugin/lib/SoapClientDepo.php
+@@ -12,4 +12,10 @@ class SoapClientDepo extends SoapClient
+     $wsdl = sfConfig::get('sf_soap_server');
+     parent::__construct($wsdl);
+   }
++
++  public function leerFondo(){
++    # TODO hacer que función haga algo
++    $fondo = 1;
++    return $fondo;
++  }
+ }

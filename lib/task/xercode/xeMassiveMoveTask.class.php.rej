@@ -1,0 +1,9 @@
+diff a/lib/task/xercode/xeMassiveMoveTask.class.php b/lib/task/xercode/xeMassiveMoveTask.class.php	(rejected hunks)
+@@ -52,6 +52,7 @@ EOF;
+     $sql = "SELECT id, clipboard_save_password, object_id, parent_id FROM massive_changes_save WHERE job_name='xeObjectMoveJob' AND executed_at IS NULL";
+ 
+     $time_check=date(H);
++    $i=0;
+     while ($time_check <= 5 || $time_check >=14)
+     {
+       foreach ($this->conn->query($sql, PDO::FETCH_ASSOC) as $row)

@@ -360,9 +360,20 @@ class arElasticSearchLoan extends arElasticSearchModelBase
 
   public static function update($object)
   {
-    $data = self::serialize($object);
 
-    QubitSearch::getInstance()->addDocument($data, 'QubitLoan');
+    $ids[] = $object->id;
+
+    $errors = array();
+
+    $serials = self::bulkSerialize($ids, false);
+    // Loop through results, and add to search index
+    foreach ($serials as $serial) {
+      try {
+        QubitSearch::getInstance()->addDocument($serial, 'QubitLoan');
+      } catch (sfException $e) {
+        $errors[] = $e->getMessage();
+      }
+    }
 
     return true;
   }

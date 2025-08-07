@@ -30,7 +30,6 @@ abstract class BaseSetting implements ArrayAccess
 
   protected static
     $settings = array();
-
   protected
     $keys = array(),
     $row = array();
@@ -65,7 +64,10 @@ abstract class BaseSetting implements ArrayAccess
   {
     if (!isset($options['connection']))
     {
-      $options['connection'] = Propel::getConnection(QubitSetting::DATABASE_NAME);
+echo "Conectando con DSN: " . sfConfig::get('propel.dsn');
+echo "Usuario: " . sfConfig::get('propel.username');
+      
+$options['connection'] = Propel::getConnection(QubitSetting::DATABASE_NAME);
     }
 
     self::addSelectColumns($criteria);

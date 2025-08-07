@@ -1,0 +1,610 @@
+diff --git a/apps/qubit/modules/informationobject/templates/browseSuccess.php b/apps/qubit/modules/informationobject/templates/browseSuccess.php
+index e4db7034..03d0c6af 100644
+--- a/apps/qubit/modules/informationobject/templates/browseSuccess.php
++++ b/apps/qubit/modules/informationobject/templates/browseSuccess.php
+@@ -176,10 +176,12 @@
+       <?php endif; ?>
+ 
+       <?php if ($sf_user->isAuthenticated()): ?>
++        <!--
+         <a href="<?php echo url_for(array_merge($sf_data->getRaw('sf_request')->getParameterHolder()->getAll(), array('module' => 'informationobject', 'action' => 'exportCsv'))) ?>">
+           <i class="fa fa-upload"></i>
+           <?php echo __('Export CSV') ?>
+-        </a>
++	</a>
++        -->
+       <?php endif; ?>
+ 
+       <span>
+diff --git a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchActorPdo.class.php b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchActorPdo.class.php
+index 576cc9e7..b5f9f490 100644
+--- a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchActorPdo.class.php
++++ b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchActorPdo.class.php
+@@ -454,7 +454,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
+     $objects = [];
+ 
+     /* Actors */
+-    self::log('Obteniendo Actors');
++    //self::log('Obteniendo Actors');
+ 
+     $sql = 'SELECT node.*, slug.slug, object.created_at, object.updated_at
+             FROM ' . QubitActor::TABLE_NAME . ' node
+@@ -483,7 +483,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
+     }
+ 
+     /* OtherNames */
+-    self::log('Obteniendo OtherNames');
++    //self::log('Obteniendo OtherNames');
+ 
+     $sql = 'SELECT id, object_id FROM '.QubitOtherName::TABLE_NAME.'
+             WHERE object_id IN ('.implode(',', $objectIds).')
+@@ -521,7 +521,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
+     }
+ 
+     /* ParallelNames */
+-    self::log('Obteniendo ParallelNames');
++    //self::log('Obteniendo ParallelNames');
+     $sql = 'SELECT id, object_id FROM '.QubitOtherName::TABLE_NAME.'
+             WHERE object_id IN ('.implode(',', $objectIds).')
+             AND type_id = ? ';
+@@ -559,7 +559,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
+     }
+ 
+     /* standarizedNames */
+-    self::log('Obteniendo StandardizedNames');
++    //self::log('Obteniendo StandardizedNames');
+     $sql = 'SELECT id, object_id FROM '.QubitOtherName::TABLE_NAME.'
+             WHERE object_id IN ('.implode(',', $objectIds).')
+             AND type_id = ? ';
+@@ -671,7 +671,7 @@ class arElasticSearchActorPdo extends arElasticSearchModelBase
+     }
+ 
+     /* i18n */
+-    self::log('Obteniendo i18ns');
++    //self::log('Obteniendo i18ns');
+ 
+     $i18ns = arElasticSearchModelBase::bulkSerializeI18nsSql($objectIds, array('QubitActor'));
+ 
+diff --git a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchContactInformation.class.php b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchContactInformation.class.php
+index 83ab9b21..e0d5e7ea 100644
+--- a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchContactInformation.class.php
++++ b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchContactInformation.class.php
+@@ -66,7 +66,7 @@ class arElasticSearchContactInformation extends arElasticSearchModelBase
+     $objects = [];
+ 
+     /* ContactInformations */
+-    self::log('Obteniendo ContactInformations');
++    //self::log('Obteniendo ContactInformations');
+ 
+     $sql = 'SELECT *
+              FROM ' . QubitContactInformation::TABLE_NAME . ' node
+@@ -96,7 +96,7 @@ class arElasticSearchContactInformation extends arElasticSearchModelBase
+       ];
+     }
+ 
+-    self::log('Obteniendo i18ns');
++    //self::log('Obteniendo i18ns');
+ 
+     $i18ns = self::bulkSerializeI18nsSql($objectIds, array('QubitContactInformation', 'QubitActor'));
+ 
+diff --git a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchEvent.class.php b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchEvent.class.php
+index ff12543b..cd537775 100644
+--- a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchEvent.class.php
++++ b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchEvent.class.php
+@@ -72,7 +72,7 @@ class arElasticSearchEvent extends arElasticSearchModelBase
+     $objects = [];
+ 
+     /* Events */
+-    self::log('Obteniendo Events');
++    //self::log('Obteniendo Events');
+     $sql = 'SELECT *
+             FROM ' . QubitEvent::TABLE_NAME . ' node
+             WHERE node.id IN (' . implode(',', $objectIds) . ')';
+@@ -80,7 +80,7 @@ class arElasticSearchEvent extends arElasticSearchModelBase
+     $stmt = self::$conn->prepare($sql);
+     $stmt->execute();
+ 
+-    self::log('Obteniendo InformationObjects');
++    //self::log('Obteniendo InformationObjects');
+     $i = 1;
+     $j = 1;
+     $rows = $stmt->fetchAll(PDO::FETCH_OBJ);
+@@ -118,7 +118,7 @@ class arElasticSearchEvent extends arElasticSearchModelBase
+       $j++;
+     }
+ 
+-    self::log('Obteniendo i18ns');
++    //self::log('Obteniendo i18ns');
+     $i18ns = self::bulkSerializeI18nsSql($objectIds, array('QubitEvent'));
+     foreach ($serials as $id => &$serial)
+     {
+diff --git a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchInformationObject.class.php b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchInformationObject.class.php
+index 52e730c7..7a1996df 100644
+--- a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchInformationObject.class.php
++++ b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchInformationObject.class.php
+@@ -130,16 +130,60 @@ class arElasticSearchInformationObject extends arElasticSearchModelBase
+ 
+   public static function update($object, $options = array())
+   {
+-    // Update description
+-    $node = new arElasticSearchInformationObjectPdo($object->id);
+-    QubitSearch::getInstance()->addDocument($node->serialize(), 'QubitInformationObject');
++    if (!isset(self::$conn))
++    {
++      self::$conn = Propel::getConnection();
++    }
+ 
+-    // Update descendants if requested and they exists
+-    if ($options['updateDescendants'] && $object->rgt - $object->lft > 1)
++    // Get count of all information objects
++    $i = 1;
++
++    // self::log('Obteniendo IDs');
++
++    $sql  = 'SELECT id ';
++    $sql .= ' FROM ' . QubitInformationObject::TABLE_NAME;
++    $sql .= ' WHERE id = ' . $object->id;
++    $stmt = self::$conn->prepare($sql);
++
++    $stmt->execute([QubitInformationObject::ROOT_ID]);
++    $ids = $stmt->fetchAll(PDO::FETCH_COLUMN, 0);
++
++    //$this->count = count($ids);
++
++    $ids_split = array_chunk($ids, 50000);
++
++    try
+     {
+-      self::updateDescendants($object);
++      foreach ($ids_split as $key => $ids)
++      {
++        //self::log('Llamando a bulkSerialize (fragmento: ' . $key . ')');
++        $serials = arElasticSearchInformationObjectPdo::bulkSerialize($ids, false);
++
++        foreach ($serials as $serial)
++        {
++          QubitSearch::getInstance()->addDocument($serial, 'QubitInformationObject');
++          //self::log($serial['id'] . ' actualizado (' . $i . ' de ' . $this->count . ')');
++          $i++;
++        }
++      }
+     }
++    catch (sfException $e)
++    {
++      //$this->errors[] = $e->getMessage();
++     }
++
++    //return $this->errors;
+   }
++    // Update description
++    // $node = new arElasticSearchInformationObjectPdo($object->id);
++    // QubitSearch::getInstance()->addDocument($node->serialize(), 'QubitInformationObject');
++
++    // Update descendants if requested and they exists
++    // if ($options['updateDescendants'] && $object->rgt - $object->lft > 1)
++    // {
++    //   self::updateDescendants($object);
++    // }
++     //}
+ 
+   public static function updateDescendants($object)
+   {
+diff --git a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchInformationObjectPdo.class.php b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchInformationObjectPdo.class.php
+index 97ce55c0..a66ea892 100644
+--- a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchInformationObjectPdo.class.php
++++ b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchInformationObjectPdo.class.php
+@@ -1250,11 +1250,11 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+ 
+   protected static function bulkGetAncestorsMap($ids, $depth = 0)
+   {
+-    self::log('Obteniendo mapa de ancestors, nivel '.$depth);
++    //self::log('Obteniendo mapa de ancestors, nivel '.$depth);
+ 
+     if ($depth > 1000)
+     {
+-      self::log('Límite de profundidad alcanzado');
++      //self::log('Límite de profundidad alcanzado');
+ 
+       return [];
+     }
+@@ -1283,7 +1283,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+         /* Dependencia cíclica entre informationObjects:
+          * A es padre de B y B es padre de A.
+          */
+-        self::log('Dependencia cíclica detectada: '.print_r($ancestorsMap, true));
++        //self::log('Dependencia cíclica detectada: '.print_r($ancestorsMap, true));
+         $upstream = [];
+ 
+         foreach ($ancestorsMap as $k => $v)
+@@ -1370,7 +1370,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+ 
+     if (!(count(self::$childrenMap) % 1000))
+     {
+-      self::log(count(self::$childrenMap));
++      //self::log(count(self::$childrenMap));
+     }
+ 
+     return self::$childrenMap[$id];
+@@ -1499,7 +1499,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     $serials = [];
+     $objects = [];
+ 
+-    self::log('Obteniendo InformationObjects (número de IDs: ' . count($objectIds) . ')');
++    //self::log('Obteniendo InformationObjects (número de IDs: ' . count($objectIds) . ')');
+ 
+     /* InformationObjects */
+     $sql = 'SELECT node.*, object.created_at, object.updated_at, slug.slug,
+@@ -1546,7 +1546,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     /* Children */
+-    self::log('Creando mapa de padres');
++    //self::log('Creando mapa de padres');
+ 
+     $sql = 'SELECT MIN(lft) AS min_lft, MAX(rgt) AS max_rgt
+             FROM ' . QubitInformationObject::TABLE_NAME . '
+@@ -1575,7 +1575,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+       self::$parentMap[$item->parent_id][] = $item->id;
+     }
+ 
+-    self::log('Obteniendo children');
++    //self::log('Obteniendo children');
+ 
+     foreach ($serials as $serialId => &$serial)
+     {
+@@ -1587,7 +1587,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+       }
+     }
+ 
+-    self::log('Obteniendo AlternativeIdentifiers');
++    //self::log('Obteniendo AlternativeIdentifiers');
+ 
+     /* AlternativeIdentifiers */
+     $sql = 'SELECT node.name AS name,  i18n.value AS value, node.object_id as information_object_id
+@@ -1616,7 +1616,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     /* Ancestors */
+-    self::log('Creando mapa de Ancestors');
++    //self::log('Creando mapa de Ancestors');
+     $time = microtime(true);
+ 
+     /* No se puede usar "lft" y "rgt" para esto, ya que lo que necesitamos
+@@ -1649,7 +1649,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+       $serial['partOf']['i18n'] = $i18nFields;
+     }
+ 
+-    self::log('Obteniendo identificadores de los ancestors');
++    //self::log('Obteniendo identificadores de los ancestors');
+ 
+     if (!empty($ancestorIds))
+     {
+@@ -1668,11 +1668,11 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+     else
+     {
+-      self::log('ADVERTENCIA: no hay ancestors');
++      //self::log('ADVERTENCIA: no hay ancestors');
+     }
+ 
+     /* Repositories */
+-    self::log('Obteniendo Repositories');
++    //self::log('Obteniendo Repositories');
+     $repositoryMap = [];
+ 
+     foreach ($objects as $object)
+@@ -1701,7 +1701,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+       $serial['repository'] = $repositorySerials[$repositoryMap[$serialId]];
+     }
+ 
+-    self::log('Obteniendo PrimaryContact de Repositories');
++    //self::log('Obteniendo PrimaryContact de Repositories');
+     $repositoryPrimaryContactMap = [];
+ 
+     $sql = 'SELECT actor_id, id
+@@ -1716,7 +1716,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+       $repositoryPrimaryContactMap[$item->actor_id] = $item->id;
+     }
+ 
+-    self::log('Obteniendo CountryCode de Repositories');
++    //self::log('Obteniendo CountryCode de Repositories');
+ 
+     $repositoryCountryCodeMap = [];
+ 
+@@ -1777,7 +1777,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     /* Copyrights */
+-    self::log('Obteniendo Copyrights');
++    //self::log('Obteniendo Copyrights');
+     $sql  = 'SELECT rights.copyright_status_id, rel.subject_id
+              FROM ' . QubitRights::TABLE_NAME . ' rights
+              JOIN ' . QubitRelation::TABLE_NAME . ' rel
+@@ -1824,7 +1824,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     /* MaterialTypeIds */
+-    self::log('Obteniendo MaterialTypeIds');
++    //self::log('Obteniendo MaterialTypeIds');
+     $sql = 'SELECT term_id, object_id
+             FROM ' . QubitObjectTermRelation::TABLE_NAME . ' otr
+             JOIN ' . QubitTerm::TABLE_NAME . ' term
+@@ -1840,7 +1840,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     /* Media */
+-    self::log('Obteniendo Medias');
++    //self::log('Obteniendo Medias');
+     $digitalObjects = [];
+ 
+     foreach ($objects as $object)
+@@ -1869,7 +1869,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+      * Access points necesita Actors, y Actors necesita Dates, así que
+      * aquí se crea la caché de Dates
+      */
+-    self::log('Obteniendo Dates');
++    //self::log('Obteniendo Dates');
+ 
+     $dateMap = self::bulkGetDateMap($objectIds);
+     $dateIds = call_user_func_array('array_merge', $dateMap);
+@@ -1911,15 +1911,15 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+    }
+ 
+    /* Places */
+-    self::log('Obteniendo Places (placeMap)');
++    //self::log('Obteniendo Places (placeMap)');
+ 
+     $placeMap = self::bulkGetRelatedTerms($objectIds, QubitTaxonomy::PLACE_ID);
+ 
+-    self::log('Obteniendo Places (placeIds)');
++    //self::log('Obteniendo Places (placeIds)');
+ 
+     $placeIds = call_user_func_array('array_merge', $placeMap);
+ 
+-    self::log('Llamando a bulkSerialize');
++    //self::log('Llamando a bulkSerialize');
+ 
+     $placeSerials = arElasticSearchTermPdo::bulkSerialize($placeIds, $cache);
+ 
+@@ -1937,7 +1937,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     /* DirectPlaces */
+-    self::log('Obteniendo DirectPlaces');
++    //self::log('Obteniendo DirectPlaces');
+     $placeMap = self::bulkGetDirectlyRelatedTerms($objectIds, QubitTaxonomy::PLACE_ID);
+ 
+     foreach ($serials as $serialId => &$serial)
+@@ -1954,15 +1954,15 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+    /* Subjects */
+-    self::log('Obteniendo Subjects (subjectMap)');
++    //self::log('Obteniendo Subjects (subjectMap)');
+ 
+     $subjectMap = self::bulkGetRelatedTerms($objectIds, QubitTaxonomy::SUBJECT_ID);
+ 
+-    self::log('Obteniendo Subjects (subjectIds)');
++    //self::log('Obteniendo Subjects (subjectIds)');
+ 
+     $subjectIds = call_user_func_array('array_merge', $subjectMap);
+ 
+-    self::log('Llamando a bulkSerialize');
++    //self::log('Llamando a bulkSerialize');
+ 
+     $subjectSerials = arElasticSearchTermPdo::bulkSerialize($subjectIds, $cache);
+ 
+@@ -1979,7 +1979,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     /* DirectSubjects */
+-    self::log('Obteniendo DirectSubjects');
++    //self::log('Obteniendo DirectSubjects');
+ 
+     $subjectMap = self::bulkGetDirectlyRelatedTerms($objectIds, QubitTaxonomy::SUBJECT_ID);
+ 
+@@ -1997,7 +1997,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     /* NameAccessPoints */
+-    self::log('Obteniendo NameAccessPoints');
++    //self::log('Obteniendo NameAccessPoints');
+ 
+     $accessPointMap = self::bulkGetNameAccessPointMap($objectIds);
+     $accessPointIds = call_user_func_array('array_merge', $accessPointMap);
+@@ -2012,7 +2012,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     // Creators
+-    self::log('Obteniendo Creators');
++    //self::log('Obteniendo Creators');
+ 
+     $creatorMap = self::bulkGetActorMap(self::$dateCache, ['typeId' => QubitTerm::CREATION_ID]);
+     $creatorIds = call_user_func_array('array_merge', $creatorMap);
+@@ -2028,7 +2028,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     // Physical objects
+-    self::log('Obteniendo Physical objects');
++    //self::log('Obteniendo Physical objects');
+     $sql  = 'SELECT relation.object_id, phys.id, phys.source_culture
+              FROM ' . QubitPhysicalObject::TABLE_NAME . ' phys
+              JOIN ' . QubitRelation::TABLE_NAME . ' relation
+@@ -2069,7 +2069,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     // General notes
+-    self::log('Obteniendo General notes');
++    //self::log('Obteniendo General notes');
+     $sql = 'SELECT id, source_culture, object_id
+             FROM ' . QubitNote::TABLE_NAME . '
+             WHERE object_id IN (' . implode(',', $objectIds) . ')
+@@ -2108,7 +2108,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     // Archivists notes
+-    self::log('Obteniendo Archivists notes');
++    //self::log('Obteniendo Archivists notes');
+     $sql = 'SELECT id, source_culture, object_id
+             FROM ' . QubitNote::TABLE_NAME . '
+             WHERE object_id IN (' . implode(',', $objectIds) . ')
+@@ -2147,7 +2147,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     // inheritedCreators
+-    self::log('Obteniendo inheritedCreators');
++    //self::log('Obteniendo inheritedCreators');
+     $sql  = 'SELECT event.actor_id as id, event.object_id
+              FROM '.QubitEvent::TABLE_NAME.' event
+              WHERE event.actor_id IS NOT NULL
+@@ -2185,7 +2185,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     // BasisRights
+-    self::log('Obteniendo basisRights');
++    //self::log('Obteniendo basisRights');
+     $sql  = 'SELECT rights.*, rightsi18n.*, rel.subject_id
+              FROM '.QubitRights::TABLE_NAME.' rights
+              JOIN '.QubitRightsI18n::TABLE_NAME.' rightsi18n
+@@ -2243,7 +2243,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+     // ActRights
+-    self::log('Obteniendo actRights');
++    //self::log('Obteniendo actRights');
+     $sql  = 'SELECT gr.*, rel.subject_id
+              FROM '.QubitGrantedRight::TABLE_NAME.' gr
+              JOIN '.QubitRelation::TABLE_NAME.' rel
+@@ -2287,7 +2287,7 @@ class arElasticSearchInformationObjectPdo extends arElasticSearchModelBase
+     }
+ 
+    /* I18ns */
+-   self::log('Obteniendo i18ns');
++    //self::log('Obteniendo i18ns');
+ 
+    $i18ns = arElasticSearchModelBase::bulkSerializeI18nsSql($objectIds, array('QubitInformationObject'));
+ 
+diff --git a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchLoan.class.php b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchLoan.class.php
+index 7a751522..6f1651de 100644
+--- a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchLoan.class.php
++++ b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchLoan.class.php
+@@ -360,9 +360,20 @@ class arElasticSearchLoan extends arElasticSearchModelBase
+ 
+   public static function update($object)
+   {
+-    $data = self::serialize($object);
+ 
+-    QubitSearch::getInstance()->addDocument($data, 'QubitLoan');
++    $ids[] = $object->id;
++
++    $errors = array();
++
++    $serials = self::bulkSerialize($ids, false);
++    // Loop through results, and add to search index
++    foreach ($serials as $serial) {
++      try {
++        QubitSearch::getInstance()->addDocument($serial, 'QubitLoan');
++      } catch (sfException $e) {
++        $errors[] = $e->getMessage();
++      }
++    }
+ 
+     return true;
+   }
+diff --git a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchPhysicalObjectPdo.class.php b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchPhysicalObjectPdo.class.php
+index 8c25a84e..9901a60d 100644
+--- a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchPhysicalObjectPdo.class.php
++++ b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchPhysicalObjectPdo.class.php
+@@ -137,7 +137,7 @@ class arElasticSearchPhysicalObjectPdo extends arElasticSearchModelBase
+     $objects = [];
+ 
+     /* PhysicalObjects */
+-    self::log('Obteniendo PhysicalObjects');
++    //self::log('Obteniendo PhysicalObjects');
+     $sql = 'SELECT node.*, slug.slug, object.created_at, object.updated_at
+             FROM '.QubitPhysicalObject::TABLE_NAME. ' node
+             JOIN '.QubitObject::TABLE_NAME.' object
+@@ -163,7 +163,7 @@ class arElasticSearchPhysicalObjectPdo extends arElasticSearchModelBase
+       ];
+     }
+ 
+-    self::log('Obteniendo i18ns');
++    //self::log('Obteniendo i18ns');
+     $i18ns = self::bulkSerializeI18nsSql($objectIds, array('QubitPhysicalObject'));
+ 
+     foreach ($serials as $id => &$serial)
+diff --git a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchRepository.class.php b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchRepository.class.php
+index 55b1f3cc..0422ea99 100644
+--- a/plugins/arElasticSearchPlugin/lib/model/arElasticSearchRepository.class.php
++++ b/plugins/arElasticSearchPlugin/lib/model/arElasticSearchRepository.class.php
+@@ -176,7 +176,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
+     $objects = [];
+ 
+     /* Repositories */
+-    self::log('Obteniendo Repositories');
++    //self::log('Obteniendo Repositories');
+     $sql = 'SELECT node.*, object.created_at, object.updated_at, slug.slug
+             FROM ' . QubitRepository::TABLE_NAME . ' node
+             LEFT JOIN ' . QubitObject::TABLE_NAME . ' object ON node.id = object.id
+@@ -201,7 +201,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
+     }
+ 
+     /* Types */
+-    self::log('Obteniendo Types');
++    //self::log('Obteniendo Types');
+     $sql = 'SELECT *
+             FROM ' . QubitObjectTermRelation::TABLE_NAME . ' relation
+             LEFT JOIN ' . QubitTerm::TABLE_NAME . ' term ON relation.term_id = term.id
+@@ -223,7 +223,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
+     }
+ 
+     /* ContactInformations */
+-    self::log('Obteniendo ContactInformations');
++    //self::log('Obteniendo ContactInformations');
+     $sql = 'SELECT id, contact.actor_id
+             FROM ' . QubitContactInformation::TABLE_NAME . ' contact
+             WHERE contact.actor_id IN (' . implode(',', $objectIds) . ')';
+@@ -261,7 +261,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
+     }
+ 
+     /* Other names and parallel names */
+-    self::log('Obteniendo OtherNames');
++    //self::log('Obteniendo OtherNames');
+ 
+     $sql = 'SELECT id, type_id, object_id
+             FROM ' . QubitOtherName::TABLE_NAME . ' node
+@@ -350,7 +350,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
+       }
+     }
+ 
+-    self::log('Obteniendo i18ns');
++    //self::log('Obteniendo i18ns');
+     $i18ns = self::bulkSerializeI18nsSql($objectIds, array('QubitActor', 'QubitRepository'));
+     foreach ($serials as $id => &$serial)
+     {
+diff --git a/plugins/arOaiPlugin/modules/arOaiPlugin/templates/_listIdentifiers.xml.php b/plugins/arOaiPlugin/modules/arOaiPlugin/templates/_listIdentifiers.xml.php
+index 9ff6f042..db3dfe1a 100644
+--- a/plugins/arOaiPlugin/modules/arOaiPlugin/templates/_listIdentifiers.xml.php
++++ b/plugins/arOaiPlugin/modules/arOaiPlugin/templates/_listIdentifiers.xml.php
+@@ -11,7 +11,7 @@
+     <?php endforeach; ?>
+     <?php if ($remaining > 0): ?>
+       <resumptionToken>
+-        <![CDATA[<?php echo $resumptionToken ?>]]>
++        <![CDATA[<?php echo str_replace('&amp;', '&', $resumptionToken)?>]]>
+       </resumptionToken>
+     <?php endif ?>
+   </ListIdentifiers>
+diff --git a/plugins/arOaiPlugin/modules/arOaiPlugin/templates/_listRecords.xml.php b/plugins/arOaiPlugin/modules/arOaiPlugin/templates/_listRecords.xml.php
+index ba3902d6..d45306a2 100644
+--- a/plugins/arOaiPlugin/modules/arOaiPlugin/templates/_listRecords.xml.php
++++ b/plugins/arOaiPlugin/modules/arOaiPlugin/templates/_listRecords.xml.php
+@@ -25,7 +25,7 @@
+ <?php endforeach ?>
+ 
+   <?php if(($remaining > 0) || ($remainingDeletes > 0)): ?>
+-    <resumptionToken><![CDATA[<?php echo $resumptionToken?>]]></resumptionToken>
++    <resumptionToken><![CDATA[<?php echo str_replace('&amp;', '&', $resumptionToken)?>]]></resumptionToken>
+   <?php endif?>
+ </ListRecords>
+ <?php endif?>

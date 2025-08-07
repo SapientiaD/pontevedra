@@ -176,7 +176,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
     $objects = [];
 
     /* Repositories */
-    self::log('Obteniendo Repositories');
+    //self::log('Obteniendo Repositories');
     $sql = 'SELECT node.*, object.created_at, object.updated_at, slug.slug
             FROM ' . QubitRepository::TABLE_NAME . ' node
             LEFT JOIN ' . QubitObject::TABLE_NAME . ' object ON node.id = object.id
@@ -201,7 +201,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
     }
 
     /* Types */
-    self::log('Obteniendo Types');
+    //self::log('Obteniendo Types');
     $sql = 'SELECT *
             FROM ' . QubitObjectTermRelation::TABLE_NAME . ' relation
             LEFT JOIN ' . QubitTerm::TABLE_NAME . ' term ON relation.term_id = term.id
@@ -223,7 +223,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
     }
 
     /* ContactInformations */
-    self::log('Obteniendo ContactInformations');
+    //self::log('Obteniendo ContactInformations');
     $sql = 'SELECT id, contact.actor_id
             FROM ' . QubitContactInformation::TABLE_NAME . ' contact
             WHERE contact.actor_id IN (' . implode(',', $objectIds) . ')';
@@ -261,7 +261,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
     }
 
     /* Other names and parallel names */
-    self::log('Obteniendo OtherNames');
+    //self::log('Obteniendo OtherNames');
 
     $sql = 'SELECT id, type_id, object_id
             FROM ' . QubitOtherName::TABLE_NAME . ' node
@@ -350,7 +350,7 @@ class arElasticSearchRepository extends arElasticSearchModelBase
       }
     }
 
-    self::log('Obteniendo i18ns');
+    //self::log('Obteniendo i18ns');
     $i18ns = self::bulkSerializeI18nsSql($objectIds, array('QubitActor', 'QubitRepository'));
     foreach ($serials as $id => &$serial)
     {

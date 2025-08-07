@@ -66,7 +66,7 @@ class arElasticSearchContactInformation extends arElasticSearchModelBase
     $objects = [];
 
     /* ContactInformations */
-    self::log('Obteniendo ContactInformations');
+    //self::log('Obteniendo ContactInformations');
 
     $sql = 'SELECT *
              FROM ' . QubitContactInformation::TABLE_NAME . ' node
@@ -96,7 +96,7 @@ class arElasticSearchContactInformation extends arElasticSearchModelBase
       ];
     }
 
-    self::log('Obteniendo i18ns');
+    //self::log('Obteniendo i18ns');
 
     $i18ns = self::bulkSerializeI18nsSql($objectIds, array('QubitContactInformation', 'QubitActor'));
 
