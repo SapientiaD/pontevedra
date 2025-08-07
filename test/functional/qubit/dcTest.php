@@ -44,3 +44,5 @@ $xpath->registerNamespace('dc', 'http://purl.org/dc/elements/1.1/');
 $browser->test()->is($xpath->evaluate('string(/*/dc:description)', $doc->documentElement), $scopeAndContent, 'description');
 $browser->test()->is($xpath->evaluate('string(/*/dc:identifier)', $doc->documentElement), $identifier, 'identifier');
 $browser->test()->is($xpath->evaluate('string(/*/dc:title)', $doc->documentElement), $title, 'title');
+
+//comit de test
